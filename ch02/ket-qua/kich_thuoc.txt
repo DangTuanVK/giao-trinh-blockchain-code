@@ -1,0 +1,7 @@
+   số lá  giá trị băm  bằng chứng (byte)  cả danh sách mã (byte)
+       4            2                 64                     128
+     256            8                256                    8192
+    4096           12                384                  131072
+   65536           16                512                 2097152
+ 1048576           20                640                33554432
+65536 lá: dựng cây 114 ms, kiểm một bằng chứng 26 us, 16 giá trị băm, True

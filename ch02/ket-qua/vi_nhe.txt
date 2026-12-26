@@ -1,0 +1,7 @@
+nhận tiêu đề: [True, True, True]
+lệnh: {"gui": "A1", "nhan": "B742", "tien": 7421}
+bằng chứng: 10 giá trị; kiểm: True
+sửa tiền: False
+sai khối: False
+tiêu đề không nối vào chuỗi: False
+ví giữ 483 byte; nút giữ thêm 128337 byte thân khối

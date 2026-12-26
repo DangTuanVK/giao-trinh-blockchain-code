@@ -1,0 +1,13 @@
+SHA-256          abc  -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+                 rỗng -> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA-256 hai lần  abc  -> 4f8b42c22dd3729b519ba6f68d2da7cc5b2d606d05daed5ad5128cc03e6c6358
+                 rỗng -> 5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456
+Keccak-256       abc  -> 4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45
+                 rỗng -> c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
+SHA3-256         abc  -> 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532
+                 rỗng -> a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
+
+thông điệp 1: 35961a56a37873a069a0ce1164a796a26c923232f96838f86302b6a5a6a5035c
+thông điệp 2: f8c62ae32dd42f3f190e7c67c831608bce4d3fde2c69b9e7b524c7bb0bc3868a
+bit vào khác: 1  bit ra khác: 130
+10000 lần lật một bit: trung bình 128.13, độ lệch chuẩn 7.97, nhỏ nhất 97, lớn nhất 162

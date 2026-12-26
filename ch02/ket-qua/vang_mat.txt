@@ -1,0 +1,4 @@
+40 vắng mặt, chứng minh bằng 31 và 47: True
+31 vắng mặt, thử với 25 và 47:         False
+khai gian chỉ số của 47 là 2:          False
+mọi vị trí hợp lệ: True

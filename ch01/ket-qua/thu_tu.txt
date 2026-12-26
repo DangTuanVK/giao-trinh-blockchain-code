@@ -1,0 +1,4 @@
+T1, T2: ['nhận', 'nhận'] -> {'An': 30, 'Bình': 40, 'Chi': 50} (tổng 120)
+T2, T1: ['từ chối', 'nhận'] -> {'An': 30, 'Bình': 90, 'Chi': 0} (tổng 120)
+T1, T3: ['nhận', 'từ chối'] -> {'An': 30, 'Bình': 90, 'Chi': 0} (tổng 120)
+T3, T1: ['nhận', 'từ chối'] -> {'An': 20, 'Bình': 20, 'Chi': 80} (tổng 120)

@@ -1,0 +1,34 @@
+# Mã nguồn của sách "Giáo trình Công nghệ Blockchain"
+
+Mã nguồn đi kèm sách **Giáo trình Công nghệ Blockchain -- Nguyên lý, nền tảng và ứng dụng** (TS. Đặng Minh Tuấn).
+Trong sách, đường dẫn bắt đầu bằng `code/` tính từ thư mục gốc của kho này. Sách đang được biên soạn; kho được bổ sung
+theo từng chương.
+
+> **Cảnh báo.** Mã được viết để minh họa và giảng dạy, chưa được kiểm toán. Không dùng các hàm mật mã trong kho để bảo vệ
+> dữ liệu hay tài sản thật.
+
+## Cấu trúc
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle |
+| `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ |
+| `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
+| `chNN/ket-qua/` | Kết quả chạy được in trong sách |
+
+## Chạy
+
+Cần Python 3 (khi biên soạn dùng 3.10), chỉ dùng thư viện chuẩn.
+
+```bash
+git clone https://github.com/DangTuanVK/giao-trinh-blockchain-code code
+cd code
+./chay.sh                              # chạy mọi ví dụ, ghi đè ket-qua/
+PYTHONPATH=. python3 ch02/cay_nho.py   # chạy một ví dụ
+```
+
+Mọi kết quả đều lặp lại được, trừ dòng đo thời gian của `ch02/kich_thuoc.py`.
+
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE).

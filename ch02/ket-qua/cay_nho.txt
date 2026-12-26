@@ -1,0 +1,16 @@
+tầng 0: a91327b9 b535c0e4 8f968b0e dd92b235 590b66ca
+tầng 1: e7f5de3c fb92ff71 590b66ca
+tầng 2: f7ef01f2 590b66ca
+tầng 3: 410e561a
+bằng chứng của tx2: [('phải', 'dd92b235'), ('trái', 'e7f5de3c'), ('phải', '590b66ca')] True
+bằng chứng của tx4: [('trái', 'f7ef01f2')] True
+tx9 với bằng chứng của tx2: False
+
+cây thô, 4 giao dịch:    9db19fd4038d720f
+cây thô, 2 'giao dịch' 64 byte: 9db19fd4038d720f
+cây có tiền tố: f7ef01f2494a1ec9 khác b558fe88ad7b244f
+
+nhân đôi: (a,b,c)   e723898188fe36f1
+nhân đôi: (a,b,c,c) e723898188fe36f1
+đẩy lên:  3 lá e52026eebb267b65  4 lá 409b0a8a092baa7c
+trùng RFC 6962 với n = 1..200: True

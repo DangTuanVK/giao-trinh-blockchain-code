@@ -1,0 +1,12 @@
+trang 0: trước = 000000000000  mã băm = c6fab3a6be73
+trang 1: trước = c6fab3a6be73  mã băm = 53ae61b78f1a
+trang 2: trước = 53ae61b78f1a  mã băm = b001df933b3a
+trang 3: trước = b001df933b3a  mã băm = 35dca2eedb15
+kiểm nhật ký gốc: -1
+
+sửa trang 1: mã băm mới = e731b41779a3
+trang có liên kết sai: 2
+
+sau khi tính lại các liên kết, kiểm nội bộ: -1
+mã băm trang cuối, bản gốc: 35dca2eedb15
+mã băm trang cuối, bản giả: 1c101f45c7be

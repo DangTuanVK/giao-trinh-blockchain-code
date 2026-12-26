@@ -1,0 +1,3 @@
+không có chuỗi ngẫu nhiên: (734000000, 734001)
+có chuỗi ngẫu nhiên:       (None, 1000000)
+mở cam kết (s, giá):       True

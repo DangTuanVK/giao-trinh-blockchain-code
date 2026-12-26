@@ -1,0 +1,4 @@
+tự cài đặt trùng hashlib
+thẻ giả: f826db3f273a2968  độ dài lệnh giả: 58
+bên nhận kiểm H(khóa || lệnh): True
+cùng cách với HMAC: False
