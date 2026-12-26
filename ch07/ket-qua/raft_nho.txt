@@ -1,0 +1,15 @@
+1. S1 thắng cử: True
+2. S1 cam kết x
+    S1 kỳ 1: x/1*
+    S2 kỳ 1: x/1
+    S3 kỳ 1: x/1
+3. S1 bị cô lập và nhận y
+    S1 kỳ 1: x/1* y/1
+4. S2 thắng cử: True
+    S2 kỳ 2: x/1* z/2*
+    S3 kỳ 2: x/1 z/2
+5. S1 trở lại, y bị thay bằng z
+    S1 kỳ 2: x/1* z/2*
+    S2 kỳ 2: x/1* z/2*
+    S3 kỳ 2: x/1* z/2*
+6. t cam kết khi S1 vắng; S1 xin phiếu: False | S3 xin phiếu: True

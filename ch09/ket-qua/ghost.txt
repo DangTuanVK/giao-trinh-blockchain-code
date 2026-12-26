@@ -1,0 +1,6 @@
+phiếu: {'A': 'N1', 'B': 'N2', 'C': 'L3', 'D': 'N1', 'E': 'L1'}
+trọng số: {'G': 100, 'K1': 100, 'L1': 30, 'L2': 20, 'L3': 20, 'M1': 70, 'N1': 45, 'N2': 25}
+chuỗi dài nhất: L3 | GHOST: G -> K1 -> M1 -> N1
+A chuyển sang L3: G -> K1 -> L1 -> L2 -> L3
+giữ lại khối, không cộng điểm: G -> N -> X
+cộng 40% cho khối đúng hạn Y  : G -> N -> Y

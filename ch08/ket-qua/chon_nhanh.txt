@@ -1,0 +1,23 @@
+chuỗi chính:
+  khối  1  giây    5  mục tiêu 1f3fffff  công   1024  nonce    626  mã 0019480378
+  khối  2  giây   10  mục tiêu 1f3fffff  công   1024  nonce    471  mã 003101a23a
+  khối  3  giây   15  mục tiêu 1f3fffff  công   1024  nonce    678  mã 00334aaf63
+  khối  4  giây   20  mục tiêu 1f3fffff  công   1024  nonce   1075  mã 0026989166
+  khối  5  giây   25  mục tiêu 1f1fffff  công   2048  nonce  12738  mã 000cb09ee0
+  khối  6  giây   30  mục tiêu 1f1fffff  công   2048  nonce   1037  mã 00191e240e
+  khối  7  giây   35  mục tiêu 1f1fffff  công   2048  nonce   1281  mã 001ea8eaaa
+  khối  8  giây   40  mục tiêu 1f1fffff  công   2048  nonce   1134  mã 0018688bc9
+nhánh ghi giờ giả:
+  khối  1  giây   50  mục tiêu 1f3fffff  công   1024  nonce    353  mã 0037e9e108
+  khối  2  giây  100  mục tiêu 1f3fffff  công   1024  nonce    718  mã 0004aa3242
+  khối  3  giây  150  mục tiêu 1f3fffff  công   1024  nonce    751  mã 0017c8f65f
+  khối  4  giây  200  mục tiêu 1f3fffff  công   1024  nonce   2635  mã 0013d49c6a
+  khối  5  giây  250  mục tiêu 1f3fffff  công   1024  nonce     73  mã 003f5e5bae
+  khối  6  giây  300  mục tiêu 1f3fffff  công   1024  nonce    704  mã 002e5d0062
+  khối  7  giây  350  mục tiêu 1f3fffff  công   1024  nonce    150  mã 00340da5cd
+  khối  8  giây  400  mục tiêu 1f3fffff  công   1024  nonce    528  mã 0002421536
+  khối  9  giây  450  mục tiêu 1f3fffff  công   1024  nonce    779  mã 003952e2af
+nút đầy đủ nhận nhánh giả: {'nhánh phụ'}
+  chuỗi chính cao 8, tổng công 12288; nhánh cao 9, tổng công 9216
+nút nhẹ: 12288 9216
+tự hạ mục tiêu: sai mục tiêu | sửa nonce: thiếu công | đúng: nối vào đỉnh

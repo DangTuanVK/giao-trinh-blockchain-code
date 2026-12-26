@@ -1,0 +1,16 @@
+đếm cả mục nhiệm kỳ cũ:
+    S1 kỳ 4: a/1* b/2*
+    S3 kỳ 4: a/1* b/2
+    S5 kỳ 3: a/1 c/3
+    S5 thắng nhiệm kỳ 5: True
+    S1 kỳ 4: a/1* b/2*
+    S5 kỳ 5: a/1* c/3* d/5*
+    mục đã cam kết bị thay: True
+chỉ đếm mục nhiệm kỳ hiện tại:
+    S1 kỳ 4: a/1* b/2
+    S3 kỳ 4: a/1* b/2
+    S5 kỳ 3: a/1 c/3
+    S5 thắng nhiệm kỳ 5: True
+    S1 kỳ 4: a/1* b/2
+    S5 kỳ 5: a/1* c/3* d/5*
+    mục đã cam kết bị thay: False

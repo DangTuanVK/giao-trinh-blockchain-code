@@ -1,0 +1,4 @@
+gốc c4746e063841bb29 | đường Merkle: 120 byte
+mảnh 0, 31, 32, 63 đúng: 4 trên 4
+sửa một bit của mảnh 5: False
+dùng mảnh 5 ở vị trí 7: False

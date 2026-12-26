@@ -1,0 +1,5 @@
+11 nút, F = 2: {0: [1, 2], 1: [3, 5], 2: [4, 6], 3: [7, 9], 4: [8, 10]}
+F = 2, 11 nút: mọi nút nhận đúng một lần, 4 chặng kể từ người phát
+F = 200, 3700 nút: mọi nút nhận đúng một lần, 3 chặng kể từ người phát
+F = 200, 40201 nút: mọi nút nhận đúng một lần, 3 chặng kể từ người phát
+gửi trực tiếp 3700 nút: 1.55 Tbit/s; qua cây, mã xóa gấp đôi: 0.84 Gbit/s

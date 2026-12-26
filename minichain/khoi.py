@@ -117,10 +117,20 @@ class Chuoi:
             return "sai chiều cao hoặc thời gian"
         if t.goc_gd != goc_giao_dich(k.giao_dich):
             return "sai gốc giao dịch"
+        ly_do = self.loi_dong_thuan(t, ma)
+        if ly_do:
+            return ly_do
         self.khoi[ma] = k
-        if t.chieu_cao <= self.cao():
+        if not self.tot_hon(ma):
             return "nhánh phụ"
         return self._chuyen(ma)
+
+    # --- hai quy tắc mà Chương 8 và 9 định nghĩa lại ---
+    def loi_dong_thuan(self, t: TieuDe, ma: bytes) -> str:
+        return ""
+
+    def tot_hon(self, ma: bytes) -> bool:
+        return self.cao(ma) > self.cao()
 
     def _chuyen(self, dich: bytes) -> str:
         """Chuyển đỉnh sang khối đích qua tổ tiên chung."""

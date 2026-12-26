@@ -1,0 +1,5 @@
+độ trễ   chờ cố định 500 ms      chờ gấp đôi sau mỗi lượt
+  50 ms   lượt 0, 150 ms          lượt 0, 150 ms
+ 150 ms   lượt 0, 450 ms          lượt 0, 450 ms
+ 300 ms   chưa chốt sau 60 s      lượt 1, 1700 ms
+1000 ms   chưa chốt sau 60 s      lượt 3, 7500 ms

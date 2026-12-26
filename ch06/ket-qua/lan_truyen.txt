@@ -1,0 +1,5 @@
+2000 nút, mỗi nút trung bình 10.2 liên kết, khối 1 MB
+cách        50% nút (s)  99% nút (s)  số bản khối mỗi nút
+đẩy               2.12         2.83            9.15
+căn n             2.10         2.81            4.37
+hỏi trước         2.15         2.98            1.00

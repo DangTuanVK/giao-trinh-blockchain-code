@@ -1,0 +1,13 @@
+Bitcoin, sức băm còn một nửa từ ngày 0 (không ngẫu nhiên):
+  chu kỳ 0: độ khó 1.0000, nhịp 1199.7 s, kết thúc ngày 28.0
+  chu kỳ 1: độ khó 0.5002, nhịp  600.3 s, kết thúc ngày 42.0
+  chu kỳ 2: độ khó 0.5002, nhịp  600.3 s, kết thúc ngày 56.0
+  chu kỳ 3: độ khó 0.5002, nhịp  600.3 s, kết thúc ngày 70.0
+Bitcoin, sức băm tăng 8 lần:
+  chu kỳ 0: độ khó 1.0000, nhịp   75.3 s, kết thúc ngày 1.8
+  chu kỳ 1: độ khó 4.0000, nhịp  300.0 s, kết thúc ngày 8.8
+  chu kỳ 2: độ khó 8.0040, nhịp  600.3 s, kết thúc ngày 22.8
+  chu kỳ 3: độ khó 8.0040, nhịp  600.3 s, kết thúc ngày 36.8
+Quy tắc mỗi khối, sức băm không đổi: nhịp 14.41 s
+  sức băm x0.5: vào trong 5% của mức mới sau 3622 khối, 18.3 giờ
+  sức băm x8.0: vào trong 5% của mức mới sau 7343 khối, 16.4 giờ

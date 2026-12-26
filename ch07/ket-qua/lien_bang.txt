@@ -1,0 +1,13 @@
+bốn nút, 3 trong 4, D bỏ phiếu ngược:
+  bỏ phiếu: {'A': 'x', 'B': 'x', 'C': 'x', 'D': 'y'}
+  bước 1: chấp nhận x: ABC   xác nhận x: 
+  bước 2: chấp nhận x: ABCD  xác nhận x: ABC
+  bước 3: chấp nhận x: ABCD  xác nhận x: ABCD
+phiếu chia đôi:
+  bỏ phiếu: {'A': 'x', 'B': 'x', 'C': 'y', 'D': 'y'}
+  không nút nào chấp nhận được
+thêm E tin 2 trong {A, B, C}, E bỏ phiếu ngược:
+  bỏ phiếu: {'A': 'x', 'B': 'x', 'C': 'x', 'D': 'x', 'E': 'y'}
+  bước 1: chấp nhận x: ABCD  xác nhận x: 
+  bước 2: chấp nhận x: ABCDE xác nhận x: ABCD
+  bước 3: chấp nhận x: ABCDE xác nhận x: ABCDE

@@ -1,0 +1,8 @@
+3 trong 4     5 quorum, nhỏ nhất 3 nút, cặp rời nhau: không
+2 trong 4    11 quorum, nhỏ nhất 2 nút, cặp rời nhau: AB và CD
+thêm E       10 quorum, nhỏ nhất 3 nút, cặp rời nhau: không
+ba tổ chức  256 quorum, nhỏ nhất 4 nút, cặp rời nhau: không
+3 trong 4, xóa D hỏng: không | xóa C, D hỏng: A và B
+tập chặn của A: [('A', 'B'), ('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D'), ('C', 'D')]
+tập chặn của E: [('E',), ('A', 'B'), ('A', 'C'), ('B', 'C')]
+ba tổ chức, tập chặn 4 nút của X1: ('X1', 'X2', 'Y1', 'Y2') và 26 tập khác; mất cả tổ chức Z: 6 nút vẫn lập quorum

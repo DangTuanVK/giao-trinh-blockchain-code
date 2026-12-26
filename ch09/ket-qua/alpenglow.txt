@@ -1,0 +1,6 @@
+E ngừng             : b chốt nhanh, 90%
+D bỏ slot, E ngừng  : b chốt chậm, hai vòng 75%
+lãnh đạo ngừng      : bỏ slot, 100%
+hai khối            : chưa có kết cục, phiếu dự phòng: SafeToNotar(b), SafeToSkip
+phân tán: một vòng 80% 45 ms, hai vòng 60% 2 x 45 ms, chốt sau 45 ms
+C về châu Âu: một vòng 80% 45 ms, hai vòng 60% 2 x 10 ms, chốt sau 20 ms

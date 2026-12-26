@@ -1,0 +1,6 @@
+một máy 2e+14 băm/s: phần 2.34e-07, một khối sau 81.1 năm, không có khối nào trong 5 năm: 0.9402
+  một máy            0.0123 khối/năm, độ lệch chuẩn tương đối 9.0050
+  trại 1000 máy     12.3320 khối/năm, độ lệch chuẩn tương đối 0.2848
+  nhóm 10%        5259.6000 khối/năm, độ lệch chuẩn tương đối 0.0138
+20000 share: {'P': 10181, 'Q': 5956, 'R': 3863}, trong đó 13 share là khối hợp lệ
+chia thưởng theo share (BTC): {'P': 20.68, 'Q': 12.098, 'R': 7.847}

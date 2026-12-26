@@ -1,0 +1,7 @@
+  lần băm 100 (+100) mã 2d7695a887c4 nhịp
+  lần băm 130 (+30 ) mã f0ce186e6b34 sự kiện 95cd603f
+  lần băm 200 (+70 ) mã 89f4fba2712a nhịp
+  lần băm 300 (+100) mã 205d8f56816d sự kiện 709b55bd
+  lần băm 400 (+100) mã 30213df76f81 nhịp
+kiểm: True
+đổi thứ tự hai mục: False

@@ -1,0 +1,15 @@
+100000 khe:
+  A: cổ phần 30%, đề xuất 29983, lệch -0.12 độ lệch chuẩn
+  B: cổ phần 25%, đề xuất 24998, lệch -0.01 độ lệch chuẩn
+  C: cổ phần 20%, đề xuất 20175, lệch +1.38 độ lệch chuẩn
+  D: cổ phần 15%, đề xuất 14854, lệch -1.29 độ lệch chuẩn
+  E: cổ phần 10%, đề xuất 9990, lệch -0.11 độ lệch chuẩn
+phần khe của kẻ gian khi chọn hạt giống có lợi (32 khe mỗi epoch):
+  cổ phần 10%: 0.1016
+  cổ phần 20%: 0.2060
+  cổ phần 30%: 0.3133
+  cổ phần 40%: 0.4224
+xác suất ủy ban bị chiếm hai phần ba:
+  kẻ gian 20%: n = 32: 2^-28  n = 128: 2^-100  n = 351: 2^-263
+  kẻ gian 30%: n = 32: 2^-17  n = 128: 2^-58  n = 351: 2^-148
+  kẻ gian 33%: n = 32: 2^-14  n = 128: 2^-47  n = 351: 2^-121
