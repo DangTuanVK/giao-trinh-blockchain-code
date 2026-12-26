@@ -1,0 +1,9 @@
+cửa hàng 1 hỏi [0, 0, 0, 0, 0, 1, 1, 0] | hợp lệ: True
+cửa hàng 2 hỏi [1, 1, 0, 1, 0, 0, 0, 0] | hợp lệ: True
+ngân hàng ghép hai lần: danh tính 11 = I: True
+
+số cặp k   tỉ lệ không tìm ra (20000 lần)   2^-k
+    1                 0.4989               0.5000
+    2                 0.2525               0.2500
+    4                 0.0626               0.0625
+    8                 0.0040               0.0039
