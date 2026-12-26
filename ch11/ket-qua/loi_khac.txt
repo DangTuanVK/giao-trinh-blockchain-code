@@ -1,0 +1,14 @@
+1. tràn số trong khối unchecked
+  gửi 2^255 cho hai người: True | A còn 1000 | B có 2^255: True
+2. tx.origin
+  C gọi: False | A gọi trang lừa đảo: True | ví còn 0
+3. từ chối nhận tiền
+  DauGiaLoi B trả 20 sau khi C trả 10: False Error("hoan tien that bai")
+  DauGia    B trả 20 sau khi C trả 10: True 
+4. chữ ký phát lại
+  bản lỗi, nộp ba lần: [True, True, True] | B có 90
+  bản đúng, đúng: True 77609 gas
+  bản đúng, nộp lại: SaiChuKy() 33040 gas
+  bản đúng, sửa số tiền: SaiChuKy() 33040 gas
+  bản đúng, hợp đồng khác: SaiChuKy()
+  bản đúng, quá hạn: HetHan()

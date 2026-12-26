@@ -1,0 +1,14 @@
+QuyLoi      gọi lại 10 lần: thành công=True, quỹ còn 0, bên tấn công có 1100
+QuyDung     gọi lại 10 lần: thành công=True, quỹ còn 1000, bên tấn công có 100
+QuyKhoaLoi  gọi lại 10 lần: thành công=False, quỹ còn 1000, bên tấn công có 0
+QuyKhoaLoi  qua hàm chuyen: thành công=True, quỹ còn 900, đồng phạm nhận 100
+
+vết gọi của lần tấn công QuyLoi, gọi lại 2 lần
+bên tấn công gửi 100
+  quỹ ghi soDu = 100
+  quỹ gửi 100
+      quỹ gửi 100
+          quỹ gửi 100
+          quỹ ghi soDu = 0
+      quỹ ghi soDu = 0
+  quỹ ghi soDu = 0

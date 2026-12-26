@@ -1,0 +1,12 @@
+ô ERC-1967: 360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc
+qua ủy nhiệm: dem = 2 | logic V1: dem = 0 | gas 31213
+B tự nâng cấp: False
+sau V2: dem = 7 | buoc = 5
+sau V2 đổi thứ tự biến: chu = 000007 | dem = 1020185456646669488001003530288228931367670559410
+
+ủy nhiệm đặt địa chỉ logic ở ô 0
+tang(): True | logic 0c53f3 -> 0c53f4
+gọi lại: True | dữ liệu trả về 0 byte
+
+khởi tạo thiếu bảo vệ
+A khởi tạo: False Error("da khoi tao") | chu = c3c3

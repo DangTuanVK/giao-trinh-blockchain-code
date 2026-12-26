@@ -11,7 +11,8 @@ theo từng chương.
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia, mạng mô phỏng, bằng chứng công việc, bằng chứng cổ phần |
+| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia, mạng mô phỏng, bằng chứng công việc, bằng chứng cổ phần, máy ảo EVM, ABI, lập lịch song song, mô hình tài chính |
+| `hopdong/` | Hợp đồng Solidity của chương 11 và 12, mã đã dịch `bien-dich.json`, chương trình dịch `bien_dich.py` |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
 | `ch03/` | Chương 3: đường cong elliptic, ECDSA, Schnorr, Ed25519, BLS, địa chỉ, ví phân cấp, chữ ký ngưỡng |
@@ -21,6 +22,9 @@ theo từng chương.
 | `ch07/` | Chương 7: tướng Byzantine, quorum, Raft, giao thức ba pha, FLP, thỏa thuận liên bang |
 | `ch08/` | Chương 8: đào, điều chỉnh độ khó, tổng công, xác suất đuổi kịp, đào ích kỷ, nhóm đào |
 | `ch09/` | Chương 9: chọn người đề xuất, LMD-GHOST, Casper FFG, Proof of History, Alpenglow, thưởng phạt |
+| `ch10/` | Chương 10: ba kiểu máy ảo, khung thực thi, gas, ghi dữ liệu, chạy song song |
+| `ch11/` | Chương 11: bố trí lưu trữ, tái nhập, tràn số, hợp đồng ủy nhiệm, bộ kiểm bất biến, quỹ cổ phần |
+| `ch12/` | Chương 12: sàn tích không đổi, tổn thất tạm thời, thanh khoản tập trung, cho vay, nguồn giá, giao dịch kẹp, đồng ổn định |
 | `chNN/ket-qua/` | Kết quả chạy được in trong sách |
 
 ## Chạy
@@ -33,6 +37,10 @@ cd code
 ./chay.sh                              # chạy mọi ví dụ, ghi đè ket-qua/
 PYTHONPATH=. python3 ch02/cay_nho.py   # chạy một ví dụ
 ```
+
+Các ví dụ chạy hợp đồng dùng `hopdong/bien-dich.json` có sẵn. Chỉ khi sửa tệp `.sol` mới cần `solc` 0.9.0:
+`cd hopdong && SOLC=/đường/dẫn/solc python3 bien_dich.py`. Một số hợp đồng có lỗi cố ý để học, không triển khai lên mạng
+thật.
 
 Mọi kết quả đều lặp lại được, trừ dòng đo thời gian của `ch02/kich_thuoc.py`.
 

@@ -1,0 +1,4 @@
+bất biến: tổng số dư của ba người bằng 1000
+TranSoLoi: vi phạm ở dãy 1, lệnh thứ 22; rút gọn còn 1 lệnh:
+   c3.guiNhieu(['b2', 'c3'], 2^255)
+Token: 100 dãy x 30 lệnh -> không tìm thấy vi phạm

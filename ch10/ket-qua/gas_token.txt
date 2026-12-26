@@ -1,0 +1,6 @@
+dữ liệu: 68 byte, 43 byte 0
+triển khai: 376978 gas, 1273 byte mã
+B chưa có token  ok=True  gas  51498 | nội tại 21572 lưu trữ 27100 nhật ký 1756 khác 1070 | 291 lệnh
+B đã có token    ok=True  gas  34398 | nội tại 21572 lưu trữ 10000 nhật ký 1756 khác 1070 | 291 lệnh
+A chuyển hết     ok=True  gas  29598 | nội tại 21572 lưu trữ 10000 nhật ký 1756 khác 1070 | 291 lệnh
+A thiếu số dư    ok=False gas  24293 | nội tại 21572 lưu trữ  2100 nhật ký    0 khác  621 | 166 lệnh

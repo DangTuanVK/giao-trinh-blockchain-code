@@ -1,0 +1,20 @@
+dữ liệu gọi của transfer(Bình, 30):
+  a9059cbb
+    000000000000000000000000b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2
+    000000000000000000000000000000000000000000000000000000000000001e
+
+An   transfer(Bình, 30) -> xong, 34398 gas
+       sự kiện Transfer(An, Bình, 30)
+Bình transfer(Chi, 80) -> ThieuSoDu(50, 80), 24293 gas
+An   approve(Chi, 25) -> xong, 46091 gas
+       sự kiện Approval(An, Chi, 25)
+Chi  transferFrom(An, Bình, 20) -> xong, 40295 gas
+       sự kiện Transfer(An, Bình, 20)
+Chi  transferFrom(An, Bình, 20) -> ThieuHanMuc(5, 20), 24801 gas
+số dư: {'An': 50, 'Bình': 70, 'Chi': 0} | tổng cung 120
+
+bộ chọn hàm:
+  a9059cbb transfer(address,uint256)
+  095ea7b3 approve(address,uint256)
+  23b872dd transferFrom(address,address,uint256)
+  70a08231 balanceOf(address)

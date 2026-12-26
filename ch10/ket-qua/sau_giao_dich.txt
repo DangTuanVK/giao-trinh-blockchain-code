@@ -1,0 +1,4 @@
+cặp xung đột: T1-T3 T1-T5 T2-T3 T2-T6 T4-T6
+khóa    : bắt đầu [0, 0, 1, 1, 2, 2] | hết 3 đơn vị
+lạc quan: hết 3 đơn vị, 6 lần chạy, thứ tự ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']
+MVCC    : mô phỏng 3 đơn vị, hợp lệ ['T1', 'T2', 'T4']

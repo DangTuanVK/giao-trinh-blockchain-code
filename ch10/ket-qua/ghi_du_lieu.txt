@@ -1,0 +1,11 @@
+bộ nhớ       385
+lưu trữ tạm  3391
+nhật ký      8776
+dữ liệu gọi  40960
+mã hợp đồng  236924
+lưu trữ      707391
+
+bộ nhớ lớn nhất mua được
+    30000 gas:   3225 từ =     101 KiB
+  1000000 gas:  21872 từ =     684 KiB
+ 16777216 gas:  91917 từ =    2872 KiB

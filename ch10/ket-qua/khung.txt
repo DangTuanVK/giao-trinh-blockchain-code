@@ -1,0 +1,15 @@
+CALL -> kết quả 1
+   lưu trữ của đích: ADDRESS = đích, CALLER = bên gọi, CALLVALUE = 5
+DELEGATECALL -> kết quả 1
+   lưu trữ của bên gọi: ADDRESS = bên gọi, CALLER = người gửi, CALLVALUE = 7
+STATICCALL -> kết quả 0
+
+đích kết thúc bằng   kết quả  gas cả giao dịch  ô 5 của đích
+STOP                       1             67825             1
+REVERT                     0             47929             0
+INVALID                    0            125819             0
+sau    1 lời gọi lồng nhau: còn tối đa 98.438% gas
+sau   10 lời gọi lồng nhau: còn tối đa 85.429% gas
+sau  100 lời gọi lồng nhau: còn tối đa 20.704% gas
+sau  340 lời gọi lồng nhau: còn tối đa 0.473% gas
+sau 1024 lời gọi lồng nhau: còn tối đa 0.000% gas
