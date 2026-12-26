@@ -1,0 +1,10 @@
+P-256, 'sample'
+  k = a6e3c57dd01abe90086538398355dd4c3b17aa873382b0f24d6129493d8aad60
+  r = efd48b2aacb6a8fd1140dd9cd45e81d69d2c877b56aaf991c34d0ea84eaf3716
+  s = f7cb1c942d657c41d436c7a1b6e29f65f3e900dbb9aff4064dc4ab2f843acda8
+  khớp RFC 6979; s cao: True -> Fabric dùng n - s
+secp256k1, giao dịch mẫu của EIP-155
+  r = 28ef61340bd939bc2195fe537567866003e1a15d3c71ff63e1590620aa636276
+  s = 67cbe9d8997f761aecb703304b3800ccf555c9f3dc64214b297fb1966a3b6d83
+  v = 0
+  kiểm: True | khôi phục đúng khóa công khai: True

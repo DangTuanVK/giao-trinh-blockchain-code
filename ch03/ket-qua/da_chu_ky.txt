@@ -1,0 +1,8 @@
+2-trên-3:
+  An, Chi        -> True
+  An, An         -> False
+  chỉ Bình       -> False
+trọng số An 3, Bình 2, Chi 1:
+  ngưỡng thấp = 1: {'An': True, 'Bình+Chi': True, 'An+Bình': True}
+  ngưỡng trung bình = 3: {'An': True, 'Bình+Chi': True, 'An+Bình': True}
+  ngưỡng cao = 5: {'An': False, 'Bình+Chi': False, 'An+Bình': True}

@@ -1,0 +1,10 @@
+secp256k1, dạng nén: 024bc2a31265153f07e70e0bab08724e6b85e217f8cd628ceb62974247bb493382
+Bitcoin P2PKH : 1JHMeqKunF2Up6zxnMQGhJu5667BXz98YQ
+Bitcoin P2WPKH: bc1qhkfq3zahaqkkzx5mjnamwjsfpq2jk7z00ppggv
+Bitcoin P2TR  : bc1pcflwn3g4de9mvrfyhtv5ujxcq664r69wd3alhpj98j9c0wfuj5aqq3zavz
+Ethereum      : 0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F
+Ed25519       : ee93a4f66f8d16b819bb9beb9ffccdfcdc1412e87fee6a324c2a99a1e0e67148
+Solana        : H4JcMPicKkHcxxDjkyyrLoQj7Kcibd9t815ak4UvTr9M
+Stellar       : GDXJHJHWN6GRNOAZXON6XH74ZX6NYFAS5B7642RSJQVJTIPA4ZYUQLEB
+Fabric, SKI   : 5aeec879e984dff1c3daf7836bb2a7d28e4cf888afff4a52354d96a9c8260ef4
+Bech32 đúng: True | sai một ký tự: False

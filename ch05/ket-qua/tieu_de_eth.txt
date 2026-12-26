@@ -1,0 +1,16 @@
+  parent_hash        0000000000000000... (32 byte)
+  ommers_hash        1dcc4de8dec75d7a... (32 byte)
+  coinbase           0000000000000000000000000000000000000000
+  state_root         d7f8974fb5ac78d9... (32 byte)
+  transactions_root  56e81f171bcc55a6... (32 byte)
+  receipt_root       56e81f171bcc55a6... (32 byte)
+  bloom              0000000000000000... (256 byte)
+  difficulty         17179869184
+  number             0
+  gas_limit          5000
+  gas_used           0
+  timestamp          0
+  extra_data         11bbe8db4e347b4e... (32 byte)
+  mix_hash           0000000000000000... (32 byte)
+  nonce              0000000000000042
+dài 535 byte; mã băm d4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3

@@ -1,0 +1,17 @@
+183 byte, loại 2, mã 0xa95681f67a48676224fe8aec7a9bf56f19c0b4d6099885dba63a0193b8485724
+  mã chuỗi            1
+  nonce               19661
+  phí ưu tiên tối đa  5500000000
+  phí tối đa          100000000000
+  giới hạn gas        300000
+  đến                 57e114b691db790c35207b2e685d4a43181e6061 (20 byte)
+  giá trị             0
+  dữ liệu gọi         a9059cbb00000000...0f6d5c00 (68 byte)
+  danh sách truy cập  []
+  y_parity            0
+  r                   65bbb58a2e5c580c...43d97d65 (32 byte)
+  s                   0991de992795c5bb...9de2eef4 (32 byte)
+lời gọi: hàm a9059cbb | tới 0x0D48D1012B33500F7fBd0C620884c2b79B3387C1 | lượng 59550205923350000000000
+người gửi: 0x3230fb3453D1522a64603516C84d6E6C00C3838e
+EIP-155, byte để ký 45 | mã băm daf5a779ae972f97
+giao dịch 110 byte, mã 33469b22e9f63635 | mã chuỗi 1

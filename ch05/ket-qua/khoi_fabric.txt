@@ -1,0 +1,4 @@
+DataHash_0 = 9bf0fbe5668e9054 
+H_0        = 804bd5765db912f2 
+H_1        = 70cc54dd031b00b4
+nối phẳng [ab, c] và [a, bc] trùng nhau: True

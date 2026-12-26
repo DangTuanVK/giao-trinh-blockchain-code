@@ -1,0 +1,6 @@
+d=7 Q=(25, 18)  z=17 k=10  R=(42, 7)  chữ ký r=11 s=28 v=1
+kiểm: w=10 u1=15 u2=17  u1G=(38, 21) u2Q=(12, 31) tổng=(42, 7) -> True
+kiểm với z=18: False
+chữ ký thứ hai (r, n-s) = (11, 3): True
+dùng lại k: chữ ký trên z=5 là (11, 2); suy ra (k, d) = (10, 7)
+các khóa khôi phục được từ (z, r, s, v): [(2, 12), (25, 18)] -> có Q: True

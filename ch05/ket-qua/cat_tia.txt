@@ -1,0 +1,5 @@
+cao 12 | byte thân khối 1764 | byte tiêu đề 1596
+phát lại 12 khối, cùng trạng thái: True
+bản chụp ở khối 8 và 4 khối sau: True
+sửa số dư trong bản chụp: bản chụp không khớp gốc trạng thái
+sau cắt tỉa, tổ chức lại được tối đa 5 khối

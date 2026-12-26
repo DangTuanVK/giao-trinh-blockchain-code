@@ -1,0 +1,31 @@
+Solana, 0,01 SOL từ AKnL4NNf tới 9hSR6S7W
+     0   3  số chữ ký, chỉ đọc có/không ký 010001
+     3   1  số tài khoản                   03
+     4  32  tài khoản 0: A                 8a88e3dd7409f195...
+    36  32  tài khoản 1: B                 8139770ea87d175f...
+    68  32  tài khoản 2: System Program    0000000000000000...
+   100  32  blockhash gần đây              0707070707070707...
+   132   1  số lệnh                        01
+   133   1  lệnh: chỉ số chương trình      02
+   134   3  lệnh: các tài khoản            020001
+   137   1  lệnh: độ dài dữ liệu           0c
+   138  12  lệnh: mã 2 và số lamport       020000008096980000000000
+  thông điệp 150 byte, giao dịch 215 byte
+  mã giao dịch = chữ ký: 5H34qdCk56sK3Hc9...
+Stellar, 30 XLM từ GCFIRY65 tới GCATS5YO
+     0  36  nguồn: loại khóa, A            000000008a88e3dd...
+    36   4  phí tối đa                     00000064
+    40   8  số thứ tự                      0000000100000001
+    48   4  điều kiện: thời gian           00000001
+    52  16    từ, đến                      0000000000000000...
+    68   4  ghi chú: không                 00000000
+    72   4  số thao tác                    00000001
+    76   4    nguồn riêng: không           00000000
+    80   4    loại: thanh toán             00000001
+    84  36    đến: loại khóa, B            000000008139770e...
+   120   4    tài sản: gốc                 00000000
+   124   8    số lượng                     0000000011e1a300
+   132   4  mở rộng: không                 00000000
+  mã trên 'Public Global St...': ff394744a9d50394
+  mã trên 'Test SDF Network...': fda2be3b6ca311dd
+  thân 136 byte, bao thư có một chữ ký 216 byte, chữ ký f43316177f93ce5f

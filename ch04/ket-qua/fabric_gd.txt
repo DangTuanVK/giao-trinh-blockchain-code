@@ -1,0 +1,7 @@
+mã giao dịch = SHA-256(nonce || creator) = 7d9fe1ae63107898...
+tập đọc (khóa: phiên bản): {'An': (1, 0), 'Bình': (1, 1)}
+tập ghi: {'An': 70, 'Bình': 50} | trạng thái sau chạy thử: {'An': 100, 'Bình': 20, 'Chi': 0}
+một tổ chức ký, chính sách 2 trên 3: False
+Org1 ký hai lần: False
+thêm Org3: True
+khách sửa tập ghi: False

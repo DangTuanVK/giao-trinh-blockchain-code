@@ -1,0 +1,6 @@
+dài 147 byte, mã 8d05c3658a5068bd
+chuỗi 1, lần 1: nhận; {'An': 69, 'Bình': 50, 'Chi': 1}
+chuỗi 1, phát lại: từ chối, số thứ tự 0, cần 1; {'An': 69, 'Bình': 50, 'Chi': 1}
+chuỗi 2, phát lại: từ chối, sai mã chuỗi; {'An': 100, 'Bình': 20}
+chuỗi 2, sửa mã chuỗi: từ chối, sai chữ ký; {'An': 100, 'Bình': 20}
+chuỗi 1, sửa số thứ tự: từ chối, sai chữ ký; {'An': 69, 'Bình': 50, 'Chi': 1}

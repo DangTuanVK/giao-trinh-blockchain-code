@@ -1,0 +1,4 @@
+Một người ký: Q=(25, 18) R=(42, 7) e=20 s=26;  sG=(12, 31) R+eQ=(12, 31) -> True
+Khóa giả mạo: Q_A=(25, 18) Q_B=(12, 12) tổng=(37, 36); Bình ký một mình -> True
+Gộp khóa: a=[29, 14] khóa gộp=(2, 31) R=(34, 40) e=20 s_A=4 s_B=21 s=25 -> True
+BIP-340, véc-tơ 0: e907831f80848d10...7df4900d310536c0 True

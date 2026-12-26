@@ -1,0 +1,31 @@
+1. Nối chuỗi không có ranh giới
+   tiền=10 phí=5  -> '105'  1253e9373e781b75
+   tiền=1  phí=05 -> '105'  1253e9373e781b75
+2. Một nội dung JSON, ba chuỗi byte
+   42356255f4973765  {"den":"Bình","tien":30}  -> True
+   35868db703b0097d  {"tien":30,"den":"Bình"}  -> True
+   d88de341fb472805  {"den": "B\u00ecnh", "tien": 3e1}  -> True
+3. Số nguyên
+            n  CompactSize compact-u16  varint      RLP         XDR uint32
+            0  00          00           00          80          00000000
+            1  01          01           01          01          00000001
+          127  7f          7f           7f          7f          0000007f
+          128  80          8001         8001        8180        00000080
+          252  fc          fc01         fc01        81fc        000000fc
+          253  fdfd00      fd01         fd01        81fd        000000fd
+        16383  fdff3f      ff7f         ff7f        823fff      00003fff
+        16384  fd0040      808001       808001      824000      00004000
+        65535  fdffff      ffff03       ffff03      82ffff      0000ffff
+        65536  fe00000100  -            808004      83010000    00010000
+   1000000000  fe00ca9a3b  -            8094ebdc03  843b9aca00  3b9aca00
+4. Chuỗi và danh sách
+   RLP('dog')            83646f67
+   RLP(['cat','dog'])    c88363617483646f67
+   RLP([[],[[]]])        c3c0c1c0
+   RLP(56 byte 'a')      b83861616161...
+   XDR opaque('dog')     00000003646f6700
+5. Dạng không chính tắc bị từ chối
+   8101    một byte nhỏ phải viết trực tiếp
+   b801ff  độ dài không ở dạng ngắn nhất
+   83646f  thiếu byte
+   c18100  một byte nhỏ phải viết trực tiếp

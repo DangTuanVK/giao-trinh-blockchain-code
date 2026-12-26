@@ -1,0 +1,10 @@
+An#0 phí 1 -> nhận
+An#1 phí 5 -> nhận
+An#3 phí 9 -> nhận
+Bình#0 phí 3 -> nhận
+chọn: ['Bình#0 phí 3', 'An#0 phí 1', 'An#1 phí 5']
+thay An#0 bằng phí 1: phí thay thế quá thấp
+thay An#0 bằng phí 4: thay thế
+chọn: ['An#0 phí 4', 'An#1 phí 5', 'Bình#0 phí 3']
+chọn tối đa 2: ['An#0 phí 4', 'An#1 phí 5']
+số dư: {'An': 51, 'Bình': 12, 'Chi': 57} | tổng 120

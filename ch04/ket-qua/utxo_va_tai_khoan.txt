@@ -1,0 +1,16 @@
+ban đầu
+    goc:0  An    100
+    goc:1  Bình  20
+tx1: An trả Bình 30, phí 1
+    goc:1  Bình  20
+    tx1:0  Bình  30
+    tx1:1  An    69
+tx2: Bình trả Chi 45, phí 1
+    tx1:1  An    69
+    tx2:0  Chi   45
+    tx2:1  Bình  4
+số dư: {'An': 69, 'Bình': 4, 'Chi': 45}
+chi lại tx1:0: từ chối, ('tx1', 0) đã chi hoặc không tồn tại
+lặp đầu vào: từ chối, một đầu vào xuất hiện hai lần
+in thêm tiền: từ chối, đầu ra vượt đầu vào
+An chi tiền của Chi: từ chối, thiếu chữ ký của Chi

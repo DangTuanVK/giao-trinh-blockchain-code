@@ -1,0 +1,6 @@
+điểm sinh P1=(31, 18), bậc 11; e(P1,P1)=(7, 9), lũy thừa 11 -> (1, 0)
+song tuyến tính: e(3P1,5P1) = (26, 20)  e(P1,P1)^15 = (26, 20)
+H(m)=(13, 19) khóa công khai [(23, 35), (14, 36), (4, 5)]
+chữ ký [(31, 18), (4, 5), (23, 35)] -> [True, True, True]
+gộp: khóa (14, 7) chữ ký (4, 38) -> True
+chữ ký gộp thiếu một người -> False

@@ -1,0 +1,17 @@
+mở rộng <6> [35 byte 5991bb8c]
+  nhánh [66 byte bd3ee507]
+    4: mở rộng <6f> [37 byte 94a9f95b]
+      nhánh = verb [52 byte d43b87fd]
+        6: mở rộng <7> [31 byte]
+          nhánh = puppy [29 byte]
+            6: lá <5> = coin [7 byte]
+    8: lá <6f727365> = stallion [16 byte]
+gốc: 5991bb8c6514148a29db676a14ac506cd2cd5775ace63c30a4fe457715e9ac84
+đảo thứ tự chèn, cùng gốc: True
+bằng chứng của doge: [35, 66, 37, 52] = 190 byte -> b'coin'
+cat vắng mặt: [35, 66] -> None
+sửa giá trị trong bằng chứng: nút không khớp mã băm
+số tài khoản, số nút trung bình trên đường, byte bằng chứng trung bình
+      64   3.27      788
+     512   4.00     1208
+    4096   4.50     1558

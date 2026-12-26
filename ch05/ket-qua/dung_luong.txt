@@ -1,0 +1,6 @@
+Bitcoin, 4 triệu byte           6.7 kB/s        210 GB/năm
+Bitcoin, 1,5 triệu byte         2.5 kB/s         79 GB/năm
+Ethereum, 27.675 byte           2.3 kB/s         73 GB/năm
+Ethereum, 8 MiB               699.1 kB/s      22060 GB/năm
+tiêu đề Bitcoin                 4.2 MB/năm
+tiêu đề Ethereum             1688.3 MB/năm

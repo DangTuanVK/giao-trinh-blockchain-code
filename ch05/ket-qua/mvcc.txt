@@ -1,0 +1,9 @@
+T0 An->Bình 30           hợp lệ
+T1 An->Chi 40            xung đột phiên bản
+T2 ghi Chi=5, không đọc  hợp lệ
+T3 đọc Bình cũ           xung đột phiên bản
+T4 tạo Dũng              hợp lệ
+  An       70   phiên bản (5, 0)
+  Bình     50   phiên bản (5, 0)
+  Chi      5    phiên bản (5, 2)
+  Dũng     1    phiên bản (5, 4)

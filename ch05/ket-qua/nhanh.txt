@@ -1,0 +1,13 @@
+khối gốc 05bcee54 | tiêu đề 133 byte
+sau khối 1: cao 1, đỉnh b68a4c46, {'An': 69, 'Bình': 50}
+nút 1 tạo A2: nối vào đỉnh | nút 2 tạo B2: nối vào đỉnh
+nút 1 nhận B2: nhánh phụ | nút 2 nhận A2: nhánh phụ
+  nút 1: cao 2, đỉnh e44e87df, {'An': 18, 'Bình': 100}
+  nút 2: cao 2, đỉnh d6c649ba, {'An': 8, 'Bình': 50, 'Chi': 60}
+nút 2 nhận B3: nối vào đỉnh | nút 1 nhận B3: tổ chức lại, gỡ 1 khối
+  nút 1: cao 3, đỉnh 61dbfb21, {'An': 8, 'Bình': 44, 'Chi': 65}
+khối gian lận:
+  bớt giao dịch : sai gốc giao dịch
+  sửa trạng thái: từ chối, sai gốc trạng thái
+  chi quá số dư : từ chối, giao dịch efca7b11: số dư 65 không đủ 1001
+  khối đúng     : nối vào đỉnh | cao 4, đỉnh f30d69ac, {'An': 9, 'Bình': 44, 'Chi': 63}

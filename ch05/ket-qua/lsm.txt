@@ -1,0 +1,10 @@
+bộ nhớ {'An': 60} | tầng [{'An': 69, 'Bình': 50, 'Chi': 1}]
+An: (60, 1) | Bình: (50, 2) | Dũng: (None, 2)
+100000 lần ghi vào 20000 khóa: các tầng [687, 9701, 19703], mỗi bản ghi được viết xuống đĩa 12.4 lần
+Bucket List, tầng i đổi mỗi [2, 8, 32, 128, 512, 2048] sổ cái
+  sổ cái   1: đẩy từ tầng []
+  sổ cái   2: đẩy từ tầng [0]
+  sổ cái   8: đẩy từ tầng [0, 1]
+  sổ cái  32: đẩy từ tầng [0, 1, 2]
+  sổ cái 128: đẩy từ tầng [0, 1, 2, 3]
+  tầng 9 đổi sau 524288 sổ cái, khoảng 30 ngày

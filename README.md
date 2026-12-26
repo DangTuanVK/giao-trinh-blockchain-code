@@ -11,9 +11,12 @@ theo từng chương.
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle |
+| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
+| `ch03/` | Chương 3: đường cong elliptic, ECDSA, Schnorr, Ed25519, BLS, địa chỉ, ví phân cấp, chữ ký ngưỡng |
+| `ch04/` | Chương 4: UTXO và tài khoản, phát lại, giải mã giao dịch của năm nền tảng, phí, vùng chờ |
+| `ch05/` | Chương 5: tiêu đề khối, tổ chức lại chuỗi, cây Merkle Patricia, bộ lọc Bloom, LSM, MVCC, bản chụp |
 | `chNN/ket-qua/` | Kết quả chạy được in trong sách |
 
 ## Chạy
@@ -31,4 +34,4 @@ Mọi kết quả đều lặp lại được, trừ dòng đo thời gian của
 
 ## Giấy phép
 
-MIT, xem [LICENSE](LICENSE).
+MIT, xem [LICENSE](LICENSE). Danh sách từ `ch03/tu_bip39.txt` lấy từ BIP-39 (kho `bitcoin/bips`).

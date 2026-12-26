@@ -1,0 +1,20 @@
+275 byte, mã giao dịch f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16
+   0   4  version                     01000000
+   4   1  số đầu vào                  01
+   5  32  vào 0: mã giao dịch trước   c997a5e56e104102...3704
+  37   4  vào 0: chỉ số đầu ra        00000000
+  41   1  vào 0: độ dài script        48
+  42  72  vào 0: scriptSig            47304402204e45e1...0901
+ 114   4  vào 0: nSequence            ffffffff
+ 118   1  số đầu ra                   02
+ 119   8  ra 0: số tiền               00ca9a3b00000000
+ 127   1  ra 0: độ dài script         43
+ 128  67  ra 0: scriptPubKey          4104ae1a62fe09c5...4cac
+ 195   8  ra 1: số tiền               00286bee00000000
+ 203   1  ra 1: độ dài script         43
+ 204  67  ra 1: scriptPubKey          410411db93e1dcdb...a3ac
+ 271   4  nLockTime                   00000000
+đầu ra (BTC): [10.0, 40.0]
+mã băm để ký: 7a05c6145f10101e9d6325494245adf1297d80f8f38d4d576d57cdba220bcb19
+kiểu băm: 1 | chữ ký hợp lệ: True
+tăng đầu ra 0 thêm 1 satoshi: False

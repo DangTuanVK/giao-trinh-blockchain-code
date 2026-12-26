@@ -1,0 +1,13 @@
+entropy 7f...7f: legal winner thank year wave sausage worth useful legal winner thank yellow
+sửa từ cuối thành zoo, tổng kiểm đúng: False
+
+entropy 00...00: abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+hạt giống: 5eb00bbddcf069084889a8ab91555681...
+m/84'/0'/0'/0/0 : bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu
+m/86'/0'/0'/0/0 : bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr
+m/44'/60'/0'/0/0: 0x9858EfFD232B4033E47d90003D41EC34EcaEda94
+m/44'/60'/0'/0/1: 0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0
+thêm mật khẩu phụ: 0xa4084291ac25C27Aa98944b2591cdfB05d8f264c
+
+máy chủ tự sinh địa chỉ 0, 1: ['0x9858EfFD', '0x6Fac4D18']
+tính lại khóa bí mật cha từ khóa con 1: True

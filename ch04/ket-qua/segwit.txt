@@ -1,0 +1,6 @@
+mã băm để ký: c37af31116d1b27caf68aae9e3ac82f1477929014d5b917657d0eb49478cb670
+chữ ký hợp lệ: True
+cơ bản 233 byte, witness 110 byte, trọng lượng 1042, kích thước ảo 261
+txid, wtxid ban đầu            : e8151a2af31c368a c36c38370907df23
+đổi s của đầu vào SegWit       : e8151a2af31c368a 05a2eb2eb45a327a
+đổi s của đầu vào kiểu cũ      : d1cfba03fcf676e3 15a47744bde54629

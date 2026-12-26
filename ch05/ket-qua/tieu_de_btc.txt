@@ -1,0 +1,10 @@
+  0   4  nVersion        01000000
+  4  32  hashPrevBlock   0000000000000000...00000000
+ 36  32  hashMerkleRoot  3ba3edfd7a7b12b2...4b1e5e4a
+ 68   4  nTime           29ab5f49
+ 72   4  nBits           ffff001d
+ 76   4  nNonce          1dac2b7c
+dài 80 byte; giờ UTC 03/01/2009 18:15:05
+mã băm khối 0: 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+đổi một bit của gốc Merkle: 143cf106bd17eeabb234b600818ca7e4...
+một năm: 52596 khối, 4.2 MB tiêu đề
