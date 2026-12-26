@@ -1,0 +1,12 @@
+$ Org1 gửi {"Args":["TaoLo","LO01","cà phê"]} | chứng thực: Org1, Org2
+   giao dịch 7366db09: VALID
+$ Org3 gửi {"Args":["ChuyenLo","LO01","Org3MSP"]} | chứng thực: Org1, Org3
+   Error: endorsement failure during invoke. response: status:500  message:"Org3MSP không phải chủ của lô LO01"
+$ Org1 gửi {"Args":["ChuyenLo","LO01","Org2MSP"]} | chứng thực: Org1, Org2
+   giao dịch 7cbc3eb6: VALID
+$ Org2 gửi {"Args":["ChuyenLo","LO01","Org3MSP"]} | chứng thực: Org2, Org3
+   giao dịch 9c44d2e0: VALID
+$ Org3 hỏi {"Args":["XemLo","LO01"]}
+   {"ma":"LO01","sanPham":"cà phê","chu":"Org3MSP"}
+$ Org1 hỏi {"Args":["LichSu","LO01"]}
+   Org3MSP <- Org2MSP <- Org1MSP

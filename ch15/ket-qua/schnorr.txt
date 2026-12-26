@@ -1,0 +1,6 @@
+G = (2, 12) | n = 31 | bí mật x = 7 | X = xG = (25, 18)
+k = 11: R = (40, 25) | c = 5: s = 15 | kiểm: True
+cùng R, c' = 20: s' = 27 | trích xuất x = 7
+mô phỏng c = 9, s = 3: R = (7, 7) | kiểm: True
+bản ghi thật và mô phỏng cùng phân bố: True | 961 bản ghi
+kẻ gian đoán c = 9, giữ s = 3: qua 1 trên 31 thách thức

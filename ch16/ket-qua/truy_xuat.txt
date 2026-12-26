@@ -1,0 +1,6 @@
+gốc đã neo: 3982992a26f31cb4 | lỗi: []
+sự kiện 1 thuộc lô đã neo: True | bằng chứng 2 mã băm
+sửa sự kiện 1       : ['1: chữ ký sai', '2: đứt liên kết'] | khớp gốc: False
+mọi bên cùng ký lại : [] | khớp gốc: False
+trộn hàng, khai thật: ['1: khối lượng tăng từ 100 lên 120 kg']
+khai sai từ nguồn   : [] | gốc hợp lệ như mọi gốc khác

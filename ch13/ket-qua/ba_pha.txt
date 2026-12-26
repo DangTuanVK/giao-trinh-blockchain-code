@@ -1,0 +1,16 @@
+1. nạp số dư ban đầu
+khối 1 ['VALID', 'VALID', 'VALID']
+    {'An': (100, (1, 0)), 'Bình': (20, (1, 1)), 'Chi': (0, (1, 2))}
+2. An -> Bình 30 và An -> Chi 80, chứng thực trên cùng trạng thái
+    tập đọc của giao dịch 2: {'An': (1, 0), 'Chi': (1, 2)}
+khối 2 ['VALID', 'MVCC_READ_CONFLICT']
+    {'An': (70, (2, 0)), 'Bình': (50, (2, 0)), 'Chi': (0, (1, 2))}
+3. chứng thực lại giao dịch 2
+    bị từ chối ở pha thực thi: không đủ số dư
+4. chỉ Org1 chứng thực
+khối 3 ['ENDORSEMENT_POLICY_FAILURE']
+5. Org1 sửa tập ghi sau khi Org2 đã ký
+khối 4 ['ENDORSEMENT_POLICY_FAILURE']
+6. chaincode không tất định
+    ứng dụng dừng: các peer trả về tập đọc ghi khác nhau
+    {'An': (70, (2, 0)), 'Bình': (50, (2, 0)), 'Chi': (0, (1, 2))}

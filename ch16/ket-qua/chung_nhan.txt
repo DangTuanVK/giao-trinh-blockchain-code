@@ -1,0 +1,7 @@
+chứng nhận: 520 byte | 4 mã băm
+An mở mục 'bằng'         : chấp nhận {'bằng': 'Kỹ sư'}
+dùng lại cho thách thức 2: từ chối: chữ ký trên thách thức sai
+Dung trình của An        : từ chối: người trình không phải chủ thể
+An sửa điểm              : từ chối: mục không có trong chứng nhận
+sau khi trường thu hồi   : từ chối: đã thu hồi
+không muối: dò ra ngày sinh sau 20229 lần thử

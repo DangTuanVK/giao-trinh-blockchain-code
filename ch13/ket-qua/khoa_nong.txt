@@ -1,0 +1,13 @@
+số khóa  cỡ khối  mô phỏng  công thức
+      1       10     10.0%      10.0%
+      1      100      1.0%       1.0%
+     10       10     65.1%      65.1%
+     10      100     10.0%      10.0%
+    100       10     95.5%      95.6%
+    100      100     63.3%      63.4%
+   1000       10     99.5%      99.6%
+   1000      100     95.2%      95.2%
+
+bộ đếm chung, 100 lần cộng trong một khối
+  mọi giao dịch ghi khóa 'tong':         1 hợp lệ
+  mỗi giao dịch ghi khóa 'tong~<mã>':  100 hợp lệ

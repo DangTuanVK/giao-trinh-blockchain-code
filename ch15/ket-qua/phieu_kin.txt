@@ -1,0 +1,6 @@
+công khai: gốc ac84d756 | nullifier c0f478e2 | phiếu mới ['88d01c76', '614d3f34']
+An chi phiếu 100 -> 30 + 70 : chấp nhận
+chi lại cùng phiếu          : từ chối: phiếu đã chi
+Dung chi phiếu 5 -> 50      : từ chối: chứng minh sai
+Dung dùng phiếu của Chi     : từ chối: chứng minh sai
+phiếu trong cây: 6 | nullifier: 1

@@ -1,0 +1,11 @@
+1. cầu ủy ban 5 trên 9
+   5 chữ ký        : đúc 100 cho An
+   nộp lại         : từ chối: đã dùng
+   4 khóa bị lộ    : từ chối: 4 chữ ký
+   5 khóa bị lộ    : đúc 100000 cho Kẻ trộm
+2. cầu nút nhẹ, cần 7 trên 9 người kiểm chứng của chuỗi A
+   tiêu đề giả, 5 khóa: False
+   khối 50, sớm    : từ chối: khối chưa đủ sâu
+   sau 2 khối      : đúc 100 cho An
+   nộp lại         : từ chối: đã dùng
+   sự kiện bịa     : từ chối: bằng chứng sai

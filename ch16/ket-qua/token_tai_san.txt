@@ -1,0 +1,7 @@
+Công ty  -> An     300: chấp nhận
+Công ty  -> Mai    400: chấp nhận
+Công ty  -> Lee    100: từ chối: vượt trần sở hữu nước ngoài
+Mai      -> Lee    100: chấp nhận
+An       -> Dung    10: từ chối: bên nhận chưa được kiểm danh tính
+đóng băng Mai; Mai -> An 50: từ chối: tài khoản bị đóng băng
+nước ngoài giữ 400 | chia 9999: {'Công ty': 3002, 'An': 2999, 'Mai': 2999, 'Lee': 999}

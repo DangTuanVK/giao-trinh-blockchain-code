@@ -1,0 +1,4 @@
+#!/bin/bash
+# Nhận gói chaincode dạng dịch vụ ("type": "ccaas").
+set -euo pipefail
+grep -qi '"type" *: *"ccaas"' "$2/metadata.json"

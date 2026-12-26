@@ -1,0 +1,15 @@
+$ Org1 gửi {"Args":["DatGia","LO01"]} | chứng thực: Org1, Org2
+   giao dịch 6c272c49: VALID
+$ Org1 hỏi {"Args":["XemGia","LO01"]}
+   {"gia":100}
+$ Org2 hỏi {"Args":["XemGia","LO01"]}
+   {"gia":100}
+$ Org3 hỏi {"Args":["XemGia","LO01"]}
+   Lỗi: message:"GET_STATE failed: tx creator does not have read access permission on privatedata in chaincodeName:lohang collectionName: giaRieng"
+$ Org3 hỏi {"Args":["KiemGia","LO01"]}
+   mã băm 7b7087813f037a12..., khớp: true
+$ Org3 hỏi {"Args":["KiemGia","LO01"]}
+   mã băm 7b7087813f037a12..., khớp: false
+$ mã băm tính ngoài chuỗi: 7b7087813f037a12...
+$ tìm chuỗi "gia":100 trong 12 khối thô của kênh
+   số khối chứa giá: 0

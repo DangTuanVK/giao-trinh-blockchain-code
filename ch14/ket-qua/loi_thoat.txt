@@ -1,0 +1,9 @@
+trạng thái đã chốt: {'An': 70, 'Bình': 40, 'Chi': 10, 'Dung': 5}
+giờ 10: mở lối thoát: False | từ chối: chưa mở lối thoát
+giờ 25: mở lối thoát: True
+An rút 70   : trả 70
+An rút lại  : từ chối: đã rút
+Chi rút 90  : từ chối: bằng chứng sai
+Bình thiếu dữ liệu lô cuối: từ chối: bằng chứng sai
+Bình đủ dữ liệu           : trả 40
+còn trong hợp đồng: 15

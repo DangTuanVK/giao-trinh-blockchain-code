@@ -1,0 +1,11 @@
+128 KB qua calldata: 3.124e-04 ETH
+128 KB qua blob    : 4.387e-07 ETH, rẻ hơn 712 lần
+một giao dịch rollup dùng 142 byte blob: 4.75e-10 ETH
+một lệnh chuyển ETH trên L1 (21000 gas): 1.25e-06 ETH
+
+hệ số tăng giá blob sau mỗi khối (mục tiêu 14, tối đa 21)
+  14 blob: x1.0000 mỗi khối, x1 sau 100 khối
+  16 blob: x1.0227 mỗi khối, x9.43 sau 100 khối
+  18 blob: x1.0459 mỗi khối, x88.9 sau 100 khối
+  21 blob: x1.0817 mỗi khối, x2.57e+03 sau 100 khối
+băng thông mục tiêu: 153 KB/s

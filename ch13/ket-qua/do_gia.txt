@@ -1,0 +1,5 @@
+băm khóa LO01 : 70a7180597268cc5
+băm giá trị   : 7b7087813f037a12 trùng với lab: True
+dò được giá   : 100 sau 100 lần thử
+giá 734500    : 734500 sau 734500 lần thử
+có muối       : 01d97e8ca8f098c3 -> None

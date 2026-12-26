@@ -1,0 +1,7 @@
+tài khoản 256 | giao dịch 1024
+gốc cuối đúng: bfe6cf2d0b37132f | công bố: 972182eb910b49dd
+chia đôi: lệch ở bước 617 sau 10 vòng
+L1 tính lại bước 617 : c9bc7995a4c9885d
+  trùng bên giám sát: True | trùng bên công bố: False
+dữ liệu của bước tranh chấp: 16 mã băm = 512 byte
+hàm một bước khớp với chạy lại ở cả 1024 bước

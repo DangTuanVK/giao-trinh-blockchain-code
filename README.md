@@ -11,7 +11,7 @@ theo từng chương.
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia, mạng mô phỏng, bằng chứng công việc, bằng chứng cổ phần, máy ảo EVM, ABI, lập lịch song song, mô hình tài chính |
+| `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia, mạng mô phỏng, bằng chứng công việc, bằng chứng cổ phần, máy ảo EVM, ABI, lập lịch song song, mô hình tài chính, chuỗi cấp phép, kênh thanh toán, rollup, chứng minh không tiết lộ |
 | `hopdong/` | Hợp đồng Solidity của chương 11 và 12, mã đã dịch `bien-dich.json`, chương trình dịch `bien_dich.py` |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
@@ -25,6 +25,10 @@ theo từng chương.
 | `ch10/` | Chương 10: ba kiểu máy ảo, khung thực thi, gas, ghi dữ liệu, chạy song song |
 | `ch11/` | Chương 11: bố trí lưu trữ, tái nhập, tràn số, hợp đồng ủy nhiệm, bộ kiểm bất biến, quỹ cổ phần |
 | `ch12/` | Chương 12: sàn tích không đổi, tổn thất tạm thời, thanh khoản tập trung, cho vay, nguồn giá, giao dịch kẹp, đồng ổn định |
+| `ch13/` | Chương 13: chính sách chứng thực, ba pha và mã xác nhận, khóa nóng, dò giá trị từ mã băm; `ch13/lab/` chạy một mạng Fabric thật ba tổ chức |
+| `ch14/` | Chương 14: kênh thanh toán, HTLC, định tuyến, rollup lạc quan, lối thoát, lấy mẫu dữ liệu, phí blob, cầu nối |
+| `ch15/` | Chương 15: gom địa chỉ, giao thức Schnorr, giao dịch che số tiền, R1CS và QAP, phiếu và nullifier, chu kỳ trong thuật toán Shor, chữ ký Lamport, kích thước chữ ký hậu lượng tử |
+| `ch16/` | Chương 16: chọn loại sổ cái, truy xuất nguồn gốc có neo, chứng nhận tiết lộ chọn lọc, token tài sản thực, CBDC hai tầng, ngưỡng khóa vận hành, chi phí neo |
 | `chNN/ket-qua/` | Kết quả chạy được in trong sách |
 
 ## Chạy
@@ -42,7 +46,9 @@ Các ví dụ chạy hợp đồng dùng `hopdong/bien-dich.json` có sẵn. Ch�
 `cd hopdong && SOLC=/đường/dẫn/solc python3 bien_dich.py`. Một số hợp đồng có lỗi cố ý để học, không triển khai lên mạng
 thật.
 
-Mọi kết quả đều lặp lại được, trừ dòng đo thời gian của `ch02/kich_thuoc.py`.
+Mọi kết quả đều lặp lại được, trừ dòng đo thời gian của `ch02/kich_thuoc.py` và mã giao dịch của `ch13/lab/`.
+
+Bài lab Fabric cần các tệp chạy của Hyperledger Fabric 3.1.5 (`peer`, `orderer`, `configtxgen`, `cryptogen`, `osnadmin`, `configtxlator`) và Go trong `PATH`, biến `FABRIC_SRC` trỏ tới mã nguồn Fabric; chạy bằng `cd ch13/lab && ./chay.sh`.
 
 ## Giấy phép
 

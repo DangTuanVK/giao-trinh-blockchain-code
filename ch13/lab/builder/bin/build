@@ -1,0 +1,4 @@
+#!/bin/bash
+# Gói chỉ chứa connection.json: chép sang thư mục kết quả.
+set -euo pipefail
+cp "$1/connection.json" "$3/connection.json"

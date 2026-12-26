@@ -1,0 +1,40 @@
+khối 0, vị trí 0: cấu hình kênh, VALID
+khối 1, vị trí 0: giao dịch, VALID
+     chứng thực: Org1MSP
+khối 2, vị trí 0: giao dịch, VALID
+     chứng thực: Org2MSP
+khối 3, vị trí 0: giao dịch, VALID
+     chứng thực: Org3MSP
+khối 4, vị trí 0: giao dịch, VALID
+     chứng thực: Org1MSP, Org2MSP
+khối 5, vị trí 0: giao dịch, VALID
+     chứng thực: Org2MSP, Org1MSP
+     đọc LO01 phiên bản chưa có
+     ghi LO01 = {"ma":"LO01","sanPham":"cà phê","chu":"Org1MSP"}
+khối 6, vị trí 0: giao dịch, VALID
+     chứng thực: Org2MSP, Org1MSP
+     đọc LO01 phiên bản (5, 0)
+     ghi LO01 = {"ma":"LO01","sanPham":"cà phê","chu":"Org2MSP"}
+khối 7, vị trí 0: giao dịch, VALID
+     chứng thực: Org3MSP, Org2MSP
+     đọc LO01 phiên bản (6, 0)
+     ghi LO01 = {"ma":"LO01","sanPham":"cà phê","chu":"Org3MSP"}
+khối 8, vị trí 0: giao dịch, ENDORSEMENT_POLICY_FAILURE
+     chứng thực: Org1MSP
+     đọc LO02 phiên bản chưa có
+     ghi LO02 = {"ma":"LO02","sanPham":"hồ tiêu","chu":"Org1MSP"}
+khối 9, vị trí 0: giao dịch, VALID
+     chứng thực: Org1MSP, Org2MSP
+     đọc LO03 phiên bản chưa có
+     ghi LO03 = {"ma":"LO03","sanPham":"gạo","chu":"Org1MSP"}
+khối 10, vị trí 0: giao dịch, VALID
+     chứng thực: Org1MSP, Org2MSP
+     đọc LO03 phiên bản (9, 0)
+     ghi LO03 = {"ma":"LO03","sanPham":"gạo","chu":"Org2MSP"}
+khối 10, vị trí 1: giao dịch, MVCC_READ_CONFLICT
+     chứng thực: Org1MSP, Org2MSP
+     đọc LO03 phiên bản (9, 0)
+     ghi LO03 = {"ma":"LO03","sanPham":"gạo","chu":"Org3MSP"}
+khối 11, vị trí 0: giao dịch, VALID
+     chứng thực: Org1MSP, Org2MSP
+     tập giaRieng: băm khóa 70a7180597268cc5..., băm giá trị 7b7087813f037a12...

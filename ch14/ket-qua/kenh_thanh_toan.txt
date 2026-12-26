@@ -1,0 +1,9 @@
+trạng thái (An, Bình): [(60, 20), (35, 45), (40, 40), (10, 70)]
+đóng hợp tác        : {'An': 50, 'Bình': 70} | giao dịch trên chuỗi: 2
+đóng đơn phương     : {'An': 40, 'Bình': 70} | phạt được: False
+  An rút ngay       : False
+  sau 144 khối      : True {'An': 50, 'Bình': 70} | 3 giao dịch
+An công bố bản cũ   : {'An': 40, 'Bình': 20}
+  Bình phạt         : True {'An': 40, 'Bình': 80}
+Bình không theo dõi : True {'An': 100, 'Bình': 20}
+1003 lần trả        : 2 giao dịch trên chuỗi

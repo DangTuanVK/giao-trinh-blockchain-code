@@ -1,0 +1,8 @@
+Bitcoin 153 vB, Ethereum 22280 gas
+nền tảng   phí một giao dịch      USD     10 triệu lần/năm   neo mỗi giờ/năm
+Bitcoin       0.00000153 coin  0.0753005       753,005 USD     659.6322 USD
+Ethereum      0.00000174 coin  0.0027261        27,261 USD      23.8808 USD
+Solana        0.00000500 coin  0.0002997         2,997 USD       2.6249 USD
+Stellar       0.00001000 coin  0.0000012            12 USD       0.0101 USD
+mỗi lô 1142 bản ghi, bằng chứng tối đa 11 mã băm = 352 byte
+nếu phí tăng 100 lần, neo mỗi giờ trên Bitcoin: 65,963 USD/năm

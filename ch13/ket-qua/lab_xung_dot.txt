@@ -1,0 +1,8 @@
+$ Org1 gửi {"Args":["TaoLo","LO03","gạo"]} | chứng thực: Org1, Org2
+   giao dịch 7057b15e: VALID
+$ Org1 gửi {"Args":["ChuyenLo","LO03","Org2MSP"]} | chứng thực: Org1, Org2
+   giao dịch a05ddb2a: VALID
+$ Org1 gửi {"Args":["ChuyenLo","LO03","Org3MSP"]} | chứng thực: Org1, Org2
+   giao dịch 5be6f538: MVCC_READ_CONFLICT
+$ Org1 hỏi {"Args":["XemLo","LO03"]}
+   {"ma":"LO03","sanPham":"gạo","chu":"Org2MSP"}

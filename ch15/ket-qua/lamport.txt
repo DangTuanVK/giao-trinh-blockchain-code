@@ -1,0 +1,11 @@
+kiểm: True | sửa số tiền: False
+chữ ký 8192 byte, khóa công khai 16384 byte
+
+số lần dùng một khóa   số vị trí lộ cả hai nửa   xác suất giả một thông điệp
+                   1                         0   2^-256
+                   2                       120   2^-136
+                   3                       188   2^-68
+                   5                       241   2^-15
+                  10                       256   2^-0
+
+WOTS: w = 4: 133 chuỗi, 4256 byte, w = 16: 67 chuỗi, 2144 byte, w = 256: 34 chuỗi, 1088 byte

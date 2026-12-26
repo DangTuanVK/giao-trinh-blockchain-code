@@ -1,0 +1,6 @@
+$ Org1 gửi {"Args":["TaoLo","LO02","hồ tiêu"]} | chứng thực: Org1
+   giao dịch a5d1ea55: ENDORSEMENT_POLICY_FAILURE
+$ Org1 hỏi {"Args":["XemLo","LO02"]}
+   (rỗng)
+$ Org1 gửi {"Args":["GhiGio","LO01"]} | chứng thực: Org1, Org2
+   Error: could not assemble transaction: ProposalResponsePayloads do not match

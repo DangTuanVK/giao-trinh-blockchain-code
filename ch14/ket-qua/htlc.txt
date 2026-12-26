@@ -1,0 +1,10 @@
+H = SHA256(R) = 4c1349098af1cdd3...
+thành công               : {'An': -101, 'Bình': 1, 'Chi': 100}
+Chi không nhận           : {'An': 0, 'Bình': 0, 'Chi': 0}
+Chi mở sát hạn, cách 40  : {'An': -101, 'Bình': 1, 'Chi': 100}
+Chi mở sát hạn, cùng hạn : {'An': 0, 'Bình': -100, 'Chi': 100}
+
+tuyến An -> Bình -> Dung -> Chi, 1 000 000 msat tới Chi
+  chặng 1:   1002700 msat, hạn khối 900138
+  chặng 2:   1001500 msat, hạn khối 900058
+  chặng 3:   1000000 msat, hạn khối 900018

@@ -1,0 +1,10 @@
+An nạp 50, được 30 do hạn mức 30
+An trả Bình 45: 30 từ ví, 15 từ tiền gửi; bên nhận: 30 vào ví, 15 vào tiền gửi
+ví {'An': 0, 'Bình': 30, 'Chi': 0} | tiền gửi {'An': 55, 'Bình': 35, 'Chi': 0} | tổng 120
+
+tổng tiền gửi 1496603; mọi người rút tối đa:
+  hạn mức        100:  100000 rời ngân hàng ( 6.7%), ngân hàng còn 1396603
+  hạn mức        300:  280878 rời ngân hàng (18.8%), ngân hàng còn 1215725
+  hạn mức       1000:  521093 rời ngân hàng (34.8%), ngân hàng còn  975510
+  hạn mức       3000:  739745 rời ngân hàng (49.4%), ngân hàng còn  756858
+  hạn mức 1000000000: 1496603 rời ngân hàng (100.0%), ngân hàng còn       0

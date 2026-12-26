@@ -1,0 +1,6 @@
+Sổ kho nội bộ của một công ty              -> cơ sở dữ liệu thường
+Đăng ký môn học trong một trường           -> cơ sở dữ liệu do bên được tin vận hành
+Truy xuất nguồn gốc giữa bốn công ty       -> chuỗi cấp phép, riêng
+Văn bằng, ai cũng kiểm được                -> chuỗi cấp phép, công khai để kiểm chứng
+Thanh toán giữa người lạ, không tổ chức    -> chuỗi khối không cấp phép
+CBDC bán lẻ                                -> cơ sở dữ liệu do bên được tin vận hành

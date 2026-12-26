@@ -1,0 +1,12 @@
+chính sách          tập nhỏ nhất                      tự chứng thực  chặn
+OR(1, 2, 3)         1 2 3                                         1     3
+AND(1, 2, 3)        123                                           3     1
+OutOf(2, 1, 2, 3)   12 13 23                                      2     2
+AND(1, OR(2, 3))    12 13                                         2     1
+OutOf(3, 1..5)      123 124 125 134 135 145 234 235 245 345              3     3
+
+số chữ ký cần của chính sách gộp trên n tổ chức
+n            1   2   3   4   5   6   7   8
+ANY          1   1   1   1   1   1   1   1
+MAJORITY     1   2   2   3   3   4   4   5
+ALL          1   2   3   4   5   6   7   8

@@ -1,0 +1,6 @@
+hàm f(a, b) = aG + bQ trên 961 cặp, nhận 31 giá trị
+mỗi giá trị ứng với 31 cặp; vài cặp cho điểm vô cực: [(1, 22), (2, 13), (3, 4), (4, 26)]
+từ (a, b) = (1, 22): d = -a/b mod n = 7
+
+phân tích 15 qua chu kỳ của 7^k mod 15: [1, 7, 4, 13, 1, 7, 4, 13]
+chu kỳ r = 4: gcd(7^2 - 1, 15) = 3 , gcd(7^2 + 1, 15) = 5
