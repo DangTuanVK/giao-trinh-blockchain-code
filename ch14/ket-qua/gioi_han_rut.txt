@@ -1,0 +1,7 @@
+tài sản trong cầu: 624.0 triệu USD
+hạn mức/ngày  phát hiện sau 1 giờ  24 giờ  144 giờ
+        1%          6.4         12.4         43.6
+        5%         32.1         61.8        217.8
+       10%         64.3        123.6        435.6
+
+hạn mức 5%, khoản 2; 5; 2 triệu: ['ngay', 'chờ', 'ngay']

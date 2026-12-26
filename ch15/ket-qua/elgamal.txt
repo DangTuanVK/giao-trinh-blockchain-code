@@ -1,0 +1,6 @@
+cộng bản mã của 1000, 250, 40, 7; giải mã: 1297
+khóa khác giải mã: ngoài khoảng
+  số 16 bit: bảng 2^8 điểm
+  số 32 bit: bảng 2^16 điểm
+  số 48 bit: bảng 2^24 điểm
+  số 64 bit: bảng 2^32 điểm

@@ -1,0 +1,9 @@
+gói 1, B ở khối 1 : đã nhận
+gói 1 nộp lại     : từ chối: đã nhận
+gói 1 sửa số tiền : từ chối: không có bằng chứng gửi
+gói 2 hết hạn sớm : từ chối: chưa quá hạn ở chuỗi đích
+gói 2, B ở khối 10: từ chối: quá hạn
+gói 1 đòi hoàn    : từ chối: chuỗi đích đã nhận
+gói 2 đòi hoàn    : đã hoàn tiền
+gói 2 đòi lần nữa : từ chối: gói đã xong
+chuỗi A: {'An': 70, 'ký quỹ': 30}  chuỗi B: {'Bình': 30}

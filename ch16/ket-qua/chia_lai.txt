@@ -1,0 +1,2 @@
+lãi: {'An': 800, 'Bình': 200, 'Chi': 200} | quỹ 0
+3000 thao tác, 30 người: lệch lớn nhất 0.983 đơn vị, quỹ còn 17

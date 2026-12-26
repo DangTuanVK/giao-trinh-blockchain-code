@@ -1,0 +1,6 @@
+số cặp (j, k) có xác suất khác 0: 31 trên 961
+mọi cặp thỏa k = dj: True | xác suất mỗi cặp: 0.03226
+  đo được (j, k) = (29, 17) -> d = 7
+  đo được (j, k) = ( 0,  0) -> đo lại
+  đo được (j, k) = (22, 30) -> d = 7
+  đo được (j, k) = ( 4, 28) -> d = 7

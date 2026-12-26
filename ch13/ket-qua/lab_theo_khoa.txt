@@ -1,0 +1,8 @@
+$ Org1 gửi {"Args":["TaoLo","LO08","ngô"]} | chứng thực: Org1, Org2
+   giao dịch 692dd235: VALID
+$ Org1 gửi {"Args":["KhoaLo","LO08"]} | chứng thực: Org1, Org2
+   giao dịch 11834885: VALID
+$ Org1 gửi {"Args":["ChuyenLo","LO08","Org3MSP"]} | chứng thực: Org2, Org3
+   giao dịch e26bf02e: ENDORSEMENT_POLICY_FAILURE
+$ Org1 gửi {"Args":["ChuyenLo","LO08","Org3MSP"]} | chứng thực: Org1, Org3
+   giao dịch 79e4ff0a: VALID

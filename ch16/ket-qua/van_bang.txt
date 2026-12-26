@@ -1,0 +1,12 @@
+bằng thật, khóa còn tốt       : chấp nhận
+bằng giả, khai neo ngày 100   : từ chối: không có trong gốc đã neo
+bằng giả, tự neo ngày 210     : chấp nhận
+sau báo lộ, bằng giả ngày 210 : từ chối: neo sau khi khóa lộ
+sau báo lộ, bằng thật ngày 100: chấp nhận
+
+500,000 bằng mỗi năm, neo mỗi ngày: 1370 bằng một lô, đường dài tối đa 11 mã băm
+  Bitcoin   neo    27.4847 USD/năm, ghi từng bằng    37,650.24 USD/năm
+  Ethereum  neo     0.9950 USD/năm, ghi từng bằng     1,363.06 USD/năm
+  Solana    neo     0.1094 USD/năm, ghi từng bằng       149.82 USD/năm
+  Stellar   neo     0.0004 USD/năm, ghi từng bằng         0.58 USD/năm
+danh sách trạng thái 30 năm: 1,875,000 byte

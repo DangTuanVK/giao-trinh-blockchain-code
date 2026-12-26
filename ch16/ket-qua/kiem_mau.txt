@@ -1,0 +1,9 @@
+1000 lô: số lô phải kiểm để phát hiện với xác suất 95%
+  100 lô gian:   29
+   50 lô gian:   57
+   10 lô gian:  258
+    1 lô gian:  950
+tỉ lệ kiểm để răn đe khi khai sai lợi 10 mỗi lô
+  phạt  10: 50%
+  phạt  90: 10%
+  phạt 490: 2%

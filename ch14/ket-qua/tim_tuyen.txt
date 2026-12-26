@@ -1,0 +1,8 @@
+chuyển 50000 sat
+  phạt         0 msat: phí    5.0 sat, P = 0.870, An > Bình > Dung > Chi
+  phạt   100,000 msat: phí    5.0 sat, P = 0.870, An > Bình > Dung > Chi
+  phạt 1,000,000 msat: phí   32.0 sat, P = 0.976, An > Giang > Em > Chi
+chuyển 500000 sat
+  phạt         0 msat: phí   50.0 sat, P = 0.148, An > Bình > Dung > Chi
+  phạt   100,000 msat: phí   50.0 sat, P = 0.148, An > Bình > Dung > Chi
+  phạt 1,000,000 msat: phí  302.0 sat, P = 0.773, An > Giang > Em > Chi

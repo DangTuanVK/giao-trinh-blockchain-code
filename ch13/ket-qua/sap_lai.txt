@@ -1,0 +1,12 @@
+thứ tự gốc  T0..T5: hợp lệ 3
+thứ tự mới  T3 T2 T1 T0 T5 | loại T4 | hợp lệ 5
+
+khối 100 giao dịch, 1000 khóa, trung bình 50 khối
+đọc  ghi  gốc     sắp lại
+  1    1  95.6%    100.0%
+  2    1  92.0%    100.0%
+  4    1  84.7%     99.9%
+  4    2  73.6%     99.1%
+  8    2  60.4%     92.8%
+mỗi giao dịch đọc và ghi cùng một khóa trong 100 khóa:
+  gốc 69, sắp lại 69

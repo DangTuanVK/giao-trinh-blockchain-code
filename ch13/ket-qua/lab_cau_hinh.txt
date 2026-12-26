@@ -1,0 +1,18 @@
+thời hạn cắt khối 2 s
+   6 lệnh tuần tự: 2.06 tới 2.07 s
+   10 lệnh cùng lúc: xong sau 0.10 s
+$ han 500ms | ký: 1 2
+   từ chối: implicit policy evaluation failed - 0 sub-policies were satisfied, but this policy requires 1 of the 'Admins' sub-policies
+$ han 500ms | ký: ord
+   đã nhận
+sau khi cập nhật
+   6 lệnh tuần tự: 0.56 tới 0.57 s
+   10 lệnh cùng lúc: xong sau 0.08 s
+$ tatca | ký: 1
+   từ chối: implicit policy evaluation failed - 1 sub-policies were satisfied, but this policy requires 2 of the 'Admins' sub-policies
+$ tatca | ký: 1 2
+   đã nhận
+$ Org1 gửi {"Args":["TaoLo","LO09","đậu"]} | chứng thực: Org1, Org2
+   giao dịch 80fa2dfb: ENDORSEMENT_POLICY_FAILURE
+$ Org1 gửi {"Args":["TaoLo","LO09","đậu"]} | chứng thực: Org1, Org2, Org3
+   giao dịch 1d8606a0: VALID

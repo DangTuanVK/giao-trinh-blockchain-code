@@ -1,0 +1,7 @@
+lô 4000 lệnh chuyển token; byte mỗi giao dịch
+  nguyên dạng                    177.6
+  nén từng giao dịch             160.9
+  nén cả lô                       93.8
+  bỏ chữ ký, nén cả lô            33.7
+  chênh lệch trạng thái, nén       8.2
+số ô trạng thái bị đổi: 4621 cho 8000 lần ghi

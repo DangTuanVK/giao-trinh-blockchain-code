@@ -1,0 +1,10 @@
+đủ hai bước          : A {'An': 0, 'Bình': 1}  B {'Bình': 0, 'An': 30}
+An không rút         : A {'An': 1}  B {'Bình': 30}
+Bình không khóa      : A {'An': 1}  B {'Bình': 30}
+An rút sát hạn, 48/24: A {'An': 0, 'Bình': 1}  B {'Bình': 0, 'An': 30}
+An rút sát hạn, 24/24: A {'An': 1}  B {'Bình': 0, 'An': 30}
+
+quyền chọn của An, độ biến động 60% mỗi năm
+   1 giờ: 0.256%  mô phỏng 0.255%
+  24 giờ: 1.253%  mô phỏng 1.249%
+  48 giờ: 1.772%  mô phỏng 1.766%

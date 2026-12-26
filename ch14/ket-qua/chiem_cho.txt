@@ -1,0 +1,11 @@
+chiếm hết 483 ô trên tuyến qua 18 kênh
+  mỗi HTLC    1 sat: khóa     483 sat của kẻ tấn công, chặn 36,000,000 sat dung lượng
+  mỗi HTLC  354 sat: khóa 170,982 sat của kẻ tấn công, chặn 36,000,000 sat dung lượng
+  mỗi HTLC 1000 sat: khóa 483,000 sat của kẻ tấn công, chặn 36,000,000 sat dung lượng
+chiếm hết thanh khoản: khóa 2,000,000 sat, chặn 36,000,000
+
+phí trả trước hòa vốn (msat mỗi HTLC), doanh thu kênh 200 sat/ngày
+  giữ     1 phút:     0.288
+  giữ    10 phút:     2.876
+  giữ    60 phút:    17.253
+  giữ  1440 phút:   414.079

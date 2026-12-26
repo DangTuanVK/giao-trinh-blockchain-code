@@ -1,0 +1,6 @@
+$ Org2 gửi {"Args":["TaoLo","LO07","chè"]} | chứng thực: Org1, Org2
+   giao dịch 9cbc2e77: VALID
+$ Org1 gửi {"Args":["DemLo","sang"]} | chứng thực: Org1, Org2
+   giao dịch b082f1a9: PHANTOM_READ_CONFLICT
+$ Org1 gửi {"Args":["DemLo","sang"]} | chứng thực: Org1, Org2
+   giao dịch e986b7aa: VALID

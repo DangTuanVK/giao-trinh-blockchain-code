@@ -1,0 +1,5 @@
+300 thông báo, Bình tìm thấy ở vị trí [50, 200]
+số lần phải tính đủ địa chỉ: 5
+  khóa chi (s + h)G khớp địa chỉ 50: True
+  khóa chi (s + h)G khớp địa chỉ 200: True
+hai địa chỉ của Bình khác nhau: True

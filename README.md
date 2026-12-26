@@ -25,10 +25,10 @@ theo từng chương.
 | `ch10/` | Chương 10: ba kiểu máy ảo, khung thực thi, gas, ghi dữ liệu, chạy song song |
 | `ch11/` | Chương 11: bố trí lưu trữ, tái nhập, tràn số, hợp đồng ủy nhiệm, bộ kiểm bất biến, quỹ cổ phần |
 | `ch12/` | Chương 12: sàn tích không đổi, tổn thất tạm thời, thanh khoản tập trung, cho vay, nguồn giá, giao dịch kẹp, đồng ổn định |
-| `ch13/` | Chương 13: chính sách chứng thực, ba pha và mã xác nhận, khóa nóng, dò giá trị từ mã băm; `ch13/lab/` chạy một mạng Fabric thật ba tổ chức |
-| `ch14/` | Chương 14: kênh thanh toán, HTLC, định tuyến, rollup lạc quan, lối thoát, lấy mẫu dữ liệu, phí blob, cầu nối |
-| `ch15/` | Chương 15: gom địa chỉ, giao thức Schnorr, giao dịch che số tiền, R1CS và QAP, phiếu và nullifier, chu kỳ trong thuật toán Shor, chữ ký Lamport, kích thước chữ ký hậu lượng tử |
-| `ch16/` | Chương 16: chọn loại sổ cái, truy xuất nguồn gốc có neo, chứng nhận tiết lộ chọn lọc, token tài sản thực, CBDC hai tầng, ngưỡng khóa vận hành, chi phí neo |
+| `ch13/` | Chương 13: chính sách chứng thực, ba pha và mã xác nhận, khóa nóng, dò giá trị từ mã băm, cắt khối, sắp xếp lại trong khối, độ sẵn sàng của chính sách; `ch13/lab/` chạy một mạng Fabric thật ba tổ chức |
+| `ch14/` | Chương 14: kênh thanh toán, HTLC, định tuyến, rollup lạc quan, lối thoát, lấy mẫu dữ liệu, phí blob, cầu nối, tìm tuyến, chiếm chỗ trên kênh, tiền cọc của rollup, nén lô, phủ cột dữ liệu, đổi chéo nguyên tử, gói tin giữa hai chuỗi, giới hạn lượng rút |
+| `ch15/` | Chương 15: gom địa chỉ, giao thức Schnorr, giao dịch che số tiền, R1CS và QAP, phiếu và nullifier, chu kỳ trong thuật toán Shor, chữ ký Lamport, kích thước chữ ký hậu lượng tử, tập ẩn danh hiệu dụng, địa chỉ ẩn, ElGamal xoắn, chứng minh tích trong, FRI, chữ ký lưới thu nhỏ |
+| `ch16/` | Chương 16: chọn loại sổ cái, truy xuất nguồn gốc có neo, chứng nhận tiết lộ chọn lọc, token tài sản thực, CBDC hai tầng, ngưỡng khóa vận hành, chi phí neo, quy mô hòa vốn, kiểm tra ngẫu nhiên, trả lãi trái phiếu token, bù trừ đa phương, xác thực văn bằng khi khóa bị lộ |
 | `chNN/ket-qua/` | Kết quả chạy được in trong sách |
 
 ## Chạy

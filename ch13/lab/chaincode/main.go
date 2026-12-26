@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hyperledger/fabric-chaincode-go/v2/pkg/statebased"
 	"github.com/hyperledger/fabric-chaincode-go/v2/shim"
 	"github.com/hyperledger/fabric-protos-go-apiv2/msp"
 	pb "github.com/hyperledger/fabric-protos-go-apiv2/peer"
@@ -160,6 +161,43 @@ func ghiGio(s stub, a []string) (string, error) {
 	return gio, s.PutState("gio~"+a[0], []byte(gio))
 }
 
+// demLo đếm các lô bằng truy vấn khoảng và ghi lại tổng.
+func demLo(s stub, a []string) (string, error) {
+	it, err := s.GetStateByRange("LO", "LP")
+	if err != nil {
+		return "", err
+	}
+	defer it.Close()
+	n := 0
+	for ; it.HasNext(); n++ {
+		if _, err := it.Next(); err != nil {
+			return "", err
+		}
+	}
+	tong := fmt.Sprint(n)
+	return "có " + tong + " lô", s.PutState("tong~"+a[0], []byte(tong))
+}
+
+// khoaLo gắn cho lô một chính sách riêng: chủ hiện tại phải chứng thực.
+func khoaLo(s stub, a []string) (string, error) {
+	lo, err := docLo(s, a[0])
+	if err != nil {
+		return "", err
+	}
+	cs, err := statebased.NewStateEP(nil)
+	if err != nil {
+		return "", err
+	}
+	if err := cs.AddOrgs(statebased.RoleTypePeer, lo.Chu); err != nil {
+		return "", err
+	}
+	b, err := cs.Policy()
+	if err != nil {
+		return "", err
+	}
+	return "sửa " + a[0] + " cần " + lo.Chu, s.SetStateValidationParameter(a[0], b)
+}
+
 var bang = map[string]struct {
 	soDoi int
 	ham   func(stub, []string) (string, error)
@@ -167,6 +205,7 @@ var bang = map[string]struct {
 	"TaoLo": {2, taoLo}, "ChuyenLo": {2, chuyenLo}, "XemLo": {1, xemLo},
 	"LichSu": {1, lichSu}, "DatGia": {1, datGia}, "XemGia": {1, xemGia},
 	"KiemGia": {1, kiemGia}, "GhiGio": {1, ghiGio},
+	"DemLo": {1, demLo}, "KhoaLo": {1, khoaLo},
 }
 
 type loHang struct{}
