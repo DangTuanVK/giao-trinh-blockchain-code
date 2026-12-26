@@ -29,7 +29,7 @@ class CauUyBan:
 
 
 class CauNutNhe(CauUyBan):
-    """Đúc khi sự kiện nằm trong khối đã được người kiểm chứng của A ký."""
+    """Đúc khi sự kiện nằm trong khối đã được trình xác thực của A ký."""
     def __init__(self, nguoi_kc: list, sau: int):
         super().__init__(nguoi_kc, 2 * len(nguoi_kc) // 3 + 1)
         self.goc, self.sau = {}, sau
@@ -70,7 +70,7 @@ def tieu_de(cao, goc, ai):
     return n.nap_tieu_de(cao, goc, {i: K[i].ky(m) for i in ai})
 
 
-print("2. cầu nút nhẹ, cần", n.k, "trên 9 người kiểm chứng của chuỗi A")
+print("2. cầu nút nhẹ, cần", n.k, "trên 9 trình xác thực của chuỗi A")
 print("   tiêu đề giả, 5 khóa:", tieu_de(49, sha256(GIA), range(5)))
 tieu_de(50, r, range(7))
 bc = merkle.bang_chung(su_kien, 1)

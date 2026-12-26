@@ -152,9 +152,17 @@ class Chuoi:
         except ValueError as e:     # nhánh mới sai: quay về nhánh cũ
             while self.dinh != a:
                 self._go()
-            for m in reversed(cac_cu):
-                self._noi(m)
-            for m in moi:
-                self.khoi.pop(m)
+            for x in reversed(cac_cu):
+                self._noi(x)
+            self._xoa(m)
             return f"từ chối, {e}"
         return f"tổ chức lại, gỡ {bo} khối" if bo else "nối vào đỉnh"
+
+    def _xoa(self, ma: bytes) -> None:
+        """Xóa một khối không hợp lệ cùng mọi khối con cháu."""
+        sai = {ma}
+        for m, k in self.khoi.items():      # khối cha đứng trước
+            if k.tieu_de.truoc in sai:
+                sai.add(m)
+        for m in sai:
+            del self.khoi[m]

@@ -113,7 +113,7 @@ def kiem(r: bytes, k: tuple, chung: list):
         if tham == b"":
             return None
         if isinstance(tham, bytes):
-            b = chung.pop(0)
+            b = chung.pop(0) if chung else b""
             if keccak256(b) != tham:
                 raise ValueError("nút không khớp mã băm")
             nut = rlp_doc(b)

@@ -3,14 +3,14 @@ import heapq
 import math
 import random
 
-N, BAC, BYTE, MA = 2000, 8, 1_000_000, 36   # nút, kết nối ra, khối, thông báo
+N, BAC, BYTE, MA = 2000, 8, 1_000_000, 36   # nút, số láng giềng tối thiểu, khối, thông báo
 BIT_MS = 50_000                             # đường lên 50 Mbit/s
 
 
 def do_thi(rng):
     ke = [set() for _ in range(N)]
     for a in range(N):
-        while len(ke[a]) < BAC:             # mỗi nút tự mở đủ BAC kết nối
+        while len(ke[a]) < BAC:             # nối thêm tới khi đủ BAC láng giềng
             b = rng.randrange(N)
             if b != a:
                 ke[a].add(b)
@@ -50,7 +50,7 @@ def phat(ke, cach, rng):
             ds = [x for x in ke[b] if x != a]
             rng.shuffle(ds)
             k = {"đẩy": len(ds), "hỏi trước": 0,
-                 "căn n": math.isqrt(len(ds)) + 1}[cach]
+                 "căn n": math.ceil(math.sqrt(len(ds)))}[cach]
             for i, x in enumerate(ds):
                 gui(t, b, x, "khoi" if i < k else "co")
     return sorted(co.values()), byte

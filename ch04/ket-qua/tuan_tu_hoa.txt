@@ -1,6 +1,6 @@
 1. Nối chuỗi không có ranh giới
-   tiền=10 phí=5  -> '105'  1253e9373e781b75
-   tiền=1  phí=05 -> '105'  1253e9373e781b75
+   tiền=11 phí=5  -> '115'  28dae7c8bde2f3ca
+   tiền=1  phí=15 -> '115'  28dae7c8bde2f3ca
 2. Một nội dung JSON, ba chuỗi byte
    42356255f4973765  {"den":"Bình","tien":30}  -> True
    35868db703b0097d  {"tien":30,"den":"Bình"}  -> True

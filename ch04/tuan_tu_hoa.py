@@ -11,7 +11,7 @@ def ngan(b):
 
 
 print("1. Nối chuỗi không có ranh giới")
-for tien, phi in (("10", "5"), ("1", "05")):
+for tien, phi in (("11", "5"), ("1", "15")):
     print(f"   tiền={tien:<2} phí={phi:<2} -> '{tien + phi}'  {ngan((tien + phi).encode())}")
 
 print("2. Một nội dung JSON, ba chuỗi byte")

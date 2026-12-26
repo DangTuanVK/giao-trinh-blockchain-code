@@ -30,8 +30,10 @@ def kiem(gd: dict) -> str:
     X = tru(tru(tong(gd["vao"]), tong(gd["ra"])), E.nhan(gd["phi"]))
     if not kiem_log(H, X, gd["du"]):
         return "từ chối: tổng vào khác tổng ra"
+    if len(gd["khoang"]) != len(gd["ra"]):
+        return "từ chối: thiếu chứng minh khoảng"
     for C, k in zip(gd["ra"], gd["khoang"]):
-        if k is None or not kiem_khoang(C, k):
+        if k is None or not kiem_khoang(C, k, M):
             return "từ chối: thiếu chứng minh khoảng"
     return "chấp nhận"
 
@@ -48,6 +50,9 @@ gd = tao([an], xau, 1)
 X = tru(tru(tong(gd["vao"]), tong(gd["ra"])), E.nhan(1))
 print("100 = 1100 - 1001 + 1  : phép cộng khớp:", kiem_log(H, X, gd["du"]),
       "|", kiem(gd))
+dai = cm_khoang(-1001 % E.n, xau[1][1], 256)
+print("  kèm chứng minh 256 bit :", kiem(dict(gd, khoang=[gd["khoang"][0], dai])))
+print("  bỏ hẳn chứng minh thứ 2:", kiem(dict(gd, khoang=gd["khoang"][:1])))
 a, b = cam_ket(30, 5), cam_ket(30, 6)
 print("hai cam kết của 30 khác nhau:", a != b)
 print("cộng cam kết: C(30,5) + C(12,8) = C(42,13):",

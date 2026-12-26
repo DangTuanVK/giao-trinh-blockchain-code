@@ -67,10 +67,10 @@ class NutKhoi:
         kq, ma = self.chuoi.nhan(k), k.ma()
         self.da_xin.discard(ma)
         if kq == "chưa có khối cha":        # khối mồ côi: xin khối cha
-            self.cho[k.tieu_de.truoc] = (tu, k)
+            self.cho.setdefault(k.tieu_de.truoc, []).append((tu, k))
             self._xin(tu, k.tieu_de.truoc)
         elif ma in self.chuoi.khoi and kq != "đã có":
             self.nhat_ky.append((self.mang.t, ma, kq))
             self.thong_bao(ma, tru=tu)
-            if ma in self.cho:              # con đang chờ khối này
-                self._xu_ly(*self.cho.pop(ma))
+            for con in self.cho.pop(ma, []):    # các con đang chờ khối này
+                self._xu_ly(*con)

@@ -1,1 +1,1 @@
-"""minichain: chuỗi khối thu nhỏ, lớn dần qua các chương 1--9 của giáo trình."""
+"""minichain: chuỗi khối thu nhỏ, lớn dần qua các chương của giáo trình."""

@@ -53,7 +53,8 @@ class Phieu:
 
 def vi_pham(a: Phieu, b: Phieu) -> str:
     """Hai phiếu của cùng một khóa có đủ căn cứ để phạt hay không."""
-    if a.khoa != b.khoa or a.than() == b.than():
+    if (a.khoa != b.khoa or a.than() == b.than()
+            or not (a.dung() and b.dung())):
         return ""
     if a.dich[0] == b.dich[0]:
         return "phiếu kép"
@@ -139,11 +140,15 @@ class ChuoiPoS(Chuoi):
                 < 2 * sum(self.co_phan.values())):
             return ""
         self.bien_minh.add(t)
+        kq = f"biện minh khối {self.cao(t)}"
         if self.cao(t) == self.cao(s) + 1 and self.cao(s) > self.cao(
                 self.chot):
             self.chot = s
-            return f"chốt khối {self.cao(s)}"
-        return f"biện minh khối {self.cao(t)}"
+            kq = f"chốt khối {self.cao(s)}"
+        for a, b in list(self.lien_ket):    # phiếu tới sớm
+            if a == t:
+                kq = self._bien_minh(a, b) or kq
+        return kq
 
     # --- chọn nhánh ---
     def ghost(self) -> bytes:

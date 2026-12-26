@@ -1,6 +1,8 @@
 100 = 30 + 69 + phí 1  : chấp nhận
 100 = 30 + 80 + phí 1  : từ chối: tổng vào khác tổng ra
 100 = 1100 - 1001 + 1  : phép cộng khớp: True | từ chối: thiếu chứng minh khoảng
+  kèm chứng minh 256 bit : từ chối: thiếu chứng minh khoảng
+  bỏ hẳn chứng minh thứ 2: từ chối: thiếu chứng minh khoảng
 hai cam kết của 30 khác nhau: True
 cộng cam kết: C(30,5) + C(12,8) = C(42,13): True
 kích thước chứng minh khoảng 16 bit: 3632 byte; 64 bit: 14528 byte

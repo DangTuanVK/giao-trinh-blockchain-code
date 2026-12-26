@@ -1,4 +1,4 @@
-"""Phí: phí cơ sở EIP-1559, phí theo kích thước ảo, cha trả cho con."""
+"""Phí: phí cơ sở EIP-1559, phí theo kích thước ảo, con trả cho cha."""
 
 
 def phi_co_so(b: int, dung: int, gioi_han: int) -> int:
@@ -39,7 +39,7 @@ if __name__ == "__main__":
     print("chuyển 21000 gas: đốt", dot / GWEI, "gwei, thưởng", thuong / GWEI,
           "gwei, tổng", (dot + thuong) / 10**18, "ETH")
 
-    # Cha trả cho con: mức phí của gói
+    # Con trả cho cha: mức phí của gói
     cha, con = (200, 200), (150, 5050)                   # (vbyte, satoshi)
     print("riêng cha", cha[1] / cha[0], "| riêng con", round(con[1] / con[0], 2),
           "| cả gói", (cha[1] + con[1]) / (cha[0] + con[0]), "sat/vB")

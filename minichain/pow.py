@@ -102,7 +102,10 @@ def kiem_tieu_de(ds, cung_mang: ChuoiPoW) -> int:
                       khoi={cung_mang.goc: cung_mang.khoi[cung_mang.goc]})
     tong, truoc = 0, cung_mang.goc
     for t in ds:
-        if t.truoc != truoc or x.loi_dong_thuan(t, t.ma()):
+        cha = x.khoi[truoc].tieu_de
+        if (t.truoc != truoc or t.chieu_cao != cha.chieu_cao + 1
+                or t.thoi_gian <= cha.thoi_gian
+                or x.loi_dong_thuan(t, t.ma())):
             return 0
         truoc = t.ma()
         x.khoi[truoc] = Khoi(t, ())

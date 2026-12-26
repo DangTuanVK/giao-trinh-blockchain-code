@@ -84,8 +84,8 @@ def cm_khoang(v: int, r: int, m: int) -> list:
     return [cm_bit(v >> i & 1, rs[i]) for i in range(m)]
 
 
-def kiem_khoang(C, cm: list) -> bool:
+def kiem_khoang(C, cm: list, m: int) -> bool:
     T = None
     for i, b in enumerate(cm):
         T = E.cong(T, E.nhan(1 << i, b[0]))
-    return T == C and all(kiem_bit(b) for b in cm)
+    return len(cm) == m and T == C and all(kiem_bit(b) for b in cm)

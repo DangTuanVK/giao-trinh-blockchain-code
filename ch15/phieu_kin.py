@@ -5,9 +5,11 @@ người kiểm không nhìn thấy nhân chứng."""
 from minichain import merkle
 from minichain.bam import sha256
 
+P = 2**64 - 2**32 + 1               # phép cộng số tiền lấy mô-đun P
+
 
 def b8(v: int) -> bytes:
-    return v.to_bytes(8, "big")
+    return (v % P).to_bytes(8, "big")
 
 
 def khoa(bi_mat: bytes) -> bytes:
@@ -29,7 +31,7 @@ def quan_he(cong_khai: dict, w: dict) -> bool:
             and nullifier(w["bi_mat"], w["rho"]) == cong_khai["null"]
             and [phieu(*r) for r in w["ra"]] == cong_khai["ra"]
             and all(0 <= r[0] < 2**32 for r in w["ra"])
-            and w["v"] == sum(r[0] for r in w["ra"]))
+            and (w["v"] - sum(r[0] for r in w["ra"])) % P == 0)
 
 
 class Quy:
