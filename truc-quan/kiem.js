@@ -76,5 +76,38 @@ console.log("kiến trúc: khớp mã Python");
 
 const py = fs.readFileSync(path.join(__dirname, "../phuluc/ket-qua/ba_nut.txt"), "utf8").split("\n");
 const lech = ra.filter((s, i) => s !== py[i]);
+// trang tạo địa chỉ ví: so với kết quả của Chương 3 và thư viện của Node
+async function kiemVi() {
+  const V = require("./vi.js"), dc = doc("ch03/ket-qua/dia_chi.txt"), vp = doc("ch03/ket-qua/vi_phan_cap.txt");
+  can(V.TU.join(" ") === doc("ch03/tu_bip39.txt").trim().split(/\s+/).join(" "), "danh sách từ");
+  const k = new Uint8Array(32).fill(0x46);
+  for (const [t, nhan] of [["p2pkh", "Bitcoin P2PKH : "], ["p2wpkh", "Bitcoin P2WPKH: "], ["p2tr", "Bitcoin P2TR  : "],
+    ["eth", "Ethereum      : "], ["sol", "Solana        : "], ["xlm", "Stellar       : "], ["fabric", "Fabric, SKI   : "]]) {
+    const x = V.taoDiaChi(t, k);
+    can(dc.includes(nhan + x.diaChi + "\n") && x.phan.join("") === x.diaChi, t);
+    can(t === "fabric" || V.kiemDiaChi(t, x.diaChi)[0], "kiểm " + t);
+  }
+  can(V.taoDiaChi("mini", sha256(chu("giao trinh:An"))).diaChi === an.diaChi, "minichain");
+  const w = V.taoDiaChi("p2wpkh", k).diaChi;
+  can(!V.kiemDiaChi("p2wpkh", w.slice(0, 10) + (w[10] === "q" ? "p" : "q") + w.slice(11))[0], "Bech32 sai một ký tự");
+  can(vp.includes("7f...7f: " + V.cumTu(new Uint8Array(16).fill(0x7f)).map(x => x.tu).join(" ")), "BIP-39");
+  const cum = V.cumTu(new Uint8Array(16)).map(x => x.tu), S = await V.hatGiong(cum.join(" "));
+  can(vp.includes("00...00: " + cum.join(" ")) && V.cumDung(cum) && !V.cumDung([...cum.slice(0, 11), "zoo"]), "cụm từ");
+  can(hex(S) === crypto.pbkdf2Sync(cum.join(" "), "mnemonic", 2048, 64, "sha512").toString("hex"), "PBKDF2");
+  for (const [n, m] of [[20, 5], [200, 300]])
+    can(hex(V.hmac512(new Uint8Array(n).fill(7), new Uint8Array(m)))
+      === crypto.createHmac("sha512", Buffer.alloc(n, 7)).update(Buffer.alloc(m)).digest("hex"), "HMAC");
+  const cuoi = (s, d) => V.b32(V.theoDuong(s, d).pop().d);
+  for (const [t, d] of [["p2wpkh", "m/84'/0'/0'/0/0"], ["p2tr", "m/86'/0'/0'/0/0"], ["eth", "m/44'/60'/0'/0/0"], ["eth", "m/44'/60'/0'/0/1"]])
+    can(vp.includes(d + (d.length < 16 ? " : " : ": ") + V.taoDiaChi(t, cuoi(S, d)).diaChi), d);
+  can(vp.includes("phụ: " + V.taoDiaChi("eth", cuoi(await V.hatGiong(cum.join(" "), "Hà Nội"), "m/44'/60'/0'/0/0")).diaChi), "mật khẩu phụ");
+  const co = Object.getOwnPropertyDescriptor(globalThis, "crypto");      // thử nhánh tự tính PBKDF2
+  Object.defineProperty(globalThis, "crypto", { value: undefined, configurable: true });
+  const S2 = await V.hatGiong(cum.join(" "));
+  Object.defineProperty(globalThis, "crypto", co);
+  can(hex(S2) === hex(S), "PBKDF2 tự tính");
+  console.log("tạo địa chỉ ví: khớp kết quả Chương 3");
+}
+
 console.log(lech.length ? "LỆCH:\n" + lech.join("\n") : `${ra.length} dòng khớp bản Python`);
-process.exit(lech.length ? 1 : 0);
+kiemVi().then(() => process.exit(lech.length ? 1 : 0));

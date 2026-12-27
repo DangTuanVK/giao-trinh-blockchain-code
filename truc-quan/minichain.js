@@ -159,12 +159,14 @@ function kiemEd(A, m, ck) {
 
 // --- khóa, giao dịch, trạng thái, vùng chờ ---
 const diaChi = k => hex(sha256(noi(chu("dia chi:"), k)).subarray(0, 20));
+function tachKhoa(hatGiong) {                // hạt giống 32 byte -> số bí mật, tiền tố, khóa công khai
+  const h = sha512(hatGiong), a = soLE(h.subarray(0, 32)) & (1n << 254n) - 8n | 1n << 254n;
+  return { a, tienTo: h.subarray(32), A: nen(nhan(a, B)) };
+}
 class Khoa {
   constructor(ten) {
-    const h = sha512(sha256(chu("giao trinh:" + ten)));
-    const a = soLE(h.subarray(0, 32)) & (1n << 254n) - 8n | 1n << 254n;
     this.ten = ten;
-    this.hat = { a, tienTo: h.subarray(32), A: nen(nhan(a, B)) };
+    this.hat = tachKhoa(sha256(chu("giao trinh:" + ten)));
     this.congKhai = this.hat.A;
     this.diaChi = diaChi(this.congKhai);
   }
@@ -453,4 +455,4 @@ class Nut {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { hex, chu, sha256, sha512, kyEd, kiemEd, tinhLaiR, Khoa, GiaoDich, Chuoi, Khoi, Mang, Nut };
+  module.exports = { hex, tuHex, noi, soByte, tuByte, tachKhoa, chu, sha256, sha512, kyEd, kiemEd, tinhLaiR, Khoa, GiaoDich, Chuoi, Khoi, Mang, Nut };
