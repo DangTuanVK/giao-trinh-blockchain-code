@@ -172,10 +172,12 @@ const MIEN = chu("minichain/giao-dich:");
 class GiaoDich {
   constructor(o) { Object.assign(this, o); }   // chuoi, khoa, so, den, tien, phi, chuKy
   get gui() { return diaChi(this.khoa); }
-  than() {
-    return noi([1], soByte(this.chuoi, 4), this.khoa, soByte(this.so, 8),
-      tuHex(this.den), soByte(this.tien, 8), soByte(this.phi, 8), [0, 0]);
+  truong() {                                // các trường của phần thân, theo thứ tự byte
+    return { phienBan: [1], chuoi: soByte(this.chuoi, 4), khoa: this.khoa,
+      so: soByte(this.so, 8), den: tuHex(this.den), tien: soByte(this.tien, 8),
+      phi: soByte(this.phi, 8), daiGhiChu: [0, 0] };
   }
+  than() { return noi(...Object.values(this.truong())); }
   ma() { return hex(sha256(this.than())); }
   raByte() { return noi(this.than(), this.chuKy); }
   static ky(k, so, den, tien, phi) {
@@ -228,17 +230,18 @@ class VungCho {
 }
 
 // --- cây Merkle, tiêu đề, khối ---
-function goc(ds) {
-  if (!ds.length) return sha256(new Uint8Array());
-  let u = ds.map(d => sha256(noi([0], d)));
+function tangMerkle(ds) {                   // các tầng, từ lá lên gốc
+  let u = ds.length ? ds.map(d => sha256(noi([0], d))) : [sha256(new Uint8Array())];
+  const r = [u];
   while (u.length > 1) {
     const t = [];
     for (let i = 0; i < u.length; i += 2)
       t.push(i + 1 < u.length ? sha256(noi([1], u[i], u[i + 1])) : u[i]);
-    u = t;
+    r.push(u = t);
   }
-  return u[0];
+  return r;
 }
+const goc = ds => tangMerkle(ds).pop()[0];
 const gocGiaoDich = gds => hex(goc(gds.map(g => g.raByte())));
 const gocTrangThai = tt => hex(goc([...tt.tk].sort((a, b) => a[0] < b[0] ? -1 : 1)
   .map(([d, [v, so]]) => noi(tuHex(d), soByte(v, 8), soByte(so, 8)))));
@@ -253,12 +256,15 @@ const congCua = b => Number(2n ** 256n / (mucTieu(b) + 1n));
 
 class Khoi {
   constructor(t, giaoDich) { this.tieuDe = t; this.giaoDich = giaoDich; }
-  raByte() {
+  truong() {                                // các trường của tiêu đề, theo thứ tự byte
     const t = this.tieuDe;
-    const b = noi([1], soByte(t.chieuCao, 8), tuHex(t.truoc), tuHex(t.gocGd),
-      tuHex(t.gocTt), soByte(t.thoiGian, 8), tuHex(t.nguoiTao));
-    return t.mucTieu ? noi(b, soByte(t.mucTieu, 4), soByte(t.nonce, 8)) : b;
+    const r = { phienBan: [1], chieuCao: soByte(t.chieuCao, 8), truoc: tuHex(t.truoc),
+      gocGd: tuHex(t.gocGd), gocTt: tuHex(t.gocTt), thoiGian: soByte(t.thoiGian, 8),
+      nguoiTao: tuHex(t.nguoiTao) };
+    if (t.mucTieu) { r.mucTieu = soByte(t.mucTieu, 4); r.nonce = soByte(t.nonce, 8); }
+    return r;
   }
+  raByte() { return noi(...Object.values(this.truong())); }
   ma() { return this._ma || (this._ma = hex(sha256(this.raByte()))); }
   dao() {                                   // thử nonce 0, 1, 2, ...
     const T = mucTieu(this.tieuDe.mucTieu);

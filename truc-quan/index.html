@@ -35,7 +35,7 @@ code,.ma{font-family:var(--mono);font-size:.92em}
 .the .dinh{font-size:15px}.the .dinh b{font-family:var(--mono)}
 .sd{display:grid;grid-template-columns:44px 1fr 34px;gap:8px;align-items:center;font-size:15px}.sd div{height:12px;background:var(--bg);border-radius:2px}.sd div i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .4s}
 .sd span:last-child{text-align:right;font-variant-numeric:tabular-nums}.sd.doi i{background:var(--cam)}
-.cho{font-size:14px;color:var(--mo);flex:1;min-height:42px}.cho b{color:var(--ink);font-weight:500}
+.cho{font-size:14px;color:var(--mo);flex:1;min-height:42px}.cho button{display:block;width:100%;text-align:left;margin-top:4px;padding:4px 8px}
 /* cây */
 #cay{overflow-x:auto;background:var(--mat);border-radius:8px}#cay svg{display:block}
 #cay g[tabindex]{cursor:pointer}#cay rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}#cay .ngoai rect{stroke-dasharray:5 4;fill:none;stroke:var(--mo)}#cay .ngoai text{fill:var(--mo)}
@@ -43,13 +43,23 @@ code,.ma{font-family:var(--mono);font-size:.92em}
 #cay text{fill:var(--ink);font-size:14px}#cay .h{font-weight:700}#cay .m{font-family:var(--mono);font-size:13px}#cay path{stroke:var(--mo);stroke-width:1.6;fill:none}#cay .the1{fill:var(--cam)}#cay .chu1{fill:#111;font-weight:700;font-size:13px}
 /* hai cột */
 .hai{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 14px;font-size:15px}dt{color:var(--mo)}dd{margin:0;overflow-wrap:anywhere}dd .ma b{color:var(--camchu)}
+#cautruc{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-bottom:24px}
+.hop{background:var(--mat);border:1.5px solid var(--ink);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:0 0 8px;font-size:16px;font-weight:700}h4 span{font-weight:400;color:var(--mo)}
+.tr{display:grid;grid-template-columns:minmax(0,1.1fr) 40px minmax(0,1.5fr);gap:10px;width:100%;min-height:34px;align-items:center;text-align:left;font-size:15px;font-weight:400;border:0;border-top:1px solid var(--ke);border-radius:0;padding:4px 8px;background:none}
+.tr span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}.tr .ma{overflow-wrap:anywhere}.tr.dau{color:var(--mo);font-size:14px;border:0;min-height:0}
+button.tr:hover{background:var(--bg)}.tr[aria-pressed=true],.byte .sang{background:var(--cam)!important;color:#111}
+.nghia{border-top:1px solid var(--ke);padding-top:10px;font-size:15px;min-height:5.6em}
+.byte{font:13px/1.75 var(--mono);overflow-wrap:break-word}.byte span{cursor:pointer;color:var(--mo)}.byte .le{color:var(--ink);background:var(--bg)}
+.bam{margin:12px 0 0;font-size:15px}.bam .ma{display:block;overflow-wrap:anywhere}.bam b{color:var(--camchu)}
+.ds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.ds [aria-pressed=true]{border:2px solid var(--cam)}
+.merkle{overflow-x:auto}.merkle svg{display:block}.merkle rect{fill:var(--bg);stroke:var(--ink)}.merkle .goc{stroke:var(--cam);stroke-width:2.5}.merkle path{stroke:var(--mo);stroke-width:1.4}.merkle text{fill:var(--ink);font:13px var(--mono);text-anchor:middle}.merkle .nhan{font-family:inherit;fill:var(--mo)}
 form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}form label{display:grid;gap:3px;font-size:14px;color:var(--mo)}form input{width:92px}
 #kq{margin-top:12px;display:grid;gap:8px}#kq div{border-top:1px solid var(--ke);padding-top:8px}#kq b{color:var(--camchu)}
 #nk{list-style:none;margin:0;padding:0;font-size:14px;max-height:340px;overflow:auto}#nk li{display:grid;grid-template-columns:52px minmax(0,1fr);padding:5px 0;border-top:1px solid var(--ke)}#nk span{font-family:var(--mono);color:var(--mo)}
 #bao{min-height:24px;margin-top:8px;color:var(--camchu);font-size:15px}
 footer{color:var(--mo);font-size:14px}footer p{max-width:1240px}
-@media(max-width:820px){.hai{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hai,#cautruc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#nut{gap:6px}.the{padding:9px 7px}.sd{grid-template-columns:36px 1fr;gap:3px;font-size:13px}.sd div{display:none}.the button{padding:4px;font-size:14px}.the .dinh{font-size:13px}.cho{font-size:13px}.day button{padding:4px 6px;font-size:13px}.mat{width:44px;height:44px;margin-left:-22px;top:32px;font-size:20px}}
 </style></head><body>
 <header><h1>Phòng thí nghiệm minichain</h1>
@@ -65,12 +75,15 @@ footer{color:var(--mo);font-size:14px}footer p{max-width:1240px}
 
 <section><h2>Cây khối</h2><div id="cay"></div></section>
 
+<section id="soi"><h2>Cấu trúc khối và giao dịch</h2>
+<p>Chọn khối trên cây, hoặc chọn giao dịch trong vùng chờ của một nút. Bấm vào một trường để thấy ý nghĩa và vị trí của trường trong dãy byte, đánh số từ 0.</p>
+<div class="hai" id="cautruc"><div id="khoi"></div><div id="gdct"></div></div><div id="thu"></div></section>
+
 <section><div class="hai"><div>
 <h2>Ký một giao dịch</h2>
 <form id="gd"><label>Từ<select id="tu"></select></label><label>Tới<select id="den"></select></label>
 <label>Số tiền<input id="tien" type="number" min="1" max="120" value="5" required></label><label>Phí<input id="phi" type="number" min="0" max="50" value="1" required></label>
 <label>Gửi tới nút<select id="toi"><option>A</option><option>B</option><option>C</option></select></label><button>Ký và gửi</button></form>
-<h2 style="margin-top:28px" id="soi">Khối đang chọn</h2><div id="khoi"></div>
 </div><div><h2>Nhật ký</h2><ul id="nk"></ul></div></div></section>
 
 <footer><p>Mã băm, chữ ký Ed25519 và bằng chứng công việc được tính thật trong trình duyệt, theo đúng định dạng byte của minichain bằng Python trong Giáo trình Công nghệ Blockchain. Tiền trên trang là tiền giả định. Khóa suy từ tên, không dùng cho tài sản thật.</p></footer>
@@ -106,7 +119,7 @@ function moi() {
   for (const n of nut) n.khiXuLy = (x, k, kq, tu) => {
     if (tu) ghi(`${x.ten} nhận khối ${k.tieuDe.chieuCao} (${ngan(k.ma())}): ${kq}`);
   };
-  chon = nut[0].chuoi.goc; buoc = 0; $("nk").innerHTML = ""; $("bao").textContent = "";
+  chon = nut[0].chuoi.goc; chonGd = null; buoc = 0; $("nk").innerHTML = ""; $("bao").textContent = "";
   ghi("Sổ ban đầu: An 100, Bình 20, Chi 0");
 }
 
@@ -151,7 +164,7 @@ function dao(ten, thoiDiem) {
     const dung = new Set([...tatCa.values()].filter(x => x.k.tieuDe.chieuCao === h).map(x => x.lan));
     let lan = tatCa.get(k.tieuDe.truoc).lan;
     while (dung.has(lan)) lan++;
-    tatCa.set(k.ma(), { k, lan, ai: ten }); chon = k.ma();
+    tatCa.set(k.ma(), { k, lan, ai: ten }); chon = k.ma(); chonGd = null;
     ghi(`${ten} đào được khối ${h} (${ngan(k.ma())}) sau ${k.tieuDe.nonce + 1} lần băm, ${k.giaoDich.length} giao dịch`);
   });
 }
@@ -167,7 +180,8 @@ function guiGd(ten, k, den, tien, phi) {
   const dangCho = [...n.vungCho.gd.values()].filter(g => g.gui === k.diaChi && g.so >= dau);
   const so = dau + dangCho.length, no = dangCho.reduce((s, g) => s + g.tien + g.phi, 0);
   if (no + tien + phi > soDu) return `Theo sổ của ${ten}, ${k.ten} có ${soDu}${no ? `, đã hẹn chi ${no}` : ""}: không đủ ${tien + phi}.`;
-  n.vungCho.them(GiaoDich.ky(k, so, den.diaChi, tien, phi));
+  chonGd = GiaoDich.ky(k, so, den.diaChi, tien, phi);
+  n.vungCho.them(chonGd);
   ghi(`${k.ten} ký giao dịch số ${so}: chuyển ${tien} cho ${den.ten}, phí ${phi}, gửi tới nút ${ten}`);
   return "";
 }
@@ -190,9 +204,9 @@ const BUOC = [
   { ten: "Bước 4: giao dịch bị gỡ được ghi lại", chu: "Giao dịch của An vẫn nằm trong vùng chờ của A. A đào khối 5. Hãy đoán: chữ ký cũ của An còn dùng được không?",
     giai: "Còn, vì số thứ tự kế tiếp của An đã trở về 1, đúng số trong giao dịch. Sổ cuối cùng là An 63, Bình 38, Chi 15, Thợ 4, tổng 120 như ban đầu.",
     lam() { dao("A", 5000); return 5900; } },
-  { ten: "Bước 5: thử sửa sổ", chu: "Khối 1 đã được chọn ở phần Khối đang chọn. Hãy đổi số tiền và thử ba cách gian lận. Hãy đoán: đào lại khối có đủ để qua mặt một nút mới không?",
+  { ten: "Bước 5: thử sửa sổ", chu: "Khối 1 đã được chọn ở phần Cấu trúc khối và giao dịch. Hãy đổi số tiền và thử ba cách gian lận. Hãy đoán: đào lại khối có đủ để qua mặt một nút mới không?",
     giai: "Mỗi cách bị một phép kiểm khác nhau chặn: gốc giao dịch, bằng chứng công việc, chữ ký. Người có nhiều máy đào vượt được hai phép kiểm đầu, nhưng không ký thay An được.",
-    lam() { chon = nut[0].chuoi.duong()[1]; setTimeout(() => $("soi").scrollIntoView({ block: "start", behavior: giam.matches ? "auto" : "smooth" }), 60); return 0; } },
+    lam() { chon = nut[0].chuoi.duong()[1]; chonGd = null; setTimeout(() => $("soi").scrollIntoView({ block: "start", behavior: giam.matches ? "auto" : "smooth" }), 60); return 0; } },
   { ten: "Tự do thí nghiệm", chu: "Dùng các nút trên trang để dựng kịch bản riêng. Gợi ý: cắt cả hai dây và cho ba nút cùng đào; hoặc để An chi cùng một khoản ở hai phía khi mạng đứt.", giai: "Sau khi nối dây, các nút chưa đổi sổ ngay: nút chỉ biết có khối mới khi được báo. Hãy đào thêm một khối để thông báo lan đi. Khi hai nhánh có tổng công bằng nhau, mỗi nút giữ nhánh đến trước." },
 ];
 function veBuoc(giai) {
@@ -230,7 +244,7 @@ function veNut() {
       return `<div class="sd ${m.t - soCu[kh][1] < 400 && soCu[kh][1] > 0 ? "doi" : ""}"><span>${k.ten}</span><div><i style="width:${v / 1.2}%"></i></div><span>${v}</span></div>`;
     }).join("");
     const cho = [...n.vungCho.gd.values()].filter(g => g.so >= (c.tt.tk.get(g.gui) || [0, 0])[1]);
-    return `<div class="the"><div class="dinh">Khối ${c.cao()}, đỉnh <b>${ngan(c.dinh)}</b></div>${sd}<div class="cho">Vùng chờ: ${cho.length ? cho.map(g => `<br><b>${chuGd(g)}</b>`).join("") : "trống"}</div><button data-dao="${n.ten}" ${ban ? "disabled" : ""}>Đào khối ở ${n.ten}</button></div>`;
+    return `<div class="the"><div class="dinh">Khối ${c.cao()}, đỉnh <b>${ngan(c.dinh)}</b></div>${sd}<div class="cho">Vùng chờ: ${cho.length ? cho.map(g => `<button data-cho="${g.gui + g.so}" data-nut="${n.ten}">${chuGd(g)}</button>`).join("") : "trống"}</div><button data-dao="${n.ten}" ${ban ? "disabled" : ""}>Đào khối ở ${n.ten}</button></div>`;
   }).join("");
 }
 function veCay() {
@@ -249,20 +263,75 @@ function veCay() {
   if (k && k.clientWidth > $("cay").clientWidth && veCay.w !== w) $("cay").scrollLeft = w;
   veCay.w = w;
 }
-let khoiCu = "";
+// --- cấu trúc khối và giao dịch: mỗi trường ứng với một đoạn trong dãy byte ---
+const rut = s => s.slice(0, 10) + "…";
+const Y = {                                 // tên trường, giá trị đọc được, ý nghĩa
+  k: {
+    phienBan: ["Phiên bản", () => "1", "Số hiệu của định dạng tiêu đề."],
+    chieuCao: ["Chiều cao", t => t.chieuCao, "Số thứ tự của khối, tính từ khối gốc là 0."],
+    truoc: ["Mã khối cha", t => t.chieuCao ? rut(t.truoc) : "toàn số 0", "Mã băm tiêu đề của khối liền trước. Trường này nối các khối thành chuỗi: sửa khối cha thì mã khối cha đổi và liên kết bị đứt."],
+    gocGd: ["Gốc giao dịch", t => rut(t.gocGd), "Gốc của cây Merkle tính từ các giao dịch trong thân khối. Nhờ trường này, tiêu đề cam kết toàn bộ thân khối bằng 32 byte."],
+    gocTt: ["Gốc trạng thái", t => rut(t.gocTt), "Gốc Merkle của mọi tài khoản sau khi thực thi khối, mỗi tài khoản gồm địa chỉ, số dư và số thứ tự."],
+    thoiGian: ["Thời gian", t => t.thoiGian + " ms", "Thời điểm tạo khối, phải lớn hơn thời gian của khối cha."],
+    nguoiTao: ["Người tạo khối", t => t.chieuCao ? `${TEN[t.nguoiTao]}, ${rut(t.nguoiTao)}` : "không có", "Địa chỉ nhận phí của các giao dịch trong khối."],
+    mucTieu: ["Mục tiêu", t => "0x" + t.mucTieu.toString(16), "Ngưỡng của bằng chứng công việc, viết ở dạng thu gọn. Mã khối phải không vượt quá ngưỡng này."],
+    nonce: ["Nonce", t => t.nonce, "Số được thử lần lượt từ 0 cho tới khi mã khối đạt mục tiêu."],
+  },
+  g: {
+    phienBan: ["Phiên bản", () => "1", "Số hiệu của định dạng giao dịch."],
+    chuoi: ["Mã chuỗi", g => g.chuoi, "Số hiệu của mạng, ngăn việc phát lại giao dịch trên một chuỗi khác."],
+    khoa: ["Khóa công khai", g => `${TEN[g.gui]}, ${rut(hex(g.khoa))}`, "Khóa Ed25519 của người gửi, dùng để kiểm chữ ký. Địa chỉ người gửi là 20 byte đầu của mã băm tính từ khóa này."],
+    so: ["Số thứ tự", g => g.so, "Số giao dịch người gửi đã thực hiện trước đó. Mỗi số chỉ dùng được một lần nên giao dịch không thể ghi vào sổ hai lần."],
+    den: ["Người nhận", g => `${TEN[g.den]}, ${rut(g.den)}`, "Địa chỉ 20 byte của người nhận."],
+    tien: ["Số tiền", g => g.tien, "Khoản chuyển cho người nhận."],
+    phi: ["Phí", g => g.phi, "Khoản trả cho người tạo khối."],
+    daiGhiChu: ["Độ dài ghi chú", () => "0", "Số byte của ghi chú đi kèm. Trang này không dùng ghi chú."],
+    chuKy: ["Chữ ký", g => rut(hex(g.chuKy)), "Chữ ký Ed25519 tính trên 83 byte phía trước, đặt sau nhãn “minichain/giao-dich:”. Đổi bất kỳ byte nào trong phần đó thì chữ ký không còn đúng."],
+  },
+};
+const truong = { k: "truoc", g: "tien" };   // trường đang được đánh dấu
+function bangTruong(loai, ds, vat) {
+  const ten = Object.keys(ds), c = ten.includes(truong[loai]) ? truong[loai] : ten[0];
+  let i = 0;
+  const vt = {};
+  for (const x of ten) { vt[x] = i; i += ds[x].length; }
+  const cuoi = vt[c] + ds[c].length - 1;
+  return `<div class="tr dau"><span>Trường</span><span>Byte</span><span>Giá trị</span></div>`
+    + ten.map(x => `<button class="tr" data-loai="${loai}" data-tr="${x}" aria-pressed="${x === c}"><span>${Y[loai][x][0]}</span><span>${ds[x].length}</span><span class="ma">${Y[loai][x][1](vat)}</span></button>`).join("")
+    + `<p class="nghia"><b>${Y[loai][c][0]}</b>, ${cuoi > vt[c] ? `byte ${vt[c]} tới ${cuoi}` : `byte ${vt[c]}`}. ${Y[loai][c][2]}</p>`
+    + `<div class="byte" aria-label="Dãy byte dạng thập lục phân">${ten.map((x, j) => `<span class="${j % 2 ? "le" : ""} ${x === c ? "sang" : ""}" data-loai="${loai}" data-tr="${x}">${hex(ds[x]).replace(/../g, "$& ")}</span>`).join("")}</div>`;
+}
+function hinhMerkle(gds) {
+  const tang = tangMerkle(gds.map(g => g.raByte())), W = 92, H = 28, DX = 104, DY = 52, cao = tang.length;
+  const w = tang[0].length * DX, h = cao * DY - DY + H + 24, x = [tang[0].map((_, i) => i * DX + DX / 2)];
+  for (let i = 1; i < cao; i++) x.push(tang[i].map((_, j) => 2 * j + 1 < x[i - 1].length ? (x[i - 1][2 * j] + x[i - 1][2 * j + 1]) / 2 : x[i - 1][2 * j]));
+  const y = i => 1 + (cao - 1 - i) * DY;
+  let s = "";
+  for (let i = 1; i < cao; i++) x[i - 1].forEach((a, j) => { s += `<path d="M${a} ${y(i - 1)}L${x[i][j >> 1]} ${y(i) + H}"/>`; });
+  tang.forEach((u, i) => u.forEach((v, j) => { s += `<rect class="${i === cao - 1 ? "goc" : ""}" x="${x[i][j] - W / 2}" y="${y(i)}" width="${W}" height="${H}" rx="4"/><text x="${x[i][j]}" y="${y(i) + 19}">${hex(v).slice(0, 8)}</text>`; }));
+  gds.forEach((_, j) => { s += `<text class="nhan" x="${x[0][j]}" y="${h - 4}">giao dịch ${j + 1}</text>`; });
+  return `<div class="merkle"><svg width="${w}" height="${h}" role="img" aria-label="Cây Merkle của ${gds.length} giao dịch">${s}</svg></div>`;
+}
+let khoiCu = "", chonGd = null;
 function veKhoi() {
-  if (khoiCu === chon) return;
+  const { k, ai } = tatCa.get(chon), t = k.tieuDe, gds = k.giaoDich, ma = chon.replace(/^0+/, z => `<b>${z}</b>`);
+  const g = chonGd || gds[0], trong = gds.indexOf(g);
+  $("khoi").innerHTML = `<h3>${t.chieuCao ? `Khối ${t.chieuCao}, nút ${ai} đào` : "Khối gốc"}</h3>
+<div class="hop"><h4>Tiêu đề khối <span>${k.raByte().length} byte</span></h4>${bangTruong("k", k.truong(), t)}
+<p class="bam">SHA-256 của ${k.raByte().length} byte trên là <strong>mã khối</strong>:<span class="ma">${t.chieuCao ? ma : chon}</span></p></div>
+<div class="hop"><h4>Thân khối <span>${gds.length ? `${gds.length} giao dịch, ${147 * gds.length} byte` : "không có giao dịch"}</span></h4>`
+    + (gds.length ? `<div class="ds">${gds.map((x, i) => `<button data-gd="${i}" aria-pressed="${i === trong}">${i + 1}. ${chuGd(x)}</button>`).join("")}</div>
+<p>Cây Merkle băm ${gds.length > 1 ? "từng giao dịch thành một lá, sau đó băm từng cặp cho tới gốc. Gốc (viền cam) được" : "giao dịch thành lá. Khối chỉ có một giao dịch nên lá cũng là gốc, được"} ghi vào trường Gốc giao dịch của tiêu đề.</p>${hinhMerkle(gds)}`
+      : `<p>${t.chieuCao ? "Vùng chờ trống khi đào nên khối chỉ có tiêu đề." : "Khối gốc chỉ ghi sổ ban đầu qua gốc trạng thái."}</p>`) + "</div>";
+  $("gdct").innerHTML = g ? `<h3>${trong < 0 ? "Giao dịch đang xem, chưa thuộc khối bên cạnh" : `Giao dịch ${trong + 1} của khối ${t.chieuCao}`}</h3>
+<div class="hop"><h4>${chuGd(g)} <span>${g.raByte().length} byte</span></h4>${bangTruong("g", { ...g.truong(), chuKy: g.chuKy }, g)}
+<p class="bam">SHA-256 của ${g.than().length} byte đầu (không tính chữ ký) là <strong>mã giao dịch</strong>:<span class="ma">${g.ma()}</span></p></div>`
+    : `<h3>Giao dịch</h3><div class="hop"><p>Khối này không có giao dịch. Hãy chọn khối có ghi “gd” trên cây, hoặc ký một giao dịch mới.</p></div>`;
+  if (khoiCu === chon) return;              // giữ kết quả gian lận khi chỉ đổi trường
   khoiCu = chon;
-  const { k, ai } = tatCa.get(chon), t = k.tieuDe, goc0 = !t.chieuCao;
-  const ma = s => `<span class="ma">${s.replace(/^0+/, z => `<b>${z}</b>`)}</span>`;
-  $("khoi").innerHTML = `<dl><dt>Khối</dt><dd>${goc0 ? "khối gốc" : `${t.chieuCao}, do nút ${ai} đào lúc ${t.thoiGian} ms`}</dd><dt>Mã khối</dt><dd>${goc0 ? `<span class="ma">${chon}</span>` : ma(chon)}</dd>`
-    + (goc0 ? "" : `<dt>Khối cha</dt><dd><span class="ma">${t.truoc}</span></dd>`)
-    + `<dt>Gốc giao dịch</dt><dd><span class="ma">${t.gocGd}</span></dd><dt>Gốc trạng thái</dt><dd><span class="ma">${t.gocTt}</span></dd>`
-    + (goc0 ? "" : `<dt>Nonce</dt><dd>${t.nonce}, trung bình cần ${congCua(t.mucTieu)} lần băm</dd>`)
-    + `<dt>Giao dịch</dt><dd>${k.giaoDich.map(chuGd).join("<br>") || "không có"}</dd></dl>`
-    + (k.giaoDich.length ? `<h3>Thử sửa khối này</h3><p>Đổi số tiền của giao dịch đầu tiên, sau đó gửi khối cho một nút mới đang tải chuỗi.</p>
-<form id="gian"><label>Số tiền mới<input id="sua" type="number" min="0" max="120" value="${k.giaoDich[0].tien + 20}"></label>
-<button name="c" value="0">Chỉ sửa số tiền</button><button name="c" value="1">Sửa và tính lại gốc</button><button name="c" value="2">Sửa, tính lại, đào lại</button></form><div id="kq" role="status"></div>` : `<p>Chọn một khối có giao dịch để thử sửa.</p>`);
+  $("thu").innerHTML = gds.length ? `<h3>Thử sửa khối này</h3><p>Đổi số tiền của giao dịch đầu tiên, sau đó gửi khối cho một nút mới đang tải chuỗi.</p>
+<form id="gian"><label>Số tiền mới<input id="sua" type="number" min="0" max="120" value="${gds[0].tien + 20}"></label>
+<button name="c" value="0">Chỉ sửa số tiền</button><button name="c" value="1">Sửa và tính lại gốc</button><button name="c" value="2">Sửa, tính lại, đào lại</button></form><div id="kq" role="status"></div>` : `<p>Chọn một khối có giao dịch để thử sửa.</p>`;
 }
 function gianLan(cach) {
   const { k } = tatCa.get(chon), g0 = k.giaoDich[0], tien = Math.max(0, Math.floor(Number($("sua").value) || 0));
@@ -304,6 +373,7 @@ const tuDo = () => {                        // rời kịch bản khi tự bấm
 $("mang").onclick = e => {
   const d = e.target.dataset;
   if (d.day) { doiDay(d.day, !cat[d.day]); tuDo(); if (!cat[d.day]) $("bao").textContent = "Dây đã nối. Các nút biết khối mới khi có thông báo: hãy đào thêm một khối."; ve(); }
+  if (d.cho) { chonGd = N(d.nut).vungCho.gd.get(d.cho); veKhoi(); $("gdct").scrollIntoView({ block: "start", behavior: giam.matches ? "auto" : "smooth" }); }
   if (d.dao) { $("bao").textContent = ""; tuDo(); dao(d.dao); chayTiep(); ve(); }
 };
 $("gd").onsubmit = e => {
@@ -314,10 +384,18 @@ $("gd").onsubmit = e => {
   if (!loi) tuDo();
   ve(); $("mang").scrollIntoView({ block: "nearest", behavior: giam.matches ? "auto" : "smooth" });
 };
-const chonKhoi = e => { const g = e.target.closest("[data-ma]"); if (g) { chon = g.dataset.ma; ve(); } };
+const chonKhoi = e => { const g = e.target.closest("[data-ma]"); if (g) { chon = g.dataset.ma; chonGd = null; ve(); } };
 $("cay").onclick = chonKhoi;
 $("cay").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chonKhoi(e); } };
-$("khoi").addEventListener("submit", e => { e.preventDefault(); gianLan(Number(e.submitter ? e.submitter.value : 0)); });
+$("cautruc").onclick = e => {
+  const x = e.target.closest("[data-tr],[data-gd]");
+  if (!x) return;
+  const d = x.dataset, laNut = x.tagName === "BUTTON";
+  if (d.tr) truong[d.loai] = d.tr; else chonGd = tatCa.get(chon).k.giaoDich[d.gd];
+  veKhoi();
+  if (laNut) $("cautruc").querySelector(d.tr ? `button[data-loai="${d.loai}"][data-tr="${d.tr}"]` : `[data-gd="${d.gd}"]`).focus({ preventScroll: true });
+};
+$("thu").addEventListener("submit", e => { e.preventDefault(); gianLan(Number(e.submitter ? e.submitter.value : 0)); });
 
 moi(); veBuoc(); ve();
 }
