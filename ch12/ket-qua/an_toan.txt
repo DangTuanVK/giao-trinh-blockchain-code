@@ -1,0 +1,14 @@
+biên giảm giá omega để không có nợ xấu
+  theta = 0.80, oracle cao hơn 0%: 16.00%
+  theta = 0.80, oracle cao hơn 5%: 11.80%
+  theta = 0.65, oracle cao hơn 0%: 31.75%
+  theta = 0.65, oracle cao hơn 5%: 28.34%
+hệ số đẩy giá nhỏ nhất để vay có lãi khi dùng TWAP 1800 giây
+  giữ  1 khối: m = 38.50, vốn đưa vào = 5.20 R_y
+  giữ  2 khối: m = 19.75, vốn đưa vào = 3.44 R_y
+  giữ 10 khối: m = 4.75, vốn đưa vào = 1.18 R_y
+  giữ 50 khối: m = 1.75, vốn đưa vào = 0.32 R_y
+ghép 5 thành phần, mỗi thành phần hỏng 2%: 9.6%
+số lần đọc trạng thái trong một giao dịch 2^24 gas, 0,1 ms mỗi lần
+  giá 2100: 7989 lần, 0.8 giây
+  giá 50: 335544 lần, 33.6 giây

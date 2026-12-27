@@ -12,6 +12,7 @@ theo từng chương.
 | Đường dẫn | Nội dung |
 |---|---|
 | `minichain/` | Chuỗi khối thu nhỏ dùng xuyên suốt sách: sổ cái, hàm băm, cây Merkle, chữ ký, ví, giao dịch, khối, cây Merkle Patricia, mạng mô phỏng, bằng chứng công việc, bằng chứng cổ phần, máy ảo EVM, ABI, lập lịch song song, mô hình tài chính, chuỗi cấp phép, kênh thanh toán, rollup, chứng minh không tiết lộ |
+| `chNN/an_toan.py` | Tính các con số trong phần lập luận an toàn của chương 2, 3, 6, 8, 9, 12 và 14 |
 | `hopdong/` | Hợp đồng Solidity của chương 11 và 12, mã đã dịch `bien-dich.json`, chương trình dịch `bien_dich.py` |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ, tiền điện tử ngoại tuyến |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |

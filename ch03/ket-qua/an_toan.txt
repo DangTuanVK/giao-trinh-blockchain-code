@@ -1,0 +1,18 @@
+trích khóa: s1=26, s2=14, d = 7
+mô phỏng: s=4, e=9, sG = R + eQ: True
+  s phân bố đều khi k phân bố đều: True
+Shamir: số đa thức khớp phần f(1)=27 với từng khóa: {1}
+địa chỉ 20 byte: xác suất có hai khóa trùng địa chỉ trong N khóa ngẫu nhiên
+  N = 2^32: cận N^2/2^161 = 2^-97
+  N = 2^40: cận N^2/2^161 = 2^-81
+  N = 2^64: cận N^2/2^161 = 2^-33
+cụm 12 từ, mất j từ ở vị trí đã biết: số ứng viên qua được 4 bit kiểm tra
+  j =  1: 2^7
+  j =  2: 2^18
+  j =  3: 2^29
+  j =  4: 2^40
+  j = 12: 2^128
+  dò 2 từ ở 10^6 lần/giây: 4.19 giây = 1.33e-07 năm
+  dò 4 từ ở 10^6 lần/giây: 1.76e+07 giây = 0.557 năm
+  dò 6 từ ở 10^6 lần/giây: 7.38e+13 giây = 2.34e+06 năm
+mất mát của quy dẫn: q = 2^60 phép băm, eps = 1: 1/q = 2^-60

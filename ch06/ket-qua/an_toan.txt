@@ -1,0 +1,13 @@
+ngưỡng t (phút)  báo động nhầm mỗi khối e^-t/tau   kẻ tấn công q kịp ra khối trước t
+                                                  q=0,05    q=0,10    q=0,30
+        60        2.48e-03                     0.259    0.451    0.835
+        90        1.23e-04                     0.362    0.593    0.933
+       120        6.14e-06                     0.451    0.699    0.973
+số lần báo động nhầm trung bình mỗi năm (52 560 khối)
+  t = 60: 130.28
+  t = 90: 6.49
+  t = 120: 0.32
+thời gian để kẻ tấn công tạo 6 xác nhận giả (giờ)
+  q = 0.05: 20.0
+  q = 0.1: 10.0
+  q = 0.3: 3.3

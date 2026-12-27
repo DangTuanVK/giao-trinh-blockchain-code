@@ -1,0 +1,17 @@
+ràng buộc: xác suất tìm va chạm sau q phép băm, đầu ra 256 bit
+  q = 2^64   cận q^2/2^257 = 2^-129
+  q = 2^80   cận q^2/2^257 = 2^-97
+  q = 2^100  cận q^2/2^257 = 2^-57
+  q = 2^128  cận q^2/2^257 = 2^-1
+che giấu: xác suất đoán trúng chuỗi ngẫu nhiên s dài 256 bit
+  q = 2^64   cận q/2^256 = 2^-192
+  q = 2^80   cận q/2^256 = 2^-176
+  q = 2^100  cận q/2^256 = 2^-156
+nhiều đích: số phép băm để trúng một trong N mã băm
+  địa chỉ 20 byte, N = 2^0 : 2^160
+  địa chỉ 20 byte, N = 2^30: 2^130
+  địa chỉ 20 byte, N = 2^40: 2^120
+  mã băm 32 byte, N = 2^0 : 2^256
+  mã băm 32 byte, N = 2^30: 2^226
+  mã băm 32 byte, N = 2^40: 2^216
+LtHash: 2^16 bản sao của một mục cộng lại bằng [0, 0, 0]

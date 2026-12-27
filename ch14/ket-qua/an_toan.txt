@@ -1,0 +1,4 @@
+5 trên 9, khóa độc lập:           1.22e-08
+5 trên 9, bốn khóa cùng một chủ:  4.90e-04  (gấp 40,220 lần)
+13 trên 19, khóa độc lập:         2.57e-22
+2 trên 3, khóa độc lập:           2.98e-04

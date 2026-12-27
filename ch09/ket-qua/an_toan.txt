@@ -1,0 +1,8 @@
+beta = 303 gwei, thưởng một chứng thực r = 8181 gwei
+phạt ban đầu c = 7812500 gwei, c/r = 955
+xác suất phát hiện tối thiểu với w = 1/2: 0.052%
+Alpenglow: phần đối lập lớn nhất khi b được chốt nhanh, gian dối 19%
+  ngưỡng 75%: 44% (mốc phiếu dự phòng 40%)
+  ngưỡng 80%: 39% (mốc phiếu dự phòng 40%)
+Alpenglow: phần đối lập lớn nhất khi b được chốt chậm, gian dối 19%
+  59% (ngưỡng công nhận 60%)
