@@ -1,21 +1,21 @@
 mạng bình thường:
-  khe  1, đề xuất A: A 1/5af chốt 0  B 1/5af chốt 0  C 1/5af chốt 0  D 1/5af chốt 0
-  khe  2, đề xuất C: A 2/67c chốt 1  B 2/67c chốt 1  C 2/67c chốt 1  D 2/67c chốt 1
-  khe  3, đề xuất A: A 3/14e chốt 2  B 3/14e chốt 2  C 3/14e chốt 2  D 3/14e chốt 2
-  khe  4, đề xuất B: A 4/db9 chốt 3  B 4/db9 chốt 3  C 4/db9 chốt 3  D 4/db9 chốt 3
-  khe  5, đề xuất A: A 5/1e9 chốt 4  B 5/1e9 chốt 4  C 5/1e9 chốt 4  D 5/1e9 chốt 4
+  slot  1, đề xuất A: A 1/5af chốt 0  B 1/5af chốt 0  C 1/5af chốt 0  D 1/5af chốt 0
+  slot  2, đề xuất C: A 2/67c chốt 1  B 2/67c chốt 1  C 2/67c chốt 1  D 2/67c chốt 1
+  slot  3, đề xuất A: A 3/14e chốt 2  B 3/14e chốt 2  C 3/14e chốt 2  D 3/14e chốt 2
+  slot  4, đề xuất B: A 4/db9 chốt 3  B 4/db9 chốt 3  C 4/db9 chốt 3  D 4/db9 chốt 3
+  slot  5, đề xuất A: A 5/1e9 chốt 4  B 5/1e9 chốt 4  C 5/1e9 chốt 4  D 5/1e9 chốt 4
 chia đôi {A, B} và {C, D}:
-  khe  6, đề xuất B: A 6/753 chốt 4  B 6/753 chốt 4  C 5/1e9 chốt 4  D 5/1e9 chốt 4
-  khe  7, đề xuất D: A 6/753 chốt 4  B 6/753 chốt 4  C 6/e35 chốt 4  D 6/e35 chốt 4
-  khe  8, đề xuất C: A 6/753 chốt 4  B 6/753 chốt 4  C 7/e42 chốt 4  D 7/e42 chốt 4
-  khe  9, đề xuất B: A 7/709 chốt 4  B 7/709 chốt 4  C 7/e42 chốt 4  D 7/e42 chốt 4
-  khe 10, đề xuất D: A 7/709 chốt 4  B 7/709 chốt 4  C 8/4d2 chốt 4  D 8/4d2 chốt 4
+  slot  6, đề xuất B: A 6/753 chốt 4  B 6/753 chốt 4  C 5/1e9 chốt 4  D 5/1e9 chốt 4
+  slot  7, đề xuất D: A 6/753 chốt 4  B 6/753 chốt 4  C 6/e35 chốt 4  D 6/e35 chốt 4
+  slot  8, đề xuất C: A 6/753 chốt 4  B 6/753 chốt 4  C 7/e42 chốt 4  D 7/e42 chốt 4
+  slot  9, đề xuất B: A 7/709 chốt 4  B 7/709 chốt 4  C 7/e42 chốt 4  D 7/e42 chốt 4
+  slot 10, đề xuất D: A 7/709 chốt 4  B 7/709 chốt 4  C 8/4d2 chốt 4  D 8/4d2 chốt 4
 nối lại:
-  khe 11, đề xuất B: A 8/4d2 chốt 4  B 8/4d2 chốt 4  C 8/4d2 chốt 4  D 8/4d2 chốt 4
-  khe 12, đề xuất B: A 9/105 chốt 8  B 9/105 chốt 8  C 9/105 chốt 8  D 9/105 chốt 8
-  khe 13, đề xuất C: A 10/308 chốt 9  B 10/308 chốt 9  C 10/308 chốt 9  D 10/308 chốt 9
-  khe 14, đề xuất C: A 11/2da chốt 10  B 11/2da chốt 10  C 11/2da chốt 10  D 11/2da chốt 10
-  khe 15, đề xuất D: A 12/310 chốt 11  B 12/310 chốt 11  C 12/310 chốt 11  D 12/310 chốt 11
+  slot 11, đề xuất B: A 8/4d2 chốt 4  B 8/4d2 chốt 4  C 8/4d2 chốt 4  D 8/4d2 chốt 4
+  slot 12, đề xuất B: A 9/105 chốt 8  B 9/105 chốt 8  C 9/105 chốt 8  D 9/105 chốt 8
+  slot 13, đề xuất C: A 10/308 chốt 9  B 10/308 chốt 9  C 10/308 chốt 9  D 10/308 chốt 9
+  slot 14, đề xuất C: A 11/2da chốt 10  B 11/2da chốt 10  C 11/2da chốt 10  D 11/2da chốt 10
+  slot 15, đề xuất D: A 12/310 chốt 11  B 12/310 chốt 11  C 12/310 chốt 11  D 12/310 chốt 11
 chứng chỉ cho khối 12: 4 phiếu, đủ: True | bớt còn 2 phiếu: False | lặp phiếu: False
 phiếu 0 -> 3 và phiếu cùng đích 3: phiếu kép
 phiếu 0 -> 3 và phiếu 1 -> 2 nằm trong 0 -> 3: phiếu bao

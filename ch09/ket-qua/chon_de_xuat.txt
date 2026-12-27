@@ -1,10 +1,10 @@
-100000 khe:
+100000 slot:
   A: cổ phần 30%, đề xuất 29983, lệch -0.12 độ lệch chuẩn
   B: cổ phần 25%, đề xuất 24998, lệch -0.01 độ lệch chuẩn
   C: cổ phần 20%, đề xuất 20175, lệch +1.38 độ lệch chuẩn
   D: cổ phần 15%, đề xuất 14854, lệch -1.29 độ lệch chuẩn
   E: cổ phần 10%, đề xuất 9990, lệch -0.11 độ lệch chuẩn
-phần khe của kẻ gian khi chọn hạt giống có lợi (32 khe mỗi epoch):
+phần slot của kẻ gian khi chọn hạt giống có lợi (32 slot mỗi epoch):
   cổ phần 10%: 0.1016
   cổ phần 20%: 0.2060
   cổ phần 30%: 0.3133

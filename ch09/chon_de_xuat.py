@@ -9,9 +9,9 @@ CO_PHAN = {"A": 30, "B": 25, "C": 20, "D": 15, "E": 10}
 
 SO = 100_000
 dem = dict.fromkeys(CO_PHAN, 0)
-for khe in range(SO):
-    dem[nguoi_de_xuat(b"hat giong", khe, CO_PHAN)] += 1
-print(f"{SO} khe:")
+for slot in range(SO):
+    dem[nguoi_de_xuat(b"hat giong", slot, CO_PHAN)] += 1
+print(f"{SO} slot:")
 for t, c in CO_PHAN.items():
     sd = sqrt(SO * c * (100 - c)) / 100
     print(f"  {t}: cổ phần {c}%, đề xuất {dem[t]}, "
@@ -19,17 +19,17 @@ for t, c in CO_PHAN.items():
 
 
 def loi_the(a: float, n: int, lan: int, rng) -> float:
-    """Kẻ gian giữ phần a, đề xuất ở k khe cuối thì có 2^k hạt giống chọn."""
+    """Kẻ gian giữ phần a, đề xuất ở k slot cuối thì có 2^k hạt giống chọn."""
     r, tong = rng.getrandbits(256).to_bytes(32, "big"), 0
-    k = 0                                   # số khe cuối liên tiếp của kẻ gian
+    k = 0                                  # số slot cuối liên tiếp của kẻ gian
     for _ in range(lan):
         tot, chon = -1, 0
         for x in range(2 ** min(k, 6)):     # x: tập lượt mở được giữ lại
             h = sha256(r + x.to_bytes(4, "big")).digest()
             g = random.Random(h)
-            khe = [g.random() < a for _ in range(n)]
-            duoi = next((i for i, v in enumerate(reversed(khe)) if not v), n)
-            diem = sum(khe) - bin(x).count("1")
+            slot = [g.random() < a for _ in range(n)]
+            duoi = next((i for i, v in enumerate(reversed(slot)) if not v), n)
+            diem = sum(slot) - bin(x).count("1")
             if diem > tot:
                 tot, chon, duoi_chon = diem, h, duoi
         tong, r, k = tong + tot, chon, duoi_chon
@@ -37,7 +37,7 @@ def loi_the(a: float, n: int, lan: int, rng) -> float:
 
 
 rng = random.Random(9)
-print("phần khe của kẻ gian khi chọn hạt giống có lợi (32 khe mỗi epoch):")
+print("phần slot của kẻ gian khi chọn hạt giống có lợi (32 slot mỗi epoch):")
 for a in (0.1, 0.2, 0.3, 0.4):
     print(f"  cổ phần {a:.0%}: {loi_the(a, 32, 6000, rng):.4f}")
 

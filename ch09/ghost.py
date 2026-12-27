@@ -40,7 +40,7 @@ print("chuỗi dài nhất:", max(CHA, key=lambda x: len(duong(x))),
 phieu["A"] = "L3"                           # A bỏ phiếu lại
 print("A chuyển sang L3:", " -> ".join(ghost(CHA, phieu)))
 
-# E giữ khối X của khe 2, công bố khi khối trung thực Y của khe 3 ra đời
+# E giữ khối X của slot 2, công bố khi khối trung thực Y của slot 3 ra đời
 cha = {"N": "G", "X": "N", "Y": "N"}
 phieu = {"A": "N", "B": "N", "C": "N", "D": "N", "E": "X"}
 print("giữ lại khối, không cộng điểm:", " -> ".join(ghost(cha, phieu)))

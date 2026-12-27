@@ -10,17 +10,17 @@ SO = {an.dia_chi: 100, binh.dia_chi: 20}
 KHOA = {t: Khoa.tu_ten("trình xác thực " + t) for t in "ABCD"}
 CP = {k.dia_chi: 25 for k in KHOA.values()}
 TEN = {k.dia_chi: t for t, k in KHOA.items()}
-KHE = 1000                                  # một khe dài 1000 ms
+SLOT = 1000                                 # một slot dài 1000 ms
 
 
 class NutPoS(NutKhoi):
-    def khe_moi(self, khe: int) -> None:
-        """Đầu khe: người đề xuất tạo khối; giữa khe: mọi nút bỏ phiếu."""
+    def slot_moi(self, slot: int) -> None:
+        """Đầu slot: người đề xuất tạo khối; giữa slot: mọi nút bỏ phiếu."""
         c, k = self.chuoi, KHOA[self.ten]
-        if nguoi_de_xuat(c.goc, khe, CP) == k.dia_chi:
+        if nguoi_de_xuat(c.goc, slot, CP) == k.dia_chi:
             gds = [g for g in self.be if not c.tt.loi(g)]
-            self._xu_ly(None, c.tao_ky(gds[:1], khe, k))
-        self.mang.hen(KHE // 2, self.bo_phieu)
+            self._xu_ly(None, c.tao_ky(gds[:1], slot, k))
+        self.mang.hen(SLOT // 2, self.bo_phieu)
 
     def bo_phieu(self) -> None:
         if self.chuoi.dinh != self.chuoi.goc:
@@ -56,12 +56,12 @@ for t in "ABCD":
 
 def chay(tu: int, den: int) -> None:
     goc = m.nut["A"].chuoi.goc
-    for khe in range(tu, den + 1):
+    for slot in range(tu, den + 1):
         for x in m.nut.values():
-            x.khe_moi(khe)
-        m.chay(khe * KHE)
-        print(f"  khe {khe:>2}, đề xuất "
-              f"{TEN[nguoi_de_xuat(goc, khe, CP)]}:",
+            x.slot_moi(slot)
+        m.chay(slot * SLOT)
+        print(f"  slot {slot:>2}, đề xuất "
+              f"{TEN[nguoi_de_xuat(goc, slot, CP)]}:",
               "  ".join(f"{t} {x.chuoi.cao()}/{x.chuoi.dinh.hex()[:3]}"
                         f" chốt {x.chuoi.cao(x.chuoi.chot)}"
                         for t, x in m.nut.items()))

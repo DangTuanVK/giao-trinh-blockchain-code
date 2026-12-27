@@ -9,9 +9,9 @@ MIEN_KHOI = b"minichain/khoi:"          # tách miền giữa khối và phiếu
 MIEN_PHIEU = b"minichain/phieu:"
 
 
-def nguoi_de_xuat(hat: bytes, khe: int, co_phan: dict) -> str:
+def nguoi_de_xuat(hat: bytes, slot: int, co_phan: dict) -> str:
     """Chọn một địa chỉ với xác suất tỉ lệ cổ phần."""
-    so = int.from_bytes(sha256(hat + khe.to_bytes(8, "big")), "big")
+    so = int.from_bytes(sha256(hat + slot.to_bytes(8, "big")), "big")
     x = so % sum(co_phan.values())      # độ lệch không quá tổng / 2^256
     for d, c in sorted(co_phan.items()):
         if x < c:
@@ -21,12 +21,12 @@ def nguoi_de_xuat(hat: bytes, khe: int, co_phan: dict) -> str:
 
 @dataclass(frozen=True)
 class TieuDePoS(TieuDe):
-    khe: int = 0            # số thứ tự khe thời gian, 8 byte
+    slot: int = 0           # số thứ tự slot thời gian, 8 byte
     khoa: bytes = b""       # khóa công khai của người đề xuất
     chu_ky: bytes = b""
 
     def than(self) -> bytes:
-        return MIEN_KHOI + super().ra_byte() + self.khe.to_bytes(8, "big")
+        return MIEN_KHOI + super().ra_byte() + self.slot.to_bytes(8, "big")
 
     def ra_byte(self) -> bytes:
         return self.than() + self.khoa + self.chu_ky
@@ -85,16 +85,16 @@ class ChuoiPoS(Chuoi):
 
     # --- tiêu đề ---
     def loi_dong_thuan(self, t, ma: bytes) -> str:
-        if t.khe <= getattr(self.khoi[t.truoc].tieu_de, "khe", 0):
-            return "sai khe"
-        d = nguoi_de_xuat(self.goc, t.khe, self.co_phan)
+        if t.slot <= getattr(self.khoi[t.truoc].tieu_de, "slot", 0):
+            return "sai slot"
+        d = nguoi_de_xuat(self.goc, t.slot, self.co_phan)
         if dia_chi(t.khoa) != d or t.nguoi_tao != d:
             return "sai người đề xuất"
         return "" if kiem(t.khoa, t.than(), t.chu_ky) else "sai chữ ký"
 
-    def tao_ky(self, gds, khe: int, k: Khoa) -> Khoi:
-        x = self.tao(gds, khe, k.dia_chi)
-        t = TieuDePoS(**vars(x.tieu_de), khe=khe, khoa=k.cong_khai)
+    def tao_ky(self, gds, slot: int, k: Khoa) -> Khoi:
+        x = self.tao(gds, slot, k.dia_chi)
+        t = TieuDePoS(**vars(x.tieu_de), slot=slot, khoa=k.cong_khai)
         return Khoi(replace(t, chu_ky=k.ky(t.than())), x.giao_dich)
 
     # --- phiếu ---
