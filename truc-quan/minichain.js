@@ -45,7 +45,7 @@ function dem(m, khoi, dai) {                // đệm 1, các số 0, độ dài
   return r;
 }
 
-function sha256(m) {
+function sha256(m, theoDoi) {               // theoDoi nhận trạng thái sau mỗi vòng
   const d = dem(m, 64, 8), h = Int32Array.from(H256), w = new Int32Array(64);
   const q = (x, n) => x >>> n | x << 32 - n;
   for (let o = 0; o < d.length; o += 64) {
@@ -59,12 +59,14 @@ function sha256(m) {
         + (q(y, 17) ^ q(y, 19) ^ y >>> 10) | 0;
     }
     let [a, b, c, e4, e, f, g, k] = h;
+    if (theoDoi) theoDoi([...h]);
     for (let i = 0; i < 64; i++) {
       const t1 = k + (q(e, 6) ^ q(e, 11) ^ q(e, 25)) + (e & f ^ ~e & g)
         + K256[i] + w[i] | 0;
       const t2 = (q(a, 2) ^ q(a, 13) ^ q(a, 22)) + (a & b ^ a & c ^ b & c) | 0;
       k = g; g = f; f = e; e = e4 + t1 | 0;
       e4 = c; c = b; b = a; a = t1 + t2 | 0;
+      if (theoDoi) theoDoi([a, b, c, e4, e, f, g, k]);
     }
     [a, b, c, e4, e, f, g, k].forEach((x, i) => { h[i] = h[i] + x | 0; });
   }
@@ -140,17 +142,17 @@ function kyEd(hat, m) {
   return noi(R, byteLE((r + bamL(R, A, m) * a) % L));
 }
 const daKiem = new Map();                   // nhớ kết quả, ba nút kiểm cùng chữ ký
+function tinhLaiR(A, m, ck) {                // S·B - h·A, bằng R khi chữ ký đúng
+  const S = soLE(ck.subarray(32)), q = giaiNen(A);
+  if (!q || S >= L) return null;
+  const h = bamL(ck.subarray(0, 32), A, m);
+  return nen(cong(nhan(S, B), nhan(h, [P - q[0], q[1], 1n, P - q[3]])));
+}
 function kiemEd(A, m, ck) {
   const khoa = hex(A) + hex(ck) + hex(sha256(m));
   if (!daKiem.has(khoa)) {
-    const S = soLE(ck.subarray(32)), q = giaiNen(A);
-    let dung = false;
-    if (q && S < L) {
-      const h = bamL(ck.subarray(0, 32), A, m);
-      const v = cong(nhan(S, B), nhan(h, [P - q[0], q[1], 1n, P - q[3]]));
-      dung = hex(nen(v)) === hex(ck.subarray(0, 32));
-    }
-    daKiem.set(khoa, dung);
+    const r = tinhLaiR(A, m, ck);
+    daKiem.set(khoa, !!r && hex(r) === hex(ck.subarray(0, 32)));
   }
   return daKiem.get(khoa);
 }
@@ -451,4 +453,4 @@ class Nut {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { hex, chu, sha256, sha512, Khoa, GiaoDich, Chuoi, Khoi, Mang, Nut };
+  module.exports = { hex, chu, sha256, sha512, kyEd, kiemEd, tinhLaiR, Khoa, GiaoDich, Chuoi, Khoi, Mang, Nut };

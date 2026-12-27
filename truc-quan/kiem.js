@@ -38,6 +38,29 @@ in_("nhật ký của A: [" + A.nhatKy.map(([t, k]) => `'${t}: ${k}'`).join(", "
 m.chay(5000); A.tao(tho.diaChi); m.chay(5900);
 inNut("A đưa lại giao dịch bị gỡ vào khối 5");
 
+// trang mã băm và chữ ký số: so với kết quả của Chương 2 và 3
+const { vongSha, khacBit, NHO, kyNho, kiemNho, timKhoa } = require("./mat-ma.js");
+const { kyEd, kiemEd } = require("./minichain.js");
+const doc = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const can = (dung, ten) => { if (!dung) throw Error("lệch: " + ten); };
+const tu = v => v.map(x => (x >>> 0).toString(16).padStart(8, "0")).join(" ");
+const vong = vongSha(chu("abc")), vs = doc("ch02/ket-qua/vong_sha.txt");
+for (const [i, nhan] of [[0, "đầu     "], [1, "sau  0  "], [2, "sau  1  "], [64, "sau 63  "], [65, "đầu ra  "]])
+  can(vs.includes(nhan + tu(vong[i])), nhan);
+can(doc("ch02/ket-qua/ham_bam.txt").includes("bit ra khác: " + khacBit(
+  vongSha(chu("An trả Bình 70"))[65], vongSha(chu("An trả Bình 71"))[65]) + "\n"), "thác lũ");
+const dcn = doc("ch03/ket-qua/duong_cong_nho.txt");
+for (let i = 1; i < 31; i++) can(dcn.includes(`${i}G=(${NHO.nhan(i).join(", ")})`), i + "G");
+can(NHO.nhan(31) === null, "31G");
+const c1 = kyNho(7, 10, 17), c2 = kyNho(7, 10, 5);
+can(doc("ch03/ket-qua/schnorr.txt").includes(`Q=(${c1.Q.join(", ")}) R=(${c1.R.join(", ")}) e=${c1.e} s=${c1.s};`), "Schnorr");
+can(kiemNho(c1.Q, 17, c1.R, c1.s).dung && !kiemNho(c1.Q, 18, c1.R, c1.s).dung, "kiểm Schnorr");
+can(timKhoa(c1, c2) === 7, "dùng lại k");
+const ck = kyEd(an.hat, chu("a")), xau = ck.slice(); xau[40] ^= 1;
+can(kiemEd(an.congKhai, chu("a"), ck) && !kiemEd(an.congKhai, chu("a"), xau)
+  && !kiemEd(binh.congKhai, chu("a"), ck), "Ed25519");
+console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
+
 const py = fs.readFileSync(path.join(__dirname, "../phuluc/ket-qua/ba_nut.txt"), "utf8").split("\n");
 const lech = ra.filter((s, i) => s !== py[i]);
 console.log(lech.length ? "LỆCH:\n" + lech.join("\n") : `${ra.length} dòng khớp bản Python`);
