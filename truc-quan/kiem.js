@@ -61,6 +61,19 @@ can(kiemEd(an.congKhai, chu("a"), ck) && !kiemEd(an.congKhai, chu("a"), xau)
   && !kiemEd(binh.congKhai, chu("a"), ck), "Ed25519");
 console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
 
+// trang kiến trúc: tệp, phương thức, số dòng và quan hệ phải có thật trong mã Python
+const { PHAN, MO_DUN } = require("./kien-truc.js"), md = doc("phuluc/ket-qua/mo_dun.txt");
+for (const p of Object.values(PHAN)) for (const h of p.ham) {
+  const [lop, ham] = h.includes(".") ? h.split(".") : ["", h];
+  const than = lop ? (doc("minichain/" + p.tep).split(new RegExp(`^class ${lop}\\b`, "m"))[1] || "").split(/\n\S/)[0] : doc("minichain/" + p.tep);
+  can(than.includes(`def ${ham}(`), p.tep + " " + h);
+}
+for (const [t, v] of Object.entries(MO_DUN)) {
+  const [, dong, dungMd] = md.match(new RegExp(`^  ${t} +(\\d+) dòng *(.*)$`, "m"));
+  can(Number(dong) === v[0] && dungMd === v[2].join(", "), "mô-đun " + t);
+}
+console.log("kiến trúc: khớp mã Python");
+
 const py = fs.readFileSync(path.join(__dirname, "../phuluc/ket-qua/ba_nut.txt"), "utf8").split("\n");
 const lech = ra.filter((s, i) => s !== py[i]);
 console.log(lech.length ? "LỆCH:\n" + lech.join("\n") : `${ra.length} dòng khớp bản Python`);
