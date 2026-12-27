@@ -30,7 +30,9 @@ theo từng chương.
 | `ch14/` | Chương 14: kênh thanh toán, HTLC, định tuyến, rollup lạc quan, lối thoát, lấy mẫu dữ liệu, phí blob, cầu nối, tìm tuyến, chiếm chỗ trên kênh, tiền cọc của rollup, nén lô, phủ cột dữ liệu, đổi chéo nguyên tử, gói tin giữa hai chuỗi, giới hạn lượng rút |
 | `ch15/` | Chương 15: gom địa chỉ, giao thức Schnorr, giao dịch che số tiền, R1CS và QAP, phiếu và nullifier, chu kỳ trong thuật toán Shor, chữ ký Lamport, kích thước chữ ký hậu lượng tử, tập ẩn danh hiệu dụng, địa chỉ ẩn, ElGamal xoắn, chứng minh tích trong, FRI, chữ ký lưới thu nhỏ |
 | `ch16/` | Chương 16: chọn loại sổ cái, truy xuất nguồn gốc có neo, chứng nhận tiết lộ chọn lọc, token tài sản thực, CBDC hai tầng, ngưỡng khóa vận hành, chi phí neo, quy mô hòa vốn, kiểm tra ngẫu nhiên, trả lãi trái phiếu token, bù trừ đa phương, xác thực văn bằng khi khóa bị lộ |
-| `chNN/ket-qua/` | Kết quả chạy được in trong sách |
+| `phuluc/` | Phụ lục D: quan hệ giữa các mô-đun của minichain, mạng ba nút có đứt mạng và tổ chức lại, thêm một quy tắc đồng thuận |
+| `truc-quan/` | Trang thí nghiệm trên trình duyệt: mở `truc-quan/index.html`; ba nút, đào khối, cắt mạng, tổ chức lại, thử sửa khối. `node truc-quan/kiem.js` so với kết quả Python |
+| `chNN/ket-qua/`, `phuluc/ket-qua/` | Kết quả chạy được in trong sách |
 
 ## Chạy
 

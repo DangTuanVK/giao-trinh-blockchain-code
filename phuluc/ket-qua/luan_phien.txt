@@ -1,0 +1,5 @@
+nút 1 tạo khối 1: nối vào đỉnh
+nút 1 tạo khối 2: sai lượt
+nút 2 tạo khối 2, đổi thời gian sau khi ký: sai chữ ký
+nút 2 tạo khối 2: nối vào đỉnh
+số dư An, Bình, nút 1: [69, 50, 1] | tiêu đề 250 byte

@@ -1,0 +1,22 @@
+vùng chờ của A: nhận
+t = 1900: khối 1 đã lan tới mọi nút
+  A: cao 1, đỉnh 003c2f, An, Bình, Chi, thợ = [69, 50, 0, 1]
+  B: cao 1, đỉnh 003c2f, An, Bình, Chi, thợ = [69, 50, 0, 1]
+  C: cao 1, đỉnh 003c2f, An, Bình, Chi, thợ = [69, 50, 0, 1]
+vùng chờ của A: nhận | của B: nhận
+t = 3500: đứt mạng, hai nhánh
+  A: cao 2, đỉnh 001351, An, Bình, Chi, thợ = [63, 50, 5, 2]
+  B: cao 3, đỉnh 000ba4, An, Bình, Chi, thợ = [69, 38, 10, 3]
+  C: cao 3, đỉnh 000ba4, An, Bình, Chi, thợ = [69, 38, 10, 3]
+t = 4900: nối lại, B vừa tạo khối 4
+  A: cao 4, đỉnh 003657, An, Bình, Chi, thợ = [69, 38, 10, 3]
+  B: cao 4, đỉnh 003657, An, Bình, Chi, thợ = [69, 38, 10, 3]
+  C: cao 4, đỉnh 003657, An, Bình, Chi, thợ = [69, 38, 10, 3]
+nhật ký của A: ['1000: nối vào đỉnh', '2000: nối vào đỉnh', '4350: nhánh phụ', '4350: tổ chức lại, gỡ 1 khối', '4350: nối vào đỉnh']
+t = 5900: A đưa lại giao dịch bị gỡ vào khối 5
+  A: cao 5, đỉnh 0010cb, An, Bình, Chi, thợ = [63, 38, 15, 4]
+  B: cao 5, đỉnh 0010cb, An, Bình, Chi, thợ = [63, 38, 15, 4]
+  C: cao 5, đỉnh 0010cb, An, Bình, Chi, thợ = [63, 38, 15, 4]
+số giao dịch trong khối 5: 1 | tổng tiền: 120
+thông điệp: {'co': 11, 'xin': 10, 'khoi': 10}
+nút nhẹ: tổng công 5120 | công của khối 5 1024 | g2 có trong khối 5: True

@@ -1,0 +1,33 @@
+tầng 0:
+  bam         61 dòng
+  duong_cong 154 dòng
+  ed25519     86 dòng
+  mang        76 dòng
+  so_cai      42 dòng
+  song_song   74 dòng
+  tai_chinh   82 dòng
+  tuan_tu     91 dòng
+tầng 1:
+  abi        129 dòng  bam
+  khoa        26 dòng  bam, ed25519
+  ma_hoa      78 dòng  bam
+  may_ao     524 dòng  bam, duong_cong
+  merkle      44 dòng  bam
+  patricia   132 dòng  bam, tuan_tu
+  vi          66 dòng  duong_cong
+  zk          91 dòng  duong_cong
+tầng 2:
+  cap_phep   134 dòng  bam, khoa
+  giao_dich  110 dòng  bam, khoa
+  kenh        95 dòng  bam, khoa
+  rollup      73 dòng  merkle
+tầng 3:
+  khoi       168 dòng  bam, giao_dich, merkle
+tầng 4:
+  pos        167 dòng  bam, khoa, khoi
+  pow        113 dòng  khoi
+23 mô-đun, 2616 dòng
+giao dịch không ghi chú: 147 byte
+tiêu đề của Chuoi: 133 byte
+tiêu đề của ChuoiPoW: 145 byte
+tiêu đề của ChuoiPoS: 252 byte
