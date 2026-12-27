@@ -1,0 +1,31 @@
+bước nhỏ -- bước lớn: (25, 18) -> d = 7
+rho: đuôi 4 điểm, vòng 7 điểm
+  S0  = (32, 40) =  1G +  1Q
+  S1  = (38, 21) =  1G +  2Q
+  S2  = (20, 3)  =  1G +  3Q
+  S3  = (7, 36)  =  1G +  4Q
+  S4  = (21, 25) =  2G +  8Q
+  S5  = (35, 22) =  3G +  8Q
+  S6  = (21, 18) =  3G +  9Q
+  S7  = (12, 12) =  4G +  9Q
+  S8  = (29, 31) =  5G +  9Q
+  S9  = (13, 21) =  5G + 10Q
+  S10 = (12, 31) = 10G + 20Q
+  S11 = (21, 25) = 11G + 20Q
+  d = (2 - 11) / (20 - 8) mod 31 = 7
+số phép cộng tới lần gặp lại, trung bình
+  16 bit:       321   sqrt(pi n/2) =       319   tỉ số 1.00
+  20 bit:      1310   sqrt(pi n/2) =      1282   tỉ số 1.02
+  24 bit:      5129   sqrt(pi n/2) =      5135   tỉ số 1.00
+  28 bit:     21217   sqrt(pi n/2) =     20533   tỉ số 1.03
+  32 bit:     73506   sqrt(pi n/2) =     82138   tỉ số 0.89
+điểm sai đường cong: P' = (2, 10) thuộc y^2 = x^3 + 6
+  P' thuộc đường cong của sách: False | bậc của P': 39
+  nạn nhân trả về dP' = (10, 19)
+  13P' = (0, 7), 13T = (0, 7): d mod 3 = 1
+  3P' = (35, 28), 3T = (33, 34): d mod 13 = 7
+  ghép lại: d = 7
+mức an toàn của ba đường cong
+  secp256k1    n dài 256 bit, n != p: True, bậc nhúng > 100000: True, 2^127.0 phép cộng, 5.5 tỉ năm ở 10^21 phép/giây
+  P-256        n dài 256 bit, n != p: True, bậc nhúng > 100000: True, 2^127.8 phép cộng, 9.6 tỉ năm ở 10^21 phép/giây
+  edwards25519 n dài 253 bit, n != p: True, bậc nhúng > 100000: True, 2^125.8 phép cộng, 2.4 tỉ năm ở 10^21 phép/giây

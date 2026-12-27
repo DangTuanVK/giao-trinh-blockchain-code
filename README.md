@@ -16,7 +16,7 @@ theo từng chương.
 | `hopdong/` | Hợp đồng Solidity của chương 11 và 12, mã đã dịch `bien-dich.json`, chương trình dịch `bien_dich.py` |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ, tiền điện tử ngoại tuyến |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
-| `ch03/` | Chương 3: đường cong elliptic, ECDSA, Schnorr, Ed25519, BLS, địa chỉ, ví phân cấp, chữ ký ngưỡng |
+| `ch03/` | Chương 3: đường cong elliptic, thuật toán giải logarit rời rạc, ECDSA, Schnorr, Ed25519, BLS, địa chỉ, ví phân cấp, chữ ký ngưỡng |
 | `ch04/` | Chương 4: UTXO và tài khoản, phát lại, giải mã giao dịch của năm nền tảng, phí, vùng chờ |
 | `ch05/` | Chương 5: tiêu đề khối, tổ chức lại chuỗi, cây Merkle Patricia, bộ lọc Bloom, LSM, MVCC, bản chụp |
 | `ch06/` | Chương 6: lan truyền, Kademlia, khối rút gọn, mã xóa, cây phát, che khuất, đồng bộ, mảnh Merkle |
