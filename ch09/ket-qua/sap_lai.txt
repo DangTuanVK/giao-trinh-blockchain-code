@@ -11,3 +11,10 @@ khối trung thực bị loại mỗi ngày (công thức / mô phỏng 200 ngà
   tỉ lệ bỏ phiếu đúng hạn 100%: b > 60.0%
   tỉ lệ bỏ phiếu đúng hạn 80%: b > 50.0%
   tỉ lệ bỏ phiếu đúng hạn 60%: b > 33.3%
+kẻ gian có cả slot ngay sau Y, b = 25%, p = 40, k = 1: False -> True
+ghép hai cách, p = 40, khối bị loại mỗi ngày (mô phỏng 200 ngày):
+  b = 15%: chỉ giữ trước 20.17, ghép 20.5
+  b = 20%: chỉ giữ trước 46.38, ghép 82.58
+  b = 25%: chỉ giữ trước 337.2, ghép 518.5
+  b = 30%: chỉ giữ trước 453.2, ghép 670.3
+số trường hợp mệnh đề khác quy tắc trên cây: 0

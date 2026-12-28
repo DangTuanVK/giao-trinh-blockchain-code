@@ -25,8 +25,10 @@ def chon(cay: dict, phieu: dict, cong=None) -> str:
 
 
 @lru_cache(None)
-def giu_khoi(b: int, k: int, p: int) -> bool:
-    """Kẻ gian giữ k khối nối tiếp X1..Xk; Y là khối trung thực kế tiếp."""
+def giu_khoi(b: int, k: int, p: int, sau: bool = False) -> bool:
+    """Kẻ gian giữ k khối nối tiếp X1..Xk; Y là khối trung thực kế tiếp.
+
+    sau = True: kẻ gian đề xuất cả ở slot ngay sau Y, bằng khối Z nối Xk."""
     cay, phieu = {}, {"goc": k * (100 - b)}     # phiếu trung thực cho gốc
     for i in range(1, k + 1):
         cay[f"X{i}"] = f"X{i - 1}" if i > 1 else "goc"
@@ -36,7 +38,10 @@ def giu_khoi(b: int, k: int, p: int) -> bool:
         return True
     phieu["Y"] = 100 - b                        # slot của Y: phiếu trung thực
     phieu[f"X{k}"] += b                         # và phiếu của kẻ gian
-    return chon(cay, phieu) != "Y"              # điểm cộng đã hết hiệu lực
+    if not sau:
+        return chon(cay, phieu) != "Y"          # điểm cộng đã hết hiệu lực
+    cay["Z"] = f"X{k}"
+    return chon(cay, phieu, ("Z", p)) != "Y"
 
 
 def mo_phong(b: int, p: int, ngay: int, rng) -> float:
@@ -48,6 +53,24 @@ def mo_phong(b: int, p: int, ngay: int, rng) -> float:
         else:
             mat += lien > 0 and giu_khoi(b, min(lien, 60), p)
             lien = 0
+    return mat / ngay
+
+
+def mo_phong_ghep(b: int, p: int, ngay: int, rng) -> float:
+    """Như mo_phong, dùng thêm slot ngay sau Y khi giữ trước chưa đủ."""
+    mat = lien = 0
+    gian = rng.random() < b / 100
+    for _ in range(ngay * SLOT_NGAY):
+        ke = rng.random() < b / 100             # slot kế tiếp thuộc kẻ gian?
+        if gian:
+            lien += 1
+        elif lien and giu_khoi(b, min(lien, 60), p):
+            mat, lien = mat + 1, 0
+        elif lien and ke and giu_khoi(b, min(lien, 60), p, True):
+            mat, lien = mat + 1, -1             # slot kế tiếp dùng cho Z
+        else:
+            lien = 0
+        gian = ke
     return mat / ngay
 
 
@@ -69,3 +92,14 @@ if __name__ == "__main__":
     print("đẩy khối đã công bố ra: cần q(1 - b) < p, với p = 40")
     for q in (100, 80, 60):
         print(f"  tỉ lệ bỏ phiếu đúng hạn {q}%: b > {100 - 4000 / q:.1f}%")
+    print("kẻ gian có cả slot ngay sau Y, b = 25%, p = 40, k = 1:",
+          giu_khoi(25, 1, 40), "->", giu_khoi(25, 1, 40, True))
+    print("ghép hai cách, p = 40, khối bị loại mỗi ngày (mô phỏng 200 ngày):")
+    for b in (15, 20, 25, 30):
+        print(f"  b = {b}%: chỉ giữ trước {mo_phong(b, 40, 200, rng):.4g}, "
+              f"ghép {mo_phong_ghep(b, 40, 200, rng):.4g}")
+    # điều kiện của mệnh đề so với quy tắc GHOST trên cây
+    sai = sum(giu_khoi(b, k, p, z) != (k*b > p or (k + 2)*b + p*z > 100)
+              for b in range(1, 50) for k in range(1, 30)
+              for p in range(0, 101, 5) for z in (False, True))
+    print("số trường hợp mệnh đề khác quy tắc trên cây:", sai)
