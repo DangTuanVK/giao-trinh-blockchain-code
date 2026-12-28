@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Trang chủ | Thí nghiệm Blockchain</title>
-<meta name="description" content="Chín trang thí nghiệm tương tác về mã băm, cây Merkle, chữ ký số, địa chỉ ví, trình duyệt khối, mạng, đồng thuận và sàn tự động, chạy trong trình duyệt.">
+<meta name="description" content="Mười hai trang thí nghiệm tương tác về mã băm, cây Merkle, chữ ký số, địa chỉ ví, trình duyệt khối, mạng, đồng thuận, tấn công 51%, máy ảo, tái nhập và sàn tự động, chạy trong trình duyệt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="chung.css">
@@ -19,7 +19,7 @@ main>h2{margin:36px 0 10px}.lo ul{list-style:none;margin:0;padding:0}.lo ul a{di
 </style></head><body data-trang="">
 <script src="chung.js"></script>
 <main><div class="dau"><div><h1>Thí nghiệm Blockchain</h1>
-<p>Chín trang thí nghiệm chạy trong trình duyệt, xếp theo thứ tự các chương của Giáo trình Công nghệ Blockchain: từ hàm băm tới đồng thuận và sàn giao dịch.</p></div><a href="bam.html">Bắt đầu với Mã băm</a></div>
+<p>Mười hai trang thí nghiệm chạy trong trình duyệt, xếp theo thứ tự các chương của Giáo trình Công nghệ Blockchain: từ hàm băm tới đồng thuận, máy ảo và hợp đồng thông minh.</p></div><a href="bam.html">Bắt đầu với Mã băm</a></div>
 <h2>Phần I. Nền tảng và cấu trúc dữ liệu</h2>
 <ul class="lo">
 <li><div class="bit" id="h1" aria-hidden="true"></div><div><h3><a href="bam.html">Mã băm</a></h3><p>Chọn một trong chín hàm băm, đổi một ký tự và xem khác biệt lan qua từng vòng.</p><small>Chương 2</small></div>
@@ -41,13 +41,19 @@ main>h2{margin:36px 0 10px}.lo ul{list-style:none;margin:0;padding:0}.lo ul a{di
 <ul><li><a href="mang.html">Kịch bản năm bước</a></li><li><a href="mang.html#cau-truc">Cấu trúc khối và giao dịch</a></li><li><a href="mang.html#thu-sua">Thử sửa khối</a></li></ul></li>
 <li><svg viewBox="0 0 190 120" aria-hidden="true"><path d="M8 16H182M8 45H182M8 74H182M8 103H182"/><path class="n3" d="M10 16L54 45M10 16L54 74M10 16L54 103"/><path d="M62 16L114 45"/><path d="M62 16L114 74"/><path d="M62 16L114 103"/><path d="M62 45L114 16"/><path d="M62 45L114 74"/><path d="M62 45L114 103"/><path d="M62 74L114 16"/><path d="M62 74L114 45"/><path d="M62 74L114 103"/><path d="M62 103L114 16"/><path d="M62 103L114 45"/><path d="M62 103L114 74"/><path d="M122 16L174 45"/><path d="M122 16L174 74"/><path d="M122 16L174 103"/><path d="M122 45L174 16"/><path d="M122 45L174 74"/><path d="M122 45L174 103"/><path d="M122 74L174 16"/><path d="M122 74L174 45"/><path d="M122 74L174 103"/><path d="M122 103L174 16"/><path d="M122 103L174 45"/><path d="M122 103L174 74"/><circle class="n2" cx="182" cy="16" r="6"/><circle class="n2" cx="182" cy="45" r="6"/><circle class="n2" cx="182" cy="74" r="6"/><circle class="n2" cx="182" cy="103" r="6"/></svg><div><h3><a href="dong-thuan.html">Đồng thuận Byzantine</a></h3><p>Cho một vài nút im lặng hoặc gian dối, theo dõi từng phiếu và tìm ngưỡng chịu lỗi.</p><small>Chương 7</small></div>
 <ul><li><a href="dong-thuan.html#ba-pha">Ba pha bỏ phiếu</a></li><li><a href="dong-thuan.html#nguong">Ngưỡng chịu lỗi</a></li></ul></li>
+<li><svg viewBox="0 0 190 120" aria-hidden="true"><path d="M34 60H42V32H50M42 60V88H50M76 32H86M112 32H122M76 88H86M112 88H122M148 88H156"/><rect x="8" y="49" width="26" height="22" rx="3"/><rect x="50" y="21" width="26" height="22" rx="3"/><rect x="86" y="21" width="26" height="22" rx="3"/><rect x="122" y="21" width="26" height="22" rx="3"/><rect class="n" x="50" y="77" width="26" height="22" rx="3"/><rect class="n" x="86" y="77" width="26" height="22" rx="3"/><rect class="n" x="122" y="77" width="26" height="22" rx="3"/><rect class="n" x="156" y="77" width="26" height="22" rx="3"/><path class="d g" d="M117 8V112"/></svg><div><h3><a href="tan-cong-51.html">Tấn công 51%</a></h3><p>Cho nhánh bí mật đua với mạng, đo xác suất bị đảo ngược và số xác nhận cần chờ.</p><small>Chương 8</small></div>
+<ul><li><a href="tan-cong-51.html#cuoc-dua">Cuộc đua hai nhánh</a></li><li><a href="tan-cong-51.html#xac-suat">Chờ bao nhiêu xác nhận</a></li><li><a href="tan-cong-51.html#da-so">Quyền của kẻ có đa số</a></li></ul></li>
 </ul>
 <h2>Phần III. Hợp đồng thông minh</h2>
 <ul class="lo">
+<li><svg viewBox="0 0 190 120" aria-hidden="true"><path class="d" d="M10 20H70M10 40H60"/><path class="n3" d="M10 60H74"/><path class="d" d="M10 80H54M10 100H66"/><rect class="n" x="112" y="18" width="62" height="24"/><rect x="112" y="44" width="62" height="24"/><rect x="112" y="70" width="62" height="24"/><path class="d" d="M104 100H182"/></svg><div><h3><a href="may-ao.html">Máy ảo từng lệnh</a></h3><p>Xem ngăn xếp, bộ nhớ, lưu trữ và gas thay đổi sau mỗi lệnh, và tự viết chương trình.</p><small>Chương 10</small></div>
+<ul><li><a href="may-ao.html#tung-lenh">Chạy từng lệnh</a></li><li><a href="may-ao.html#het-gas">Hết gas và hoàn tác</a></li><li><a href="may-ao.html#gia-ghi">Giá của từng nơi lưu</a></li></ul></li>
+<li><svg viewBox="0 0 190 120" aria-hidden="true"><rect x="8" y="40" width="50" height="40" rx="4"/><rect class="n" x="132" y="40" width="50" height="40" rx="4"/><path class="n3" d="M58 50H124M116 43L125 50L116 57"/><path class="d" d="M132 70H66M74 63L65 70L74 77"/><path class="n3" d="M34 40V18H156V36"/><path class="d" d="M156 80V104H34V84"/></svg><div><h3><a href="tai-nhap.html">Tấn công tái nhập</a></h3><p>Rút cạn một quỹ có lỗi qua từng lời gọi lồng nhau, sau đó thử hai cách sửa.</p><small>Chương 11</small></div>
+<ul><li><a href="tai-nhap.html#tan-cong">Tấn công và cách sửa</a></li><li><a href="tai-nhap.html#khoa">Khóa đặt thiếu chỗ</a></li><li><a href="tai-nhap.html#so-sanh">So sánh ba phiên bản</a></li></ul></li>
 <li><svg viewBox="0 0 190 120" aria-hidden="true"><path d="M10 6V112H184"/><path class="d" d="M31.6 12.0L37.6 33.7L43.6 47.7L49.6 57.5L55.6 64.6L61.6 70.1L67.6 74.5L73.6 78.0L79.6 81.0L85.6 83.4L91.6 85.5L97.6 87.3L103.6 88.9L109.6 90.3L115.6 91.5L121.6 92.6L127.6 93.6L133.6 94.5L139.6 95.3L145.6 96.1L151.6 96.7L157.6 97.4L163.6 97.9L169.6 98.5L175.6 99.0"/><path class="n3" d="M49.6 57.5L51.3 59.6L52.9 61.7L54.6 63.5L56.2 65.2L57.9 66.9L59.5 68.4L61.2 69.8L62.8 71.1L64.5 72.3L66.1 73.5L67.8 74.6L69.4 75.6L71.0 76.6L72.7 77.6L74.4 78.4L76.0 79.3L77.7 80.1L79.3 80.8L81.0 81.6L82.6 82.2L84.2 82.9L85.9 83.5L87.6 84.1L89.2 84.7"/><circle cx="49.6" cy="57.5" r="5"/><circle class="n2" cx="89.2" cy="84.7" r="6"/></svg><div><h3><a href="san.html">Sàn tự động</a></h3><p>Đổi token trên đường cong xy = k, xem kẻ kẹp lệnh lấy tiền của nạn nhân.</p><small>Chương 12</small></div>
 <ul><li><a href="san.html#doi">Đổi token</a></li><li><a href="san.html#kep">Kẹp lệnh</a></li><li><a href="san.html#gop-von">Người góp vốn</a></li></ul></li>
 </ul>
-<div class="cuoi hai"><div><h3>Dùng trên lớp</h3><p>Mỗi thẻ có địa chỉ riêng, nên giảng viên gửi được liên kết tới đúng thí nghiệm. Các ví dụ số ban đầu trùng với sách để sinh viên đối chiếu với phép tính tay.</p></div>
+<div class="cuoi hai"><div><h3>Dùng trên lớp</h3><p>Ba trang Tấn công 51%, Máy ảo từng lệnh và Tấn công tái nhập có câu hỏi dự đoán: sinh viên chọn đáp án trước khi thí nghiệm chạy. Mỗi thẻ có địa chỉ riêng, nên giảng viên gửi được liên kết tới đúng thí nghiệm. Các ví dụ số ban đầu trùng với sách để sinh viên đối chiếu với phép tính tay.</p></div>
 <div><h3>Dùng khi không có mạng</h3><p>Tải <a href="https://github.com/DangTuanVK/giao-trinh-blockchain-code">kho mã nguồn</a> và mở tệp <span class="ma">truc-quan/index.html</span>. Trang không cần máy chủ và không cần cài đặt.</p></div></div></main>
 <script src="minichain.js"></script><script src="mat-ma.js"></script>
 <script>

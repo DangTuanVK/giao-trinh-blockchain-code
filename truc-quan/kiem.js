@@ -1,6 +1,6 @@
 // So bản JavaScript với kết quả của Python: node truc-quan/kiem.js (chạy từ code/)
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const { hex, chu, sha256, sha512, Khoa, GiaoDich, Chuoi, Mang, Nut } = require("./minichain.js");
+const { hex, chu, noi, soByte, sha256, sha512, Khoa, GiaoDich, Chuoi, Mang, Nut } = require("./minichain.js");
 
 for (const n of [0, 1, 55, 56, 111, 112, 200]) {
   const m = chu("a".repeat(n));
@@ -109,6 +109,49 @@ console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
     && !mm.kiemEcNho(e.Q, 18, e.r, e.s).dung && mm.kiemEcNho(e.Q, 17, e.r, 31 - e.s).dung && nho.includes(`là (${e2.r}, ${e2.s}); suy ra (k, d) = (${tk.k}, ${tk.d})`), "ECDSA thu nhỏ");
 }
 console.log("chín hàm băm và sáu lược đồ chữ ký: khớp thư viện, véc-tơ thử và Chương 2, 3");
+
+// đuổi kịp, máy ảo và tái nhập: so với phuluc/thi_nghiem.py, Chương 8, 10 và 11
+{
+  const D = require("./duoi-kip.js"), tn = doc("phuluc/ket-qua/thi_nghiem.txt"), dk = doc("ch08/ket-qua/duoi_kip.txt");
+  for (const [q, z] of [[.1, 1], [.1, 6], [.3, 6], [.3, 12], [.4, 24]]) can(tn.includes(`  ${q} ${String(z).padStart(2)} ${D.chinhXac(q, z).toFixed(6)} ${D.nakamoto(q, z).toFixed(6)}`), `đuổi kịp ${q} ${z}`);
+  for (const [q, z] of [[.05, 4], [.1, 6], [.2, 13], [.3, 32], [.4, 133], [.45, 539]]) can(D.canCho(q) === z && dk.includes(`${String(z).padStart(3)} (chính xác)`), "cần chờ " + q);
+  for (const [q, z] of [[.1, 6], [.3, 6], [.3, 12]]) can(dk.includes(D.hoaVon(q, z).toFixed(1)), "hòa vốn " + q);
+  let hat = 8; const rng = () => (hat = Math.imul(hat, 1664525) + 1013904223 >>> 0) / 2 ** 32;
+  for (const [q, z] of [[.1, 1], [.3, 6]]) { let n = 0; for (let i = 0; i < 40000; i++) n += D.motLan(q, z, rng); can(Math.abs(n / 40000 - D.chinhXac(q, z)) < .008, `mô phỏng ${q} ${z}: ${n / 40000}`); }
+
+  const E = require("./may-ao.js"), HD = require("./hop-dong.js"), bd = JSON.parse(doc("hopdong/bien-dich.json"));
+  const { hopNgu, loiGoi } = E, H = "b2".repeat(20), so32 = v => soByte(BigInt(v), 32);
+  can(HD.nguon === doc("hopdong/Quy.sol") && Object.entries(HD.ma).every(([t, m]) => m === bd[t].ma), "hop-dong.js cũ, chạy lại hopdong/xuat_js.py");
+  // chạy tay tổng 1..n: từng dòng vết của Chương 10
+  const A = "a1".repeat(20), nguonTong = doc("ch10/tung_buoc.py").match(/hop_ngu\("""([^]*?)"""/)[1], tb = doc("ch10/ket-qua/tung_buoc.txt"), m = new E.MayAo();
+  m.lay(H).ma = hopNgu(nguonTong).ma; let i = 0;
+  m.theoVet = (k, pc, t) => { if (++i <= 17 || t === "SSTORE" || t === "STOP") can(tb.includes(`${String(i).padStart(4)} ${String(pc).padStart(4)} ${t.padEnd(13)} ${String(k.gas).padStart(6)} ${k.nganXep.join(" ")}\n`), "vết bước " + i); };
+  const goiTong = (n, gas = 1000000) => m.giaoDich(A, H, so32(n), 0n, gas);
+  can(tb.includes(`${m.lay(H).ma.length} byte mã: ${hex(m.lay(H).ma)}`) && goiTong(3, 100000).gas === 43428 && i === 55, "tổng n = 3"); m.theoVet = null;
+  for (const n of [4, 10, 100, 1000]) can(tb.includes(`${String(n).padStart(4)} ${String(goiTong(n).gas).padStart(8)}\n`), "tổng n = " + n);
+  const het = goiTong(1000000, 200000); can(!het.ok && het.gas === 200000 && m.lay(H).kho.get(0n) === 500500n && het.loi === "hết gas", "hết gas");
+  // các chương trình nhỏ và giá ghi 1024 byte
+  const pyMa = [...doc("phuluc/thi_nghiem.py").matchAll(/^    "([\w ]+)": (?:"([^"]+)"|"""([^]*?)""")/gm)];
+  can(pyMa.length === 5, "đọc thi_nghiem.py");
+  for (const [, t, a1, a2] of pyMa) {
+    const v = new E.MayAo(); v.lay(H).ma = hopNgu(a1 || a2).ma;
+    for (let j = 0; j < (t === "dem" ? 2 : 1); j++) { const b = v.giaoDich(A, H, undefined, 0n, 100000); can(tn.includes(`  ${t.padEnd(8)} ${(b.ok ? "True" : "False").padEnd(5)} ${String(b.gas).padStart(6)} {${[...v.lay(H).kho].map(x => x.join(": ")).join(", ")}}`), "chương trình " + t); }
+  }
+  for (const [t, , ma, dl] of require("./gia-ghi.js").GHI) { const v = new E.MayAo(); v.lay(H).ma = hopNgu(ma).ma; const g = v.giaoDich(A, H, dl, 0n, 5000000).gas - 21000; can(new RegExp(`^${t} +${g}$`, "m").test(doc("ch10/ket-qua/ghi_du_lieu.txt")), "giá ghi " + t + " " + g); }
+  // chuyển token do solc biên dịch: phủ nhiều lệnh khác
+  const v = new E.MayAo(), B2 = "b2".repeat(20), t = v.giaoDich(A, null, noi(Uint8Array.from(Buffer.from(bd.Token.ma, "hex")), so32(100)), 0n, 10000000), gt = doc("ch10/ket-qua/gas_token.txt");
+  can(gt.includes(`triển khai: ${t.gas} gas, ${v.lay(t.diaChi).ma.length} byte`), "triển khai token " + t.gas);
+  for (const [den, x] of [[B2, 30], [B2, 30], [B2, 40], ["c3".repeat(20), 1]]) { const b = v.giaoDich(A, t.diaChi, loiGoi("transfer(address,uint256)", den, x), 0n, 5000000); can(gt.includes(`ok=${(b.ok ? "True" : "False").padEnd(5)} gas ${String(b.gas).padStart(6)} `), "chuyển token " + x + " " + b.gas); }
+  // tái nhập trên mã byte thật
+  const TN = require("./tai-nhap.js");
+  for (const q of ["QuyLoi", "QuyDung", "QuyKhoaLoi"]) for (const lan of [0, 1, 9, 10, 11]) {
+    const r = TN.tanCong(q, lan); can(tn.includes(`  ${q.padEnd(10)} ${String(lan).padStart(2)} ${(r.ok ? "True" : "False").padEnd(5)} ${String(r.quy).padStart(4)} ${String(r.ke).padStart(4)} ${r.gas}\n`), `${q} ${lan}: ${r.ok} ${r.quy} ${r.ke} ${r.gas}`);
+    for (const e of r.su) can(!e.ma || HD.nguon.split("\n")[e.dong - 1].includes(e.ma), `dòng ${e.dong} không chứa ${e.ma}`);
+  }
+  const c = TN.tanCongCheo("QuyKhoaLoi"); can(tn.includes(`True   ${c.quy}  ${c.dongPham} ${c.gas} ${c.gas2}`), "chéo hàm " + JSON.stringify([c.quy, c.dongPham, c.gas, c.gas2]));
+  for (const e of c.su) can(!e.ma || HD.nguon.split("\n")[e.dong - 1].includes(e.ma), `chéo: dòng ${e.dong} không chứa ${e.ma}`);
+}
+console.log("đuổi kịp, máy ảo, tái nhập: khớp kết quả Chương 8, 10 và 11");
 
 // cây Merkle, đồng thuận ba pha và sàn tự động: so với kết quả của Chương 2, 7 và 12
 const Mk = require("./merkle.js"), DT = require("./dong-thuan.js"), San = require("./san.js");

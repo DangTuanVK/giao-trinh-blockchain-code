@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Máy ảo từng lệnh | Thí nghiệm Blockchain</title>
+<meta name="description" content="Chạy một chương trình EVM từng lệnh, xem ngăn xếp, bộ nhớ, lưu trữ và gas; thử hết gas và so giá các nơi ghi dữ liệu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.may{display:grid;grid-template-columns:minmax(0,300px) minmax(0,190px) minmax(0,1fr);gap:20px;align-items:start}
+.lenh{list-style:none;margin:0;padding:6px 0;max-height:560px;overflow-y:auto;background:var(--mat);border-radius:8px;font:14px/1.5 var(--mono);position:relative}.lenh li{display:grid;grid-template-columns:44px 1fr;padding:3px 12px}.lenh li span{color:var(--mo)}.lenh .dang{background:var(--cam);color:#111}.lenh .dang span{color:#111}.lenh .qua{box-shadow:inset 3px 0 var(--ke)}.lenh b{font-weight:400;color:var(--mo)}
+.nx{list-style:none;margin:0;padding:0;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}.nx li{font:16px/1.3 var(--mono);background:var(--mat);border:1.5px solid var(--ink);margin-top:-1.5px;padding:9px 10px;text-align:center;overflow-wrap:anywhere}.nx .moi{background:var(--cam);color:#111}.nx .day{border:0;border-top:4px solid var(--ink);background:none;margin:0;padding:6px;font:14px/1.3 inherit;color:var(--mo)}
+.o{border-collapse:collapse;width:100%;font:14px/1.4 var(--mono)}.o td{padding:5px 8px 5px 0;border-top:1px solid var(--ke);overflow-wrap:anywhere}.o td:first-child{color:var(--mo);white-space:nowrap;width:70px}.o .doi td{color:var(--camchu);font-weight:700}
+textarea{width:100%;min-height:210px;font:14px/1.5 var(--mono);color:inherit;background:var(--mat);border:1px solid var(--ke);border-radius:6px;padding:10px}
+.thanhgas{display:flex;height:34px;border-radius:4px;overflow:hidden;background:var(--mat);margin-bottom:6px}.thanhgas i{background:var(--ink)}.thanhgas .c{background:var(--cam)}.thanhgas .n{background:var(--mo)}
+.bang{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}.bang td,.bang th{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--ke)}.bang th{font-weight:400;color:var(--mo);border:0}
+.gia{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;gap:4px 16px;align-items:center}.gia .cotg{height:28px;background:var(--ink);border-radius:3px}.gia .cotg.m{background:var(--cam)}.gia small{display:block;color:var(--mo);font-size:14px}.gia>div{padding-block:9px}.gia .g{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.may{grid-template-columns:minmax(0,1fr) minmax(0,130px)}.may>:last-child{grid-column:1/-1}.lenh{max-height:300px}.nx{min-height:180px}.gia{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.gia>.v{grid-column:1/-1;padding-top:0}.gia .g{grid-column:2;grid-row:auto}}
+</style></head><body data-trang="may-ao">
+<script src="chung.js"></script>
+<main><h1>Máy ảo từng lệnh</h1>
+<p class="dan">Hợp đồng thông minh chạy trên một máy ngăn xếp, mỗi lệnh có giá tính bằng gas. Trang dùng đúng mã lệnh và giá gas của Ethereum theo quy tắc Osaka. Lý thuyết ở Chương 10.</p>
+<section id="tung-lenh" data-the="Chạy từng lệnh"><h2>Theo dõi ngăn xếp, bộ nhớ, lưu trữ và gas</h2>
+<div id="doan1"></div>
+<div class="hang"><label>Chương trình<select id="ct"></select></label><label id="nhann">Dữ liệu gọi n<input type="number" id="n" min="0" max="1000000" value="3"></label><label>Giới hạn gas<input type="number" id="gas" min="21000" max="1000000" step="1000" value="100000" style="width:120px"></label></div>
+<p id="mota"></p>
+<div class="hang"><button class="chinh" id="tiep">Lệnh tiếp theo</button><button id="lui">Lùi một lệnh</button><button id="chay">Chạy tới hết</button><button id="goilai">Gọi thêm lần nữa</button><button id="xoa">Xóa lưu trữ</button></div>
+<label style="display:block;margin-bottom:14px"><span id="nhanb" style="color:var(--mo)"></span><input type="range" id="b" min="0" value="0"></label>
+<div class="may"><div><h3>Chương trình</h3><ol class="lenh" id="lenh" tabindex="0" aria-label="Các lệnh"></ol></div>
+<div><h3>Ngăn xếp</h3><ul class="nx" id="nx"></ul></div>
+<div><p class="kq" id="kq" role="status" style="margin-top:0"></p><p id="giai"></p>
+<div class="so" id="gasc"></div><p id="gia1"></p>
+<h3>Bộ nhớ</h3><table class="o"><tbody id="bn"></tbody></table><h3 style="margin-top:16px">Lưu trữ</h3><table class="o"><tbody id="kho"></tbody></table></div></div>
+<details style="margin-top:20px"><summary>Tự viết chương trình</summary><p style="margin-top:10px">Mỗi lệnh cách nhau bằng dấu cách hoặc xuống dòng. PUSH kèm một số; đặt nhãn bằng <code>ten:</code> trước JUMPDEST và nhảy tới bằng <code>PUSH @ten JUMP</code>. Phần sau dấu <code>;</code> là chú thích.</p><textarea id="ma" spellcheck="false" aria-label="Chương trình hợp ngữ"></textarea><div class="hang" style="margin-top:10px"><button id="dich">Dịch và nạp</button><span id="loima" role="status"></span></div></details>
+</section>
+<section id="het-gas" data-the="Hết gas và hoàn tác"><h2>Khi lời gọi thất bại, trạng thái trở về như cũ</h2>
+<div id="doan2"></div>
+<p>Hợp đồng tính tổng 1 + 2 + … + n và ghi vào ô 0. Trước lời gọi này, ô 0 đang giữ 500.500, là tổng của lần gọi trước với n = 1.000.</p>
+<div class="hang"><label>n<select id="n2"><option value="10">10</option><option value="100">100</option><option value="1000">1.000</option><option value="3000">3.000</option><option value="1000000">1.000.000</option></select></label><label class="rong"><span id="nhang2"></span><input type="range" id="g2" min="25000" max="200000" step="1000" value="100000"></label></div>
+<div class="thanhgas" id="tg" role="img"></div><p id="tgchu"></p>
+<p class="kq" id="kq2" role="status"></p><p id="loi2"></p>
+<h2 style="margin-top:28px">Ba cách kết thúc một lời gọi</h2><p>Cả ba chương trình ghi 7 vào ô 5, sau đó kết thúc theo cách khác nhau. Giới hạn là 100.000 gas.</p>
+<table class="bang"><thead><tr><th>Lệnh cuối</th><th>Kết quả</th><th>Ô 5</th><th>Gas người gửi trả</th><th>Gas được trả lại</th></tr></thead><tbody id="bang2"></tbody></table>
+</section>
+<section id="gia-ghi" data-the="Giá của từng nơi lưu"><h2>Ghi 1024 byte tốn bao nhiêu gas</h2>
+<div id="doan3"></div>
+<p>Mỗi dòng là một chương trình ghi 1024 byte vào một nơi. Trang chạy chương trình đó và đo gas, không tính 21.000 gas cố định của giao dịch. Độ dài thanh theo thang logarit.</p>
+<div class="gia" id="bang3"></div>
+</section></main>
+<script src="minichain.js"></script><script src="tu-bip39.js"></script><script src="vi.js"></script><script src="may-ao.js"></script><script src="gia-ghi.js"></script>
+<script>
+{
+const { $, lap, dung, doan } = UI, { MayAo, hopNgu, dichNguoc, GIA } = MayAoJs, A = "a1".repeat(20), H = "b2".repeat(20);
+const vn = x => x.toLocaleString("vi-VN"), so = v => v < 10n ** 15n ? String(v) : "0x" + (h => h.length > 14 ? h.slice(0, 6) + "…" + h.slice(-6) : h)(v.toString(16)), dl = v => soByte(BigInt(v), 32);
+UI.taoThe(document.querySelector("main"));
+const CT = {
+  tong: { ten: "Tổng 1 + 2 + … + n", mota: "Chương trình của sách ở Chương 10. Ngăn xếp giữ tổng ở dưới và i ở trên; mỗi vòng cộng i vào tổng, giảm i đi 1, và quay lại cho tới khi i bằng 0.", n: true, ma: `PUSH 0 PUSH 0 CALLDATALOAD
+vong: JUMPDEST
+DUP1 ISZERO PUSH @xong JUMPI
+DUP1 SWAP2 ADD SWAP1
+PUSH 1 SWAP1 SUB
+PUSH @vong JUMP
+xong: JUMPDEST
+POP PUSH 0 SSTORE STOP` },
+  dem: { ten: "Đếm số lần gọi", mota: "Đọc ô 0, cộng 1 và ghi lại. Hãy gọi thêm lần nữa: lần đầu tạo một ô mới nên đắt, các lần sau chỉ sửa ô đã có.", ma: "PUSH 0 SLOAD\nPUSH 1 ADD\nPUSH 0 SSTORE\nSTOP" },
+  nhan: { ten: "Nhân hai số trong bộ nhớ", mota: "Ghi 6 và 7 vào bộ nhớ, đọc lại, nhân và trả kết quả về cho bên gọi. Chương trình không ghi lưu trữ nên không để lại gì trên sổ cái.", ma: "PUSH 6 PUSH 0 MSTORE\nPUSH 7 PUSH 32 MSTORE\nPUSH 0 MLOAD PUSH 32 MLOAD\nMUL PUSH 0 MSTORE\nPUSH 32 PUSH 0 RETURN" },
+  huy: { ten: "Ghi, sau đó hoàn tác", mota: "Ghi 7 vào ô 5 và kết thúc bằng REVERT. Hãy nhìn phần lưu trữ ở lệnh cuối.", ma: "PUSH 7 PUSH 5 SSTORE\nPUSH 0 PUSH 0 REVERT" },
+};
+$("ct").innerHTML = Object.entries(CT).map(([i, x]) => `<option value="${i}">${x.ten}</option>`).join("") + `<option value="tu">Chương trình tự viết</option>`;
+
+// --- chạy và ghi vết ---
+const TOI_DA = 2000;
+let ma, nhan, kho = new Map(), lan = 1, v, i = 0, tuVietN = true;
+function chayMa(may, du, gas, ghi) {
+  let truoc = null;
+  may.theoVet = ghi && ((k, pc, ten) => {
+    if (k.sau) return; ghi.tong++;
+    if (ghi.vet.length >= TOI_DA) return;
+    const bn = truoc && truoc.goc === k.boNho && !/^M|COPY|CALL/.test(truoc.ten) ? truoc.bn : k.boNho.slice();
+    ghi.vet.push(truoc = { pc, ten, gas: k.gas, nx: [...k.nganXep], bn, goc: k.boNho, kho: ten === "SSTORE" || !truoc || truoc.ten === "SSTORE" ? new Map(may.lay(H).kho) : truoc.kho });
+  });
+  const b = may.giaoDich(A, H, du, 0n, gas); may.theoVet = null; return b;
+}
+function nap(giu) {                         // chạy cả lời gọi, sau đó cho xem từng bước
+  dung("may"); const m = new MayAo(); m.lay(H).ma = ma; m.lay(H).kho = new Map(kho);
+  const ghi = { vet: [], tong: 0 }, g = Math.floor(Number($("gas").value) || 0);
+  $("loima").textContent = "";
+  try { v = { ...ghi, b: chayMa(m, co() ? dl(Math.max(0, Math.min(1e6, Math.floor(Number($("n").value) || 0)))) : undefined, Math.min(1e6, g), ghi), sau: m.lay(H).kho }; v.vet = ghi.vet; v.tong = ghi.tong; v.loi = null; }
+  catch (e) { v = { vet: [], tong: 0, loi: e.message, sau: kho }; }
+  if (!giu) i = 0;
+  $("b").max = v.vet.length; ve();
+}
+const co = () => $("ct").value === "tu" ? tuVietN : !!CT[$("ct").value].n;
+function chonCt(id) {
+  $("ct").value = id; if (CT[id]) { $("ma").value = CT[id].ma; } else tuVietN = true;
+  $("nhann").hidden = !co(); $("mota").textContent = CT[id] ? CT[id].mota : "Chương trình tự viết. Số n nằm ở 32 byte đầu của dữ liệu gọi, đọc bằng PUSH 0 CALLDATALOAD.";
+  ({ ma, nhan } = hopNgu($("ma").value)); kho = new Map(); lan = 1; veLenh(); nap();
+}
+function veLenh() {
+  const ten = Object.fromEntries(Object.entries(nhan).map(([t, p]) => [p, t]));
+  $("lenh").innerHTML = dichNguoc(ma).map(x => `<li data-pc="${x.pc}"><span>${x.pc}</span><div>${x.ten}${x.so !== null ? " " + so(x.so) : ""}${ten[x.pc] ? ` <b>${ten[x.pc]}</b>` : ""}</div></li>`).join("");
+}
+function giaiThich(r) {                     // lệnh sắp chạy thực hiện việc gì với các giá trị thật
+  const s = r.nx, a = s[s.length - 1], b = s[s.length - 2], t = r.ten;
+  if (a === undefined && !/^PUSH|STOP|JUMPDEST|INVALID|CALLER|CALLVALUE|ADDRESS|GAS|PC|SIZE/.test(t)) return "Ngăn xếp không đủ toán hạng, lệnh này sẽ dừng lời gọi.";
+  if (t.startsWith("PUSH")) return "Đặt một hằng số lên đỉnh ngăn xếp.";
+  if (t.startsWith("DUP")) return `Chép phần tử thứ ${t.slice(3)} kể từ đỉnh lên đỉnh.`;
+  if (t === "SWAP1") return "Đổi chỗ hai phần tử trên cùng.";
+  if (t.startsWith("SWAP")) return `Đổi chỗ đỉnh với phần tử thứ ${t.slice(4)} ngay dưới đỉnh.`;
+  if (b !== undefined) {
+    if (t === "ADD") return `Lấy hai phần tử trên cùng và cộng: ${so(a)} + ${so(b)} = ${so(BigInt.asUintN(256, a + b))}.`;
+    if (t === "SUB") return `Lấy hai phần tử trên cùng và trừ: ${so(a)} − ${so(b)} = ${so(BigInt.asUintN(256, a - b))}.`;
+    if (t === "MUL") return `Lấy hai phần tử trên cùng và nhân: ${so(a)} × ${so(b)} = ${so(BigInt.asUintN(256, a * b))}.`;
+    if (t === "JUMPI") return b ? `Điều kiện là ${so(b)}, khác 0, nên nhảy tới vị trí ${so(a)}.` : "Điều kiện là 0 nên không nhảy, chạy tiếp lệnh kế.";
+    if (t === "SSTORE") return `Ghi ${so(b)} vào ô ${so(a)} của lưu trữ. Đây là lệnh đắt, vì mọi nút phải lưu lại giá trị.`;
+    if (t === "MSTORE") return `Ghi ${so(b)} vào 32 byte của bộ nhớ, bắt đầu từ vị trí ${so(a)}.`;
+    if (t === "RETURN") return `Kết thúc và trả về ${so(b)} byte của bộ nhớ, từ vị trí ${so(a)}.`;
+    if (t === "REVERT") return "Kết thúc và hủy mọi thay đổi. Gas chưa dùng được trả lại.";
+  }
+  return { ISZERO: `Đỉnh là ${so(a || 0n)}, nên thay bằng ${a ? 0 : 1}.`, JUMP: `Nhảy tới vị trí ${so(a || 0n)}.`, JUMPDEST: "Đánh dấu một vị trí được phép nhảy tới.", POP: "Bỏ phần tử ở đỉnh.", CALLDATALOAD: "Đọc 32 byte của dữ liệu gọi, tức số n.", SLOAD: `Đọc ô ${so(a || 0n)} của lưu trữ.`, MLOAD: `Đọc 32 byte của bộ nhớ từ vị trí ${so(a || 0n)}.`, STOP: "Kết thúc thành công.", INVALID: "Dừng bất thường, mất toàn bộ gas còn lại." }[t] || "Chạy lệnh " + t + ".";
+}
+function ve() {
+  const n = v.vet.length, r = v.vet[i], cuoi = i >= n, x = r || v.vet[n - 1], sau = v.vet[i + 1], khoN = cuoi ? v.sau : r.kho, truoc = i ? v.vet[i - 1] : null;
+  $("b").value = i; $("b").disabled = !n;
+  $("nhanb").textContent = v.loi ? "" : cuoi ? `Sau ${vn(v.tong)} lệnh${n < v.tong ? `, trang chỉ ghi vết ${vn(TOI_DA)} lệnh đầu` : ""}` : `Trước lệnh ${vn(i + 1)} trên ${vn(v.tong)}`;
+  $("tiep").disabled = $("chay").disabled = cuoi; $("lui").disabled = !i; $("goilai").disabled = !!v.loi; $("goilai").textContent = `Gọi thêm lần nữa${lan > 1 ? ` (đang xem lần ${lan})` : ""}`;
+  const qua = new Set(v.vet.slice(0, i).map(y => y.pc));
+  for (const li of $("lenh").children) { const p = Number(li.dataset.pc), d = r && p === r.pc; li.className = d ? "dang" : qua.has(p) ? "qua" : ""; if (d) { const c = $("lenh"); if (li.offsetTop < c.scrollTop || li.offsetTop + li.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = li.offsetTop - c.clientHeight / 2; } }
+  const nx = cuoi ? [] : r.nx, cu = truoc ? truoc.nx : [];
+  let giong = 0; while (giong < nx.length && giong < cu.length && nx[giong] === cu[giong]) giong++;
+  $("nx").innerHTML = nx.map((y, j) => `<li class="${j >= giong && truoc ? "moi" : ""}">${so(y)}</li>`).reverse().slice(0, 12).join("") + `<li class="day">${nx.length ? "đỉnh ở trên" : "ngăn xếp rỗng"}</li>`;
+  const { b } = v;
+  $("kq").className = "kq" + (v.loi || cuoi && !b.ok ? " sai" : "");
+  $("kq").textContent = v.loi ? "Giao dịch không hợp lệ" : cuoi ? (b.ok ? "Kết thúc thành công" : b.loi === "hoàn tác" ? "Hoàn tác" : `Dừng: ${b.loi}`) : r.ten;
+  $("giai").textContent = v.loi ? v.loi[0].toUpperCase() + v.loi.slice(1) + "." : cuoi ? (b.ok ? `Cả giao dịch tốn ${vn(b.gas)} gas, gồm ${vn(b.noiTai)} gas thu trước khi chạy${b.hoan ? ` và trừ ${vn(b.hoan)} gas được hoàn` : ""}.${b.ra.length ? ` Giá trị trả về là ${so(tuByte(b.ra.subarray(0, 32)))}.` : ""}` : `Người gửi trả ${vn(b.gas)} gas. Mọi thay đổi của lời gọi bị hủy, nên lưu trữ giống như trước khi gọi.`) : giaiThich(r);
+  const con = cuoi ? (v.loi ? 0 : Number($("gas").value) - b.gas) : r.gas;
+  $("gasc").innerHTML = `${vn(Math.max(0, con))} <small>${cuoi ? "gas trả lại người gửi" : "gas còn lại"}</small>`;
+  $("gia1").textContent = !cuoi && sau ? `Lệnh này tốn ${vn(r.gas - sau.gas)} gas.` : !cuoi ? `Giá cố định của lệnh này là ${GIA[r.ten]} gas.` : "";
+  const bn = x ? x.bn : new Uint8Array(0), bnc = truoc ? truoc.bn : bn;
+  $("bn").innerHTML = bn.length ? Array.from({ length: Math.min(8, bn.length / 32) }, (_, j) => { const w = bn.subarray(32 * j, 32 * j + 32), c = bnc.subarray(32 * j, 32 * j + 32); return `<tr class="${hex(w) !== hex(c) ? "doi" : ""}"><td>${32 * j}</td><td>${so(tuByte(w))}</td></tr>`; }).join("") : `<tr><td colspan="2">chưa dùng</td></tr>`;
+  const kc = truoc ? truoc.kho : khoN, os = [...new Set([...khoN.keys(), ...kc.keys()])];
+  $("kho").innerHTML = os.length ? os.slice(0, 8).map(o => `<tr class="${(khoN.get(o) || 0n) !== (kc.get(o) || 0n) ? "doi" : ""}"><td>ô ${so(o)}</td><td>${so(khoN.get(o) || 0n)}</td></tr>`).join("") : `<tr><td colspan="2">mọi ô bằng 0</td></tr>`;
+}
+const toi = j => { i = Math.max(0, Math.min(v.vet.length, j)); ve(); };
+function chayHet(xong) { lap("may", Math.min(420, 9000 / Math.max(1, v.vet.length)), () => { toi(i + 1); const c = i < v.vet.length; if (!c && xong) xong(); return c; }); }
+$("tiep").onclick = () => { dung("may"); toi(i + 1); }; $("lui").onclick = () => { dung("may"); toi(i - 1); };
+$("chay").onclick = () => chayHet(); $("b").oninput = () => { dung("may"); toi(Number($("b").value)); };
+$("ct").onchange = () => chonCt($("ct").value);
+$("n").onchange = $("gas").onchange = () => nap();
+const goiLai = () => { kho = new Map(v.sau); lan++; nap(); };
+$("goilai").onclick = goiLai; $("xoa").onclick = () => { kho = new Map(); lan = 1; nap(); };
+$("dich").onclick = () => {
+  dung("may");
+  try { const r = hopNgu($("ma").value); if (!r.ma.length) throw Error("Chương trình rỗng"); ({ ma, nhan } = r); } catch (e) { $("loima").textContent = e.message + "."; return; }
+  $("ct").value = "tu"; tuVietN = true; $("nhann").hidden = false; $("mota").textContent = "Chương trình tự viết. Số n nằm ở 32 byte đầu của dữ liệu gọi, đọc bằng PUSH 0 CALLDATALOAD.";
+  kho = new Map(); lan = 1; veLenh(); nap(); $("loima").textContent = `Đã nạp ${ma.length} byte mã.`; UI.cuon($("tung-lenh"));
+};
+let gasDau = 0;
+doan("doan1", [
+  { hoi: "Chương trình tính 1 + 2 + 3 có 22 lệnh trong mã. Máy ảo chạy tất cả bao nhiêu lệnh?", chon: ["22", "55", "Khoảng 1.000"], dung: 1,
+    chay(x) { $("n").value = 3; $("gas").value = 100000; chonCt("tong"); chayHet(x); }, giai: () => `Máy chạy ${v.tong} lệnh. Mỗi vòng lặp gồm 14 lệnh và chạy ba vòng, cộng với phần mở đầu, lần kiểm cuối và phần kết thúc. Người gửi trả gas theo số lệnh đã chạy, không theo độ dài của mã.` },
+  { hoi: "Lần gọi đầu tốn 43.428 gas. Gọi lại đúng chương trình đó với cùng n = 3, gas sẽ thế nào?", chon: ["Bằng lần đầu", "Ít hơn nhiều", "Nhiều hơn"], dung: 1,
+    chay(x) { $("n").value = 3; $("gas").value = 100000; chonCt("tong"); gasDau = v.b.gas; goiLai(); toi(v.vet.length); x(); }, giai: () => `Lần thứ hai tốn ${vn(v.b.gas)} gas so với ${vn(gasDau)} gas. Phần tính toán không đổi, nhưng ô 0 đã giữ sẵn giá trị 6 nên lệnh SSTORE không phải tạo ô mới. Hãy thử chương trình “Đếm số lần gọi” để thấy trường hợp giá trị có đổi.` },
+]);
+
+// --- hết gas ---
+const MT = hopNgu(CT.tong.ma).ma;
+function goi2(n, gas) { const m = new MayAo(); m.lay(H).ma = MT; m.lay(H).kho.set(0n, 500500n); return { b: m.giaoDich(A, H, dl(n), 0n, gas), o: m.lay(H).kho.get(0n) }; }
+function ve2() {
+  const n = Number($("n2").value), g = Number($("g2").value), { b, o } = goi2(n, g);
+  $("nhang2").textContent = `Giới hạn gas: ${vn(g)}`;
+  $("tg").innerHTML = `<i class="n" style="width:${100 * b.noiTai / g}%"></i><i class="${b.ok ? "" : "c"}" style="width:${100 * (b.gas - b.noiTai) / g}%"></i>`;
+  $("tg").setAttribute("aria-label", `Đã trả ${b.gas} trên ${g} gas`);
+  $("tgchu").textContent = `Xám: ${vn(b.noiTai)} gas thu trước khi chạy. ${b.ok ? "Đen" : "Cam"}: ${vn(b.gas - b.noiTai)} gas cho các lệnh. Phần trống: ${vn(g - b.gas)} gas trả lại.`;
+  $("kq2").className = "kq" + (b.ok ? "" : " sai"); $("kq2").textContent = b.ok ? `Thành công, ô 0 = ${vn(o)}` : `Hết gas, ô 0 vẫn là ${vn(o)}`;
+  $("loi2").textContent = b.ok ? `Người gửi trả ${vn(b.gas)} gas.` : `Người gửi mất trọn ${vn(b.gas)} gas dù không nhận được kết quả, vì các nút đã thực hiện khối lượng tính toán đó.`;
+}
+$("n2").onchange = $("g2").oninput = ve2;
+$("bang2").innerHTML = [["STOP", "STOP"], ["REVERT", "PUSH 0 PUSH 0 REVERT"], ["INVALID", "INVALID"]].map(([t, d]) => { const m = new MayAo(); m.lay(H).ma = hopNgu("PUSH 7 PUSH 5 SSTORE " + d).ma; const b = m.giaoDich(A, H, undefined, 0n, 100000); return `<tr><td><code>${t}</code></td><td>${b.ok ? "Thành công" : "Thất bại"}</td><td>${m.lay(H).kho.get(5n) || 0n}</td><td>${vn(b.gas)}</td><td>${vn(100000 - b.gas)}</td></tr>`; }).join("");
+doan("doan2", [
+  { hoi: "Ô 0 đang là 500.500. Một người gọi với n = 1.000.000 và giới hạn 200.000 gas, không đủ để cộng xong. Kết quả là gì?", chon: ["Ô 0 giữ tổng của phần đã cộng", "Ô 0 giữ 500.500, người gọi mất hết gas", "Ô 0 giữ 500.500, người gọi được trả lại gas"], dung: 1,
+    chay(x) { $("n2").value = 1000000; $("g2").value = 200000; ve2(); x(); }, giai: "Lời gọi hoặc hoàn thành, hoặc không để lại dấu vết trong trạng thái. Gas vẫn bị thu đủ, nếu không thì ai cũng có thể bắt mạng tính toán miễn phí." },
+  { hoi: "Hợp đồng phát hiện lỗi và muốn dừng. Kết thúc bằng REVERT hay INVALID thì người gọi mất ít gas hơn?", chon: ["REVERT", "INVALID", "Như nhau"], dung: 0,
+    chay(x) { UI.cuon($("bang2").closest("table")); x(); }, giai: "REVERT trả lại phần gas chưa dùng, còn INVALID lấy hết. Cả hai đều hủy lần ghi vào ô 5. Lệnh require của Solidity biên dịch thành REVERT." },
+]);
+
+// --- giá ghi ---
+const do3 = GiaGhi.GHI.map(([t, y, m, d]) => { const x = new MayAo(); x.lay(H).ma = hopNgu(m).ma; return [t, y, x.giaoDich(A, H, d, 0n, 5000000).gas - 21000]; });
+const ve3 = hien => { const mx = Math.log(do3[5][2]); $("bang3").innerHTML = do3.map(([t, y, g], j) => `<div><b>${t[0].toUpperCase() + t.slice(1)}</b><small>${y}</small></div><div class="v">${hien ? `<div class="cotg ${j === 5 ? "m" : ""}" style="width:${100 * Math.log(g) / mx}%"></div>` : ""}</div><div class="g">${hien ? vn(g) + " gas" : "?"}</div>`).join(""); };
+ve3(false);
+doan("doan3", [{ hoi: "Ghi 1024 byte vào lưu trữ đắt gấp bao nhiêu lần ghi vào bộ nhớ?", chon: ["Khoảng 10 lần", "Khoảng 100 lần", "Hơn 1.000 lần"], dung: 2, chay(x) { ve3(true); x(); },
+  giai: () => `Lưu trữ tốn ${vn(do3[5][2])} gas, bộ nhớ tốn ${vn(do3[0][2])} gas, gấp khoảng ${vn(Math.round(do3[5][2] / do3[0][2]))} lần. Bộ nhớ chỉ tồn tại trong lúc chạy, còn lưu trữ nằm trên đĩa của mọi nút cho tới khi bị xóa. Vì vậy hợp đồng thường ghi mã băm vào lưu trữ và để dữ liệu lớn ở nhật ký hoặc ngoài chuỗi.` }]);
+chonCt("tong"); ve2();
+}
+</script></body></html>

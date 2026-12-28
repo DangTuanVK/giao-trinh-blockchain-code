@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tấn công 51% | Thí nghiệm Blockchain</title>
+<meta name="description" content="Cho nhánh bí mật đua với mạng, chọn sức băm và số xác nhận, so mô phỏng với công thức.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+#dua svg,#dt svg{display:block;width:100%}svg text{font-size:14px;fill:var(--mo)}
+.kh{fill:var(--ink)}.kk{fill:var(--cam)}.dayk{stroke:var(--mo);stroke-width:2;fill:none}.giao{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+#dua .chu{fill:var(--mat);font-weight:700;font-size:13px}#dua .chu.d{fill:#111}#dua .dam{fill:var(--ink);font-weight:700}
+#dt .luoi{stroke:var(--ke);fill:none}#dt .cx{stroke:var(--ink);stroke-width:2.5;fill:none}#dt .nk{stroke:var(--mo);stroke-width:2;stroke-dasharray:6 5;fill:none}#dt .ng{stroke:var(--cam);stroke-width:2;fill:none}#dt .diem{fill:var(--cam);stroke:var(--mat);stroke-width:2}#dt .mp{fill:none;stroke:var(--ink);stroke-width:2.5}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--ke);vertical-align:top}th{font-weight:400;color:var(--mo);border:0}td:nth-child(2){white-space:nowrap;font-weight:700}
+</style></head><body data-trang="tan-cong-51">
+<script src="chung.js"></script>
+<main><h1>Tấn công 51%</h1>
+<p class="dan">Kẻ tấn công trả tiền cho người bán, đồng thời bí mật đào một nhánh khác không có khoản trả đó. Lý thuyết ở Chương 8, mục Xác suất kẻ tấn công đuổi kịp.</p>
+<section id="cuoc-dua" data-the="Cuộc đua hai nhánh"><h2>Nhánh bí mật đua với mạng</h2>
+<div id="doan1"></div>
+<div class="hang"><label class="rong"><span id="nq1"></span><input type="range" id="q1" min="5" max="60" value="30"></label><label class="rong"><span id="nz1"></span><input type="range" id="z1" min="1" max="12" value="2"></label><button class="chinh" id="chay1">Chạy một cuộc đua</button><button id="buoc1">Đào một khối</button></div>
+<div class="mat" id="dua"></div>
+<div class="hai" style="margin-top:16px"><div><p class="kq" id="kq1" role="status" style="margin-top:0"></p><p id="loi1"></p></div><div><h3>Các cuộc đua đã chạy với lựa chọn này</h3><p id="dem1"></p></div></div>
+</section>
+<section id="xac-suat" data-the="Chờ bao nhiêu xác nhận"><h2>Thêm xác nhận, xác suất bị đảo ngược giảm theo hàm mũ</h2>
+<div id="doan2"></div>
+<div class="hang"><label class="rong"><span id="nq2"></span><input type="range" id="q2" min="5" max="60" value="10"></label><label class="rong"><span id="nz2"></span><input type="range" id="z2" min="1" max="30" value="6"></label><button class="chinh" id="chay2">Mô phỏng 10.000 cuộc đua</button></div>
+<div class="hai"><div class="mat" id="dt"></div>
+<div><div class="so" id="p2"></div><p id="loi2"></p><dl id="dl2"></dl></div></div>
+</section>
+<section id="da-so" data-the="Quyền của kẻ có đa số"><h2>Đa số sức băm quyết định thứ tự, không quyết định luật</h2>
+<p>Kẻ tấn công có 60% sức băm. Với mỗi việc dưới đây, hãy đoán việc đó có thực hiện được không.</p>
+<div id="doan3"></div>
+<table><thead><tr><th>Việc</th><th>Kết quả</th><th>Lý do</th></tr></thead><tbody id="bang3"></tbody></table>
+</section></main>
+<script src="duoi-kip.js"></script>
+<script>
+{
+const { $, lap, dung, doan } = UI, D = DuoiKip;
+const so = (x, n = 0) => x.toLocaleString("vi-VN", { maximumFractionDigits: n });
+const pt = p => p >= .9995 ? "100%" : p >= .01 ? so(100 * p, 1) + "%" : p >= 1e-6 ? so(100 * p, 4) + "%" : "dưới 0,0001%";
+const vua = (e, v) => { $(e).value = v; };
+UI.taoThe(document.querySelector("main"));
+
+// --- cuộc đua ---
+const XA = 10;                              // trên hình, kẻ tấn công bỏ cuộc khi thiếu 10 khối
+let t, dem = [0, 0];
+const q1 = () => Number($("q1").value) / 100, z1 = () => Number($("z1").value);
+const moi = () => { t = { that: 0, bi: 0, luc: null, het: null }; };
+function dao() {
+  if (t.het !== null) moi();
+  if (Math.random() < q1()) t.bi++; else t.that++;
+  if (t.that === z1() && t.luc === null) t.luc = t.bi;
+  if (t.luc !== null) { if (t.bi >= t.that) t.het = true; else if (t.that - t.bi >= XA) t.het = false; }
+  if (t.het !== null) dem[t.het ? 0 : 1]++;
+  ve1(); return t.het === null;
+}
+function ve1() {
+  const W = Math.max(320, $("dua").clientWidth - 32 || 1100), z = z1(), n = Math.max(t.that, t.bi, z) + 1, x0 = 58, c = Math.min(96, (W - x0 - 8) / n), r = Math.max(3, c - Math.min(12, c * .3)), Y = [62, 142];
+  const o = (i, h) => { const x = x0 + (i - 1) * c, a = h ? "kk" : "kh"; return `<path class="dayk" d="M${x - (c - r)} ${i === 1 ? 121 : Y[h] + 19}L${x} ${Y[h] + 19}"/><rect class="${a}" x="${x}" y="${Y[h]}" width="${r}" height="38" rx="4"/>` + (r > 76 && i === 1 ? `<text class="chu ${h ? "d" : ""}" x="${x + r / 2}" y="${Y[h] + 24}" text-anchor="middle">${h ? "An → An" : "An → Bình"}</text>` : r > 22 ? `<text class="chu ${h ? "d" : ""}" x="${x + r / 2}" y="${Y[h] + 24}" text-anchor="middle">${i}</text>` : ""); };
+  const xg = x0 + z * c - (c - r) / 2;
+  let s = `<svg viewBox="0 0 ${W} 215" role="img" aria-label="Mạng có ${t.that} khối, nhánh bí mật có ${t.bi} khối"><text x="0" y="44" class="dam">Mạng: ${t.that} khối</text><text x="0" y="205" class="dam">Nhánh bí mật: ${t.bi} khối</text><rect class="kh" x="4" y="102" width="38" height="38" rx="4"/>`;
+  for (let i = 1; i <= t.that; i++) s += o(i, 0);
+  for (let i = 1; i <= t.bi; i++) s += o(i, 1);
+  $("dua").innerHTML = s + `<path class="giao" d="M${xg} 20V192"/><text x="${xg + (xg > W - 170 ? -6 : 6)}" y="16" text-anchor="${xg > W - 170 ? "end" : "start"}">Bình giao hàng sau ${z} xác nhận</text></svg>`;
+  $("nq1").textContent = `Kẻ tấn công có ${$("q1").value}% sức băm`; $("nz1").textContent = `Bình chờ ${z} xác nhận`;
+  const thieu = t.that - t.bi;
+  $("kq1").className = "kq" + (t.het ? " sai" : "");
+  $("kq1").textContent = t.het ? "Nhánh bí mật đuổi kịp, Bình có thể mất tiền" : t.het === false ? "Kẻ tấn công bỏ cuộc" : t.luc === null ? (t.that + t.bi ? `Bình đang chờ, đã có ${t.that} trên ${z} xác nhận` : "Chưa có khối nào") : `Bình đã giao hàng, nhánh bí mật còn thiếu ${thieu} khối`;
+  $("loi1").textContent = t.het ? `Nhánh bí mật có ${t.bi} khối khi mạng có ${t.that} khối. Kẻ tấn công cần thêm một khối nữa để vượt, sau đó công bố nhánh, và khoản An trả Bình biến mất khỏi sổ.`
+    : t.het === false ? `Nhánh bí mật đã thiếu ${XA} khối. Trang dừng cuộc đua ở mức này; ${q1() < .5 ? `cơ hội đuổi kịp từ đây chỉ còn ${pt((q1() / (1 - q1())) ** XA)}` : "với sức băm từ 50%, kẻ tấn công cứ đào tiếp thì vẫn đuổi kịp"}.`
+    : `Mỗi khối mới thuộc nhánh bí mật với xác suất ${$("q1").value}%, bất kể các khối trước. Bình chỉ thấy chuỗi của mạng.`;
+  const tong = dem[0] + dem[1];
+  $("dem1").textContent = tong ? `${tong} cuộc, ${dem[0]} lần kẻ tấn công đuổi kịp. Công thức của sách cho xác suất ${pt(D.chinhXac(q1(), z))}.` : "Chưa có. Hãy chạy vài cuộc để thấy kết quả thay đổi do may rủi.";
+}
+function dua(xong) { moi(); ve1(); lap("dua", 220, () => { const c = dao(); if (!c && xong) xong(); return c; }); }
+$("chay1").onclick = () => dua(); $("buoc1").onclick = () => { dung("dua"); dao(); };
+$("q1").oninput = $("z1").oninput = () => { dung("dua"); dem = [0, 0]; moi(); ve1(); };
+addEventListener("resize", () => ve1());
+doan("doan1", [
+  { hoi: "Kẻ tấn công có 10% sức băm và Bình giao hàng ngay sau 1 xác nhận. Cơ hội để nhánh bí mật đuổi kịp là bao nhiêu?", chon: ["Khoảng 1%", "Khoảng 10%", "Khoảng 20%"], dung: 2,
+    chay(x) { vua("q1", 10); vua("z1", 1); dem = [0, 0]; dua(x); }, giai: () => `Công thức cho ${pt(D.chinhXac(.1, 1))}. Kẻ tấn công có 10% cơ hội đào được khối trước khi mạng có xác nhận đầu tiên, và nếu chưa được thì vẫn có cơ hội đuổi kịp sau đó. Hãy chạy nhiều cuộc để thấy tỷ lệ này.` },
+  { hoi: "Kẻ tấn công có 55% sức băm, Bình chờ tới 12 xác nhận. Chờ lâu hơn có an toàn hơn không?", chon: ["Có, 12 xác nhận là đủ", "Không, nhánh bí mật luôn đuổi kịp"], dung: 1,
+    chay(x) { vua("q1", 55); vua("z1", 12); dem = [0, 0]; dua(x); }, giai: "Nhánh bí mật dài ra nhanh hơn chuỗi của mạng, nên khoảng cách nào cũng được san lấp nếu kẻ tấn công cứ đào tiếp. Vì vậy an toàn của bằng chứng công việc cần đa số sức băm trung thực." },
+]);
+
+// --- xác suất ---
+let mp = null;
+const q2 = () => Number($("q2").value) / 100, z2 = () => Number($("z2").value);
+function ve2() {
+  const q = q2(), z = z2(), p = D.chinhXac(q, z), T = 78, P = 588, X = v => T + v / 30 * (P - T), Y = v => 24 + Math.min(6, -Math.log10(Math.max(v, 1e-9))) / 6 * 300;
+  const cat = f => { let s = "M" + X(0) + " " + Y(1); for (let i = 1; i <= 30; i++) { const v = f(q, i); if (v < 1e-6) break; s += `L${X(i)} ${Y(v)}`; } return s; };
+  let s = `<svg viewBox="0 0 600 380" role="img" aria-label="Xác suất đuổi kịp theo số xác nhận, thang logarit">`;
+  for (let i = 0; i <= 6; i++) s += `<path class="luoi" d="M${T} ${Y(10 ** -i)}H${P}"/><text x="${T - 6}" y="${Y(10 ** -i) + 5}" text-anchor="end">${["100%", "10%", "1%", "0,1%", "0,01%", "0,001%", "0,0001%"][i]}</text>`;
+  for (let i = 0; i <= 30; i += 5) s += `<text x="${X(i)}" y="346" text-anchor="middle">${i}</text>`;
+  s += `<text x="${P}" y="370" text-anchor="end">số xác nhận</text><path class="ng" d="M${T} ${Y(1e-3)}H${P}"/><path class="nk" d="${cat(D.nakamoto)}"/><path class="cx" d="${cat(D.chinhXac)}"/><circle class="diem" cx="${X(z)}" cy="${Y(p)}" r="9"/>`;
+  if (mp && mp.n) s += `<circle class="mp" cx="${X(z)}" cy="${Y(mp.k / mp.n)}" r="14"/>`;
+  $("dt").innerHTML = s + `</svg><p style="margin:8px 0 0;font-size:14px;color:var(--mo)">Nét liền: công thức của sách. Nét đứt: xấp xỉ trong bài báo Bitcoin. Đường cam: mức 0,1%. Vòng tròn rỗng: mô phỏng.</p>`;
+  $("nq2").textContent = `Kẻ tấn công có ${$("q2").value}% sức băm`; $("nz2").textContent = `Người bán chờ ${z} xác nhận`;
+  $("p2").innerHTML = `${pt(p)} <small>bị đảo ngược</small>`;
+  const can = D.canCho(q), h = D.hoaVon(q, z);
+  $("loi2").textContent = q >= .5 ? "Từ 50% sức băm trở lên, nhánh bí mật luôn đuổi kịp, dù người bán chờ bao lâu." : `Muốn rủi ro dưới 0,1%, người bán phải chờ ${so(can)} xác nhận${can >= 6 ? `, khoảng ${so(can / 6, 1)} giờ trên Bitcoin` : ""}.`;
+  $("dl2").innerHTML = `<dt>Mô phỏng</dt><dd>${mp && mp.n ? `${pt(mp.k / mp.n)} sau ${so(mp.n)} cuộc${q >= .5 ? ". Mô phỏng bỏ cuộc khi thiếu 40 khối nên có thể thấp hơn 100%" : ""}` : "chưa chạy"}</dd><dt>Xấp xỉ của Nakamoto</dt><dd>${pt(D.nakamoto(q, z))}</dd><dt>Khoản tiền hòa vốn</dt><dd>${q >= .5 ? "không có, vì tấn công luôn thành công" : `${so(h, h < 100 ? 1 : 0)} BTC. Dưới mức này, kẻ tấn công lỗ vì mất phần thưởng đào, tính 3,13 BTC mỗi khối`}</dd>`;
+}
+function moPhong(xong) { const q = q2(), z = z2(); mp = { n: 0, k: 0 }; lap("mp", 40, () => { for (let i = 0; i < 400; i++) { mp.n++; mp.k += D.motLan(q, z, Math.random); } ve2(); if (mp.n >= 10000 && xong) xong(); return mp.n < 10000; }); }
+$("chay2").onclick = () => moPhong();
+$("q2").oninput = $("z2").oninput = () => { dung("mp"); mp = null; ve2(); };
+doan("doan2", [
+  { hoi: "Kẻ tấn công có 30% sức băm và người bán chờ 6 xác nhận. Cơ hội đảo ngược khoản trả là bao nhiêu?", chon: ["Dưới 0,1%", "Khoảng 2%", "Khoảng 16%"], dung: 2,
+    chay(x) { vua("q2", 30); vua("z2", 6); moPhong(x); }, giai: () => `Công thức cho ${pt(D.chinhXac(.3, 6))}, mô phỏng cho ${pt(mp.k / Math.max(1, mp.n))}. Thói quen chờ 6 xác nhận chỉ đủ khi kẻ tấn công có khoảng 10% sức băm, khi đó xác suất là ${pt(D.chinhXac(.1, 6))}.` },
+  { hoi: "Kẻ tấn công có 40% sức băm. Cần chờ bao nhiêu xác nhận để rủi ro xuống dưới 0,1%?", chon: ["13", "32", "133"], dung: 2,
+    chay(x) { vua("q2", 40); vua("z2", 30); moPhong(x); }, giai: () => `Cần ${D.canCho(.4)} xác nhận, gần một ngày trên Bitcoin. Con số này là ${D.canCho(.1)} với 10% sức băm, ${D.canCho(.2)} với 20% và ${D.canCho(.3)} với 30%. Khi sức băm tiến gần 50%, thời gian chờ tăng không giới hạn.` },
+]);
+
+// --- quyền của kẻ có đa số ---
+const VIEC = [
+  ["Lấy lại khoản tiền chính mình đã trả cho Bình", 0, "Kẻ tấn công đào một nhánh không có khoản trả đó. Nhánh này dài hơn nên mọi nút chuyển sang."],
+  ["Chuyển tiền từ ví của Bình sang ví của mình", 1, "Giao dịch chi tiền của Bình cần chữ ký của Bình. Nút đầy đủ loại khối chứa chữ ký sai, dù khối có đủ công."],
+  ["Không cho giao dịch của Bình vào sổ", 0, "Kẻ tấn công không đưa giao dịch vào khối của mình và bỏ qua các khối có giao dịch đó. Nhánh của kẻ tấn công vẫn dài hơn."],
+  ["Tự thưởng 1.000 BTC cho mỗi khối", 1, "Mức thưởng là luật mà mọi nút đầy đủ tự kiểm. Khối thưởng quá mức bị loại, và kẻ tấn công chỉ còn đào trên một chuỗi không ai nhận."],
+  ["Đảo ngược khoản trả đã có 100 xác nhận", 0, "Mỗi khối đào thêm, dù của bên nào, thu hẹp khoảng cách trung bình 0,6 − 0,4 = 0,2 khối. Cần khoảng 100 / 0,2 = 500 khối, tức chỉ tốn thêm thời gian và tiền điện."],
+];
+const xong3 = new Set();
+const ve3 = () => { $("bang3").innerHTML = VIEC.map((v, i) => `<tr><td>${v[0]}</td><td>${xong3.has(i) ? ["Được", "Không được"][v[1]] : "?"}</td><td>${xong3.has(i) ? v[2] : ""}</td></tr>`).join(""); };
+doan("doan3", VIEC.map((v, i) => ({ hoi: v[0], chon: ["Được", "Không được"], dung: v[1], chay(x) { xong3.add(i); ve3(); x(); }, giai: v[2] })));
+moi(); ve1(); ve2(); ve3();
+}
+</script></body></html>

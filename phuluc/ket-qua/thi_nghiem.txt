@@ -1,0 +1,31 @@
+xác suất đuổi kịp: q, z, công thức chính xác, Nakamoto
+  0.1  1 0.200000 0.204587
+  0.1  6 0.000591 0.000243
+  0.3  6 0.156450 0.132111
+  0.3 12 0.042896 0.023584
+  0.4 24 0.163753 0.120417
+chương trình nhỏ, giới hạn 100000 gas: thành công, gas, lưu trữ
+  dem      True   43110 {0: 1}
+  dem      True   26010 {0: 2}
+  nhan     True   21049 {}
+  ghi      True   43106 {5: 7}
+  hoan tac False  43110 {}
+  dung may False 100000 {}
+tái nhập, gửi 100: số lần gọi lại, thành công, quỹ còn, bên tấn công có, gas
+  QuyLoi      0 True  1000  100 50768
+  QuyLoi      1 True   900  200 73284
+  QuyLoi      9 True   100 1000 125976
+  QuyLoi     10 True     0 1100 132562
+  QuyLoi     11 False 1000    0 174042
+  QuyDung     0 True  1000  100 50720
+  QuyDung     1 True  1000  100 67827
+  QuyDung     9 True  1000  100 77248
+  QuyDung    10 True  1000  100 78425
+  QuyDung    11 True  1000  100 79603
+  QuyKhoaLoi  0 True  1000  100 51229
+  QuyKhoaLoi  1 False 1000    0 84695
+  QuyKhoaLoi  9 False 1000    0 84695
+  QuyKhoaLoi 10 False 1000    0 84695
+  QuyKhoaLoi 11 False 1000    0 84695
+tái nhập chéo hàm: quỹ còn sau khi đồng phạm rút, đồng phạm nhận, gas hai giao dịch
+  QuyKhoaLoi True   900  100 68627 29070
