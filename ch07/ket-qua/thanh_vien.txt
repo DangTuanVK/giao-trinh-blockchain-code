@@ -1,0 +1,30 @@
+quá bán, từ cấu hình {1, 2, 3}:
+  sang [1, 2, 3, 4]: phần chung nhỏ nhất, ví dụ (1, [1, 2], [1, 3, 4])
+  sang [1, 2]: phần chung nhỏ nhất, ví dụ (1, [1, 3], [1, 2])
+  sang [1, 2, 3, 4, 5]: phần chung nhỏ nhất, ví dụ (0, [1, 2], [3, 4, 5])
+  sang [3, 4, 5]: phần chung nhỏ nhất, ví dụ (0, [1, 2], [3, 4])
+thêm một nút, n = 2..9: luôn có nút chung
+thêm hai nút: rời nhau được khi n = [3, 5, 7, 9]
+Byzantine, n nút sang m nút: phần chung nhỏ nhất, f + 1 cần có
+  4 sang 5: 2, cần 2
+  4 sang 6: 1, cần 2
+  4 sang 7: 1, cần 2
+  7 sang 8: 3, cần 3
+  7 sang 9: 2, cần 3
+  7 sang 10: 2, cần 3
+hai thay đổi ở hai nhiệm kỳ, không có mục rỗng:
+    S2 thắng nhiệm kỳ 2: True
+    S1 kỳ 1: C/1* D/1
+    S2 kỳ 2: C/1* E/2*
+    S3 kỳ 2: C/1* E/2
+    S4 kỳ 2: C/1*
+    S5 kỳ 1: C/1* D/1
+    S1 thắng nhiệm kỳ 3 theo D: True
+có mục rỗng:
+    S2 thắng nhiệm kỳ 2: True
+    S1 kỳ 1: C/1* rỗng/1* D/1
+    S2 kỳ 2: C/1* rỗng/1* rỗng/2* E/2*
+    S3 kỳ 2: C/1* rỗng/1* rỗng/2* E/2
+    S4 kỳ 2: C/1* rỗng/1 rỗng/2
+    S5 kỳ 1: C/1* rỗng/1* D/1
+    S1 thắng nhiệm kỳ 3 theo D: False

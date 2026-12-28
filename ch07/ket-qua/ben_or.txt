@@ -1,0 +1,19 @@
+chạy tay, n = 3, f = 1, đầu vào [0, 0, 1]
+  vòng 1: báo [None, None, None], tung xu 3, giá trị [0, 1, 0], quyết định [None, None, None]
+  vòng 2: báo [0, None, None], tung xu 1, giá trị [0, 0, 0], quyết định [None, None, None]
+  vòng 3: báo [0, 0, 0], tung xu 0, giá trị [0, 0, 0], quyết định [0, 0, 0]
+vét cạn một vòng: 46656 trường hợp, 18432 có quyết định, không sai
+thay đồng xu bằng luật 'luôn lấy 1':
+  từ [0, 0, 0] có thể quyết định [0]
+  từ [0, 0, 1] có thể quyết định [0, 1]
+  từ [0, 1, 1] có thể quyết định [1]
+  từ [1, 1, 1] có thể quyết định [1]
+  một lịch cố định giữ [0, 0, 1] sau 1000 vòng, chưa nút nào quyết định
+số vòng trung bình (1000 lần chạy):
+  n   f   ngẫu nhiên   đối thủ   lý thuyết   đối thủ, xu chung
+  3   1        2.63       4.76       5.00         2.00
+  5   2        3.96      16.33      17.00         2.00
+  7   3        5.47      64.03      65.00         2.00
+  9   4        7.36     260.94     257.00         2.00
+  9   1        1.14       2.96       2.97         2.00
+  21  2        1.46       3.70       3.61         2.00

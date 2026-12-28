@@ -1,0 +1,12 @@
+M = (29, 12), Q = (25, 18), Gamma = 7M = (40, 18)
+k = 10, kG = (42, 7), kM = (7, 7), c = 17, s = 5
+kiểm: True
+bằng chứng có Gamma sai được nhận: 912/27869
+rút thăm với f = 0.5, 100000 slot:
+  A: ngưỡng 0.1877, trúng 0.1886
+  B: ngưỡng 0.1591, trúng 0.1575
+  C: ngưỡng 0.1294, trúng 0.1290
+  D: ngưỡng 0.0987, trúng 0.0986
+  E: ngưỡng 0.0670, trúng 0.0675
+  không ai: 0.5000 | một người: 0.3752 | nhiều người: 0.1248
+  đo được: 0.5000 | 0.3756 | 0.1244

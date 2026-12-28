@@ -1,0 +1,18 @@
+nút 3 gian dối; chứng chỉ của lượt 0 chỉ lãnh đạo 0 có
+hai vòng phiếu, lãnh đạo không chờ: khóa của nút 0 là (0, 'a')
+  lượt 1: đề xuất b, chứng chỉ kèm (-1, None), phiếu [1, 2]: không đủ
+hai vòng phiếu, lãnh đạo chờ đủ: khóa của nút 0 là (0, 'a')
+  lượt 1: đề xuất a, chứng chỉ kèm (0, 'a'), phiếu [0, 1, 2]: quyết định a
+ba vòng phiếu, lãnh đạo không chờ: khóa của nút 0 là (-1, None)
+  lượt 1: đề xuất b, chứng chỉ kèm (-1, None), phiếu [0, 1, 2]: quyết định b
+hai vòng phiếu, nút 3 bỏ phiếu muộn, lặp lại:
+  lượt 1: đề xuất b, chứng chỉ kèm (-1, None), phiếu [1, 2, 3]: chỉ nút 1 có
+  lượt 2: đề xuất a, chứng chỉ kèm (0, 'a'), phiếu [0, 2, 3]: chỉ nút 2 có
+  lượt 4: đề xuất b, chứng chỉ kèm (1, 'b'), phiếu [0, 1, 3]: chỉ nút 0 có
+  lượt 5: đề xuất a, chứng chỉ kèm (2, 'a'), phiếu [1, 2, 3]: chỉ nút 1 có
+  lượt 6: đề xuất b, chứng chỉ kèm (4, 'b'), phiếu [0, 2, 3]: chỉ nút 2 có
+n    Q    thông điệp: ba pha mọi cặp, qua lãnh đạo    chữ ký khi đổi lượt: kèm bằng chứng, một chứng chỉ
+4    3            27       24             36      3
+31   21         1890      240          13860     30
+100  67        19899      792         451044     99
+301  201      180900     2400       12180600    300

@@ -1,0 +1,10 @@
+epoch 2 slot, cổ phần 30%, giữ một slot cuối:
+  giữ khối: 0.6  được chọn: 0.6441
+epoch 32 slot: số slot trung bình sau khi trừ số slot bỏ
+  cổ phần 10%: k = 0: 3.200  k = 1: 3.724  k = 2: 4.176  k = 3: 4.564  k = 4: 4.900
+  cổ phần 30%: k = 0: 9.600  k = 1: 10.609  k = 2: 11.418  k = 3: 12.079  k = 4: 12.631
+phần slot dài hạn:
+  cổ phần 10%: 0.1018, tăng 1.8%
+  cổ phần 20%: 0.2065, tăng 3.3%
+  cổ phần 30%: 0.3135, tăng 4.5%
+  cổ phần 40%: 0.4227, tăng 5.7%

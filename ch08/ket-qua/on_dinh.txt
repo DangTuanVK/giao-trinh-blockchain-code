@@ -1,0 +1,15 @@
+sức băm cố định, độ khó đầu sai 5 lần, 40000 chu kỳ:
+  ba độ khó đầu: 5.0000 0.9922 0.9471
+  độ khó trung bình 1.000836, lý thuyết 1.000993
+  nhịp trung bình 600.50 s, lý thuyết 600.60 s, độ lệch 0.0223,
+  tương quan hai chu kỳ liền nhau +0.004
+nhóm cơ hội m   luật      nhịp (s)  thu nhập/giờ máy: ổn định  cơ hội  tỉ số
+     0.5   mỗi 2016            650.3                    0.769    1.000   1.30
+     0.5   theo lịch           599.7                    0.800    0.800   1.00
+     0.5   lịch, ngẫu nhiên    599.7                    0.803    0.807   1.01
+     1.0   mỗi 2016            750.4                    0.600    1.000   1.67
+     1.0   theo lịch           599.5                    0.667    0.667   1.00
+     1.0   lịch, ngẫu nhiên    599.5                    0.667    0.670   1.01
+     3.0   mỗi 2016           1275.6                    0.294    1.000   3.40
+     3.0   theo lịch           598.9                    0.400    0.401   1.00
+     3.0   lịch, ngẫu nhiên    598.9                    0.401    0.402   1.00

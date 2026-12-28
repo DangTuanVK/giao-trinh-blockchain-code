@@ -1,0 +1,38 @@
+1. đường cong bất thường thu nhỏ: y^2 = x^3 + x + b mod 43 có 43 điểm
+  a = 1, b = 14, P = (0, 10), Q = (5, 12)
+  P' = (0, 1300), 42P' = (1333, 205), psi(P) = 35
+  Q' = (5, 12), 42Q' = (478, 31), psi(Q) = 30
+  d = 7
+  kiểm mọi khóa 1..42: True
+  đường cong 256 bit, y^2 = x^3 + 10: tìm đúng khóa: True, dưới 1 giây: True
+  nâng với A = 0: None
+2. tính chỉ số trong F_1019^*, g = 2, cơ sở {2, 3, 5, 7}
+  1018 = 2 * 509; bậc của 2: 1018
+  2^10 = 5 = [0, 0, 1, 0]
+  2^123 = 567 = [0, 4, 0, 1]
+  2^183 = 189 = [0, 3, 0, 1]
+  log 3, 5, 7 = 958 10 363
+  h = 550: h * 2^1 = 81 = [0, 4, 0, 0]
+  số phần tử tách được: 142 trên 1018
+3. MOV trên y^2 = x^3 + x mod 43, nhóm bậc 11, bậc nhúng 2
+  P = (31, 18), Q = (13, 24); g = e(P,P) = (7, 9), h = e(Q,P) = (26, 23)
+  lũy thừa của g: [(7, 9), (11, 40), (18, 35), (26, 20), (2, 30), (2, 13), (26, 23), (18, 8), (11, 3), (7, 34)]
+  d = 7
+4. bậc nhúng chính xác
+  secp256k1    k = (n - 1)/6, dài 254 bit
+  P-256        k = (n - 1)/3, dài 255 bit
+  edwards25519 k = (n - 1)/6, dài 250 bit
+  số vết t cho bậc nhúng <= 100: nhiều nhất 5050, trên khoảng 2^130 giá trị: 2^-118
+  đường cong thu nhỏ của sách: 30
+5. BLS12-381
+  |x| = 15132376222941642752, số bit 1 của |x|: 6
+  p dài 381 bit, r dài 255 bit, nguyên tố: True, True
+  số điểm p + 1 - (x + 1) = h1 * r: True
+  bậc nhúng: 12
+  |x - 1| là tích của (3, 11, 10177, 859267, 52437899) True True
+  (0, 2) thuộc y^2 = x^3 + 4: True | 2T = True | 3T là điểm vô cực: True
+  rho trên nhóm: 2^126.5; trường dài 4569 bit
+  BN254: p dài 254 bit, r dài 254 bit, rG là vô cực: True, bậc nhúng 12, trường dài 3044 bit, rho 2^125.8
+6. bỏ kiểm nhóm con: trên đường cong thu nhỏ
+  chữ ký (31, 18) -> True; cộng T = (0, 0) được (25, 16) -> True
+  11 * chữ ký là vô cực: True False

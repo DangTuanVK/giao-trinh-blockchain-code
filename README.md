@@ -16,13 +16,13 @@ theo từng chương.
 | `hopdong/` | Hợp đồng Solidity của chương 11 và 12, mã đã dịch `bien-dich.json`, chương trình dịch `bien_dich.py` |
 | `ch01/` | Chương 1: thứ tự lệnh, sửa nhật ký, hai lệnh xung đột trong mạng có trễ, tiền điện tử ngoại tuyến |
 | `ch02/` | Chương 2: hàm băm, va chạm, kéo dài độ dài, cây Merkle, ví nhẹ, khối Bitcoin số 100 000 |
-| `ch03/` | Chương 3: đường cong elliptic, thuật toán giải logarit rời rạc, ECDSA, Schnorr, Ed25519, BLS, địa chỉ, ví phân cấp, chữ ký ngưỡng |
+| `ch03/` | Chương 3: đường cong elliptic, thuật toán giải logarit rời rạc, ECDSA, Schnorr, Ed25519, BLS, đường cong yếu (Smart, MOV) và BLS12-381, địa chỉ, ví phân cấp, chữ ký ngưỡng |
 | `ch04/` | Chương 4: UTXO và tài khoản, phát lại, giải mã giao dịch của năm nền tảng, phí, vùng chờ |
 | `ch05/` | Chương 5: tiêu đề khối, tổ chức lại chuỗi, cây Merkle Patricia, bộ lọc Bloom, LSM, MVCC, bản chụp |
 | `ch06/` | Chương 6: lan truyền, Kademlia, khối rút gọn, mã xóa, cây phát, che khuất, đồng bộ, mảnh Merkle |
-| `ch07/` | Chương 7: tướng Byzantine, quorum, Raft, giao thức ba pha, FLP, thỏa thuận liên bang |
-| `ch08/` | Chương 8: đào, điều chỉnh độ khó, tổng công, xác suất đuổi kịp, đào ích kỷ, nhóm đào |
-| `ch09/` | Chương 9: chọn người đề xuất, LMD-GHOST, Casper FFG, Proof of History, Alpenglow, thưởng phạt |
+| `ch07/` | Chương 7: tướng Byzantine, quorum, Raft, giao thức ba pha, FLP, Ben-Or, HotStuff, đổi thành viên cụm, thỏa thuận liên bang |
+| `ch08/` | Chương 8: đào, điều chỉnh độ khó, tổng công, xác suất đuổi kịp, đào ích kỷ, nhóm đào, timewarp, giữ lại khối, phí, thuê sức băm |
+| `ch09/` | Chương 9: chọn người đề xuất, LMD-GHOST, Casper FFG, Proof of History, Alpenglow, thưởng phạt, VRF, giữ khối, đổi tập trình xác thực |
 | `ch10/` | Chương 10: ba kiểu máy ảo, khung thực thi, gas, ghi dữ liệu, chạy song song |
 | `ch11/` | Chương 11: bố trí lưu trữ, tái nhập, tràn số, hợp đồng ủy nhiệm, bộ kiểm bất biến, quỹ cổ phần |
 | `ch12/` | Chương 12: sàn tích không đổi, tổn thất tạm thời, thanh khoản tập trung, cho vay, nguồn giá, giao dịch kẹp, đồng ổn định |
