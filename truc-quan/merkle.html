@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cây Merkle | Thí nghiệm Blockchain</title>
+<meta name="description" content="Sửa một giao dịch và xem gốc cây Merkle đổi, lập và kiểm bằng chứng thành viên, hai lỗi thiết kế của cây.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.cuon{overflow-x:auto}.cay{display:block;width:100%}.cay path{fill:none;stroke:var(--mo);stroke-width:1.5}.cay rect{fill:var(--mat);stroke:var(--ke);stroke-width:1.5}.cay text{font:15px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.cay .day rect{stroke-dasharray:5 4;fill:none}.cay .day text{fill:var(--mo)}.cay .duong rect{fill:var(--ink);stroke:var(--ink)}.cay .duong text{fill:var(--bg)}.cay .nong rect{fill:var(--cam);stroke:var(--cam)}.cay .nong text{fill:#111}
+.cay path.duong{stroke:var(--ink);stroke-width:3}.cay path.nong{stroke:var(--cam);stroke-width:3}.cay .bam{cursor:pointer}
+#cay1,#o1{min-width:660px}#cay2{min-width:660px}.la{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.la label{padding:0 5px;font-size:14px;color:var(--mo)}.la input{width:100%;font:14px var(--mono);color:var(--ink);text-align:center;padding:6px 4px}
+.chu{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mo);margin:10px 0 0}.chu i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--cam)}.chu .d{background:var(--ink)}.chu .v{background:none;border:1.5px dashed var(--mo)}
+.buoc{margin:0;padding:0;list-style:none}.buoc li{padding:8px 0;border-top:1px solid var(--ke);font:14px/1.5 var(--mono);overflow-wrap:anywhere}.buoc b{color:var(--camchu)}
+.hai .cay{min-width:440px}
+</style></head><body data-trang="merkle">
+<script src="chung.js"></script>
+<main><h1>Cây Merkle</h1>
+<p class="dan">Một mã băm 32 byte đại diện cho cả danh sách giao dịch. Lý thuyết ở Chương 2, mục Cam kết dữ liệu và cây Merkle.</p>
+<section id="sua" data-the="Sửa một giao dịch"><h2>Sửa một giao dịch, gốc của cây đổi theo</h2>
+<p>Sửa nội dung một ô ở hàng dưới cùng. Mỗi lá là mã băm của một giao dịch, mỗi nút phía trên là mã băm của hai nút con. Nhãn ghi tám ký tự đầu của mã băm.</p>
+<div class="hang"><button class="chinh" id="sua1">Sửa tx2</button><button id="them">Thêm giao dịch</button><button id="bot">Bớt giao dịch</button><button id="lai1">Về ví dụ của sách</button></div>
+<div class="cuon"><svg class="cay" id="cay1" role="img" aria-label="Cây Merkle của danh sách giao dịch"></svg><div class="la" id="o1"></div></div>
+<div class="chu"><span><i></i>khác so với ví dụ của sách</span><span><i class="v"></i>nút lẻ được đẩy lên, giữ nguyên giá trị</span></div>
+<p class="kq" id="kq1" role="status"></p><p id="loi1"></p><p class="ma" id="goc1"></p>
+</section>
+<section id="bang-chung" data-the="Bằng chứng"><h2>Chứng minh một giao dịch nằm trong khối</h2>
+<p>Ví nhẹ chỉ giữ gốc của cây. Nút đầy đủ gửi giao dịch kèm các mã băm màu cam, ví tính lại các nút màu đậm từ dưới lên và so giá trị cuối với gốc.</p>
+<div class="hang"><label>Giao dịch cần chứng minh<select id="chon"></select></label><label class="rong">Nội dung ví nhận được<input id="dua" maxlength="40"></label><button id="gia">Đưa giao dịch giả tx9</button><button class="chinh" id="chay2">Kiểm từng bước</button></div>
+<div class="cuon"><svg class="cay" id="cay2" role="img" aria-label="Đường đi của bằng chứng tới gốc"></svg></div>
+<div class="chu"><span><i class="d"></i>ví tự tính</span><span><i></i>nằm trong bằng chứng</span></div>
+<div class="hai" style="margin-top:20px"><div><h3>Các phép băm của ví</h3><ol class="buoc" id="buoc2"></ol><p class="kq" id="kq2" role="status"></p></div>
+<div><h3>Bằng chứng dài bao nhiêu khi khối lớn hơn?</h3><label><span id="nhan3"></span><input type="range" id="co3" min="1" max="20" value="11"></label>
+<div class="so" id="so3"></div><p id="loi3"></p></div></div>
+</section>
+<section id="loi" data-the="Hai lỗi thiết kế"><h2>Hai danh sách khác nhau, cùng một gốc</h2>
+<p>Hàm băm vẫn an toàn, nhưng quy tắc dựng cây thiếu chặt chẽ khiến hai danh sách khác nhau có chung gốc. Bitcoin từng gặp cả hai lỗi dưới đây.</p>
+<div class="hang"><label class="rong">Lỗi<select id="loai4"><option value="la">Lẫn lá với nút trong (CVE-2017-12842)</option><option value="doi">Nhân đôi nút lẻ (CVE-2012-2459)</option></select></label><label class="rong">Quy tắc dựng cây<select id="qt4"><option value="loi">Quy tắc có lỗi</option><option value="sach">Quy tắc của sách (RFC 6962)</option></select></label></div>
+<div class="hai"><div><h3 id="t4a"></h3><div class="cuon"><svg class="cay" id="cay4a" role="img" aria-label="Cây thứ nhất"></svg></div></div><div><h3 id="t4b"></h3><div class="cuon"><svg class="cay" id="cay4b" role="img" aria-label="Cây thứ hai"></svg></div></div></div>
+<p class="kq" id="kq4" role="status"></p><p id="loi4"></p>
+</section></main>
+<script src="minichain.js"></script><script src="merkle.js"></script>
+<script>
+{
+const { $, vn, lap, dung } = UI, { cay, goc, bangChung, kiem, QUY_TAC } = Merkle;
+UI.taoThe(document.querySelector("main"));
+const MAU = [0, 1, 2, 3, 4].map(i => "tx" + i), ngan = b => hex(b).slice(0, 8), an = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+let ds = MAU.slice();
+
+// vẽ các tầng; lop(k, i) là lớp của nút, canh(k, i) là lớp của cạnh từ nút lên cha
+function ve(id, tang, { lop = () => "", canh = () => "", nhan = [], rong = 1000, bam = false } = {}) {
+  const n = tang[0].length, o = rong / n, H = 72, cao = tang.length, duoi = nhan.length ? 40 : 6, w = Math.min(120, o - 8);
+  const X = [tang[0].map((_, i) => (i + .5) * o)], Y = k => 24 + (cao - 1 - k) * H;
+  for (let k = 1; k < cao; k++) X.push(tang[k].map((_, i) => 2 * i + 1 < tang[k - 1].length ? (X[k - 1][2 * i] + X[k - 1][2 * i + 1]) / 2 : X[k - 1][2 * i]));
+  let s = "", t = "";
+  tang.forEach((u, k) => u.forEach((v, i) => {
+    const x = X[k][i], y = Y(k), day = k && 2 * i + 1 >= tang[k - 1].length;
+    if (k + 1 < cao) s += `<path class="${canh(k, i)}" d="M${x} ${y - 18}V${y - 36}H${X[k + 1][i >> 1]}V${y - H + 18}"/>`;
+    t += `<g class="${day ? "day " : ""}${lop(k, i)}${bam && !k ? " bam" : ""}"${bam && !k ? ` data-i="${i}"` : ""}><rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="36" rx="4"/><text x="${x}" y="${y}">${ngan(v)}</text></g>`;
+  }));
+  nhan.forEach((c, i) => { if (c) t += `<text x="${X[0][i]}" y="${Y(0) + 38}">${an(c)}</text>`; });
+  $(id).setAttribute("viewBox", `0 0 ${rong} ${Y(0) + 20 + duoi}`); $(id).innerHTML = s + t;
+}
+const ma = d => chu(d);
+
+// --- sửa giao dịch ---
+function ve1() {
+  const t = cay(ds.map(ma)), g = cay(MAU.map(ma)), khac = (k, i) => !g[k] || !g[k][i] || hex(g[k][i]) !== hex(t[k][i]);
+  ve("cay1", t, { lop: (k, i) => khac(k, i) ? "nong" : "", canh: (k, i) => khac(k, i) ? "nong" : "" });
+  const so = ds.filter((x, i) => x !== MAU[i]).length, doi = t.flatMap((u, k) => u.filter((_, i) => khac(k, i) && !(k && 2 * i + 1 >= t[k - 1].length))).length, tong = 2 * ds.length - 1, cung = ds.length === MAU.length;
+  $("kq1").className = so || !cung ? "kq sai" : "kq";
+  $("kq1").textContent = !so && cung ? "Gốc trùng với ví dụ của sách: " + ngan(goc(t)) : `Gốc đổi từ ${ngan(goc(g))} thành ${ngan(goc(t))}`;
+  $("loi1").textContent = !so && cung ? `Cây có ${ds.length} lá và cần ${tong} phép băm. Hãy sửa một giao dịch và quan sát những nút phải tính lại.`
+    : cung ? `${doi} trong ${tong} mã băm phải tính lại, các nút khác giữ nguyên. Người chỉ giữ gốc vẫn phát hiện được thay đổi vì gốc đã khác.`
+    : `Danh sách có ${ds.length} giao dịch thay cho 5, nên gốc cũng khác. Gốc cam kết cả nội dung, thứ tự và số giao dịch.`;
+  $("goc1").textContent = "Gốc: " + hex(goc(t));
+  $("bot").disabled = ds.length <= 2; $("them").disabled = ds.length >= 8;
+}
+function oNhap() {
+  $("o1").innerHTML = ds.map((x, i) => `<label>Giao dịch ${i}<input value="${an(x)}" data-i="${i}" maxlength="40"></label>`).join("");
+  ve1(); chon2();
+}
+$("o1").oninput = e => { ds[e.target.dataset.i] = e.target.value; ve1(); chon2(); };
+$("sua1").onclick = () => { ds[2] = ds[2] === "tx2" ? "tx2 sửa" : "tx2"; $("sua1").textContent = ds[2] === "tx2" ? "Sửa tx2" : "Trả lại tx2"; oNhap(); };
+$("them").onclick = () => { ds.push("tx" + ds.length); oNhap(); };
+$("bot").onclick = () => { ds.pop(); oNhap(); };
+$("lai1").onclick = () => { ds = MAU.slice(); $("sua1").textContent = "Sửa tx2"; oNhap(); };
+
+// --- bằng chứng ---
+let hien = 99;
+function chon2() {
+  const cu = Math.min(ds.length - 1, $("chon").value === "" ? 2 : Number($("chon").value));
+  $("chon").innerHTML = ds.map((x, i) => `<option value="${i}">${i}: ${an(x)}</option>`).join("");
+  $("chon").value = cu; $("dua").value = ds[cu]; dung("kiem"); hien = 99; ve2();
+}
+function ve2() {
+  const t = cay(ds.map(ma)), i = Number($("chon").value), c = bangChung(t, i), v = kiem(ma($("dua").value), c), dungGoc = hex(v[v.length - 1]) === hex(goc(t));
+  const anh = new Set(c.filter((_, k) => k < hien).map(x => x.tang + "." + x.viTri)), duong = new Set(["0." + i]);
+  c.forEach((x, k) => { if (k < hien) for (let j = x.tang + 1; j < t.length; j++) { duong.add(j + "." + (i >> j)); if (j < t.length - 1 && (i >> j ^ 1) < t[j].length) break; } });
+  // nút lẻ ở các tầng dưới được đẩy lên trước khi có nút anh em đầu tiên
+  for (let j = 1; j < t.length && (i >> j - 1 ^ 1) >= t[j - 1].length; j++) duong.add(j + "." + (i >> j));
+  const lop = (k, j) => anh.has(k + "." + j) ? "nong" : duong.has(k + "." + j) ? "duong" : "";
+  ve("cay2", t, { lop, canh: (k, j) => duong.has(k + 1 + "." + (j >> 1)) ? lop(k, j) : "", nhan: ds.map(x => x.length > 14 ? x.slice(0, 13) + "…" : x), bam: true });
+  const sai = $("dua").value !== ds[i], tt = v.map(ngan);
+  $("buoc2").innerHTML = v.slice(0, hien + 1).map((x, k) => `<li>${k ? `nút(${c[k - 1].phia === "trái" ? `<b>${ngan(c[k - 1].bam)}</b>, ${tt[k - 1]}` : `${tt[k - 1]}, <b>${ngan(c[k - 1].bam)}</b>`})` : `lá(${an($("dua").value)})`} = ${tt[k]}</li>`).join("");
+  const xong = hien >= c.length;
+  $("kq2").className = xong && !dungGoc ? "kq sai" : "kq";
+  $("kq2").textContent = !xong ? "Đang tính…" : dungGoc ? `${tt[c.length]} trùng với gốc: chấp nhận` : `${tt[c.length]} khác gốc ${ngan(goc(t))}: từ chối`;
+  return c.length;
+}
+$("chon").onchange = () => { dung("kiem"); hien = 99; $("dua").value = ds[$("chon").value]; ve2(); };
+$("dua").oninput = () => { dung("kiem"); hien = 99; ve2(); };
+$("gia").onclick = () => { $("dua").value = "tx9"; dung("kiem"); hien = 99; ve2(); };
+$("cay2").onclick = e => { const g = e.target.closest("[data-i]"); if (g) { $("chon").value = g.dataset.i; $("chon").onchange(); } };
+$("chay2").onclick = () => { hien = 0; const n = ve2(); lap("kiem", 1000, () => { hien++; ve2(); return hien < n; }); };
+const co = b => b < 1024 ? vn(b) + " byte" : b < 1048576 ? vn(b / 1024) + " KiB" : vn(b / 1048576) + " MiB";
+$("co3").oninput = () => {
+  const k = Number($("co3").value), n = 2 ** k;
+  $("nhan3").textContent = `Khối có ${vn(n)} giao dịch`;
+  $("so3").innerHTML = `${co(32 * k)} <small>gồm ${k} mã băm</small>`;
+  $("loi3").textContent = `Nếu gửi mã băm của mọi giao dịch, ví phải tải ${co(32 * n)}. Khi số giao dịch tăng gấp đôi, bằng chứng chỉ dài thêm một mã băm.`;
+};
+
+// --- hai lỗi thiết kế ---
+function ve4() {
+  const la = $("loai4").value === "la", sach = $("qt4").value === "sach", q = sach ? QUY_TAC.sach : la ? QUY_TAC.tho : QUY_TAC.bitcoin;
+  const bon = MAU.slice(0, 4).map(ma), h = bon.map(d => sha256(d));
+  const A = la ? bon : bon.slice(0, 3), B = la ? [noi(h[0], h[1]), noi(h[2], h[3])] : [...bon.slice(0, 3), bon[2]];
+  const ta = cay(A, q), tb = cay(B, q), nhanA = la ? MAU.slice(0, 4) : MAU.slice(0, 3), nhanB = la ? ["h(tx0) ghép h(tx1)", "h(tx2) ghép h(tx3)"] : ["tx0", "tx1", "tx2", "tx2"];
+  $("t4a").textContent = la ? "Bốn giao dịch thật" : "Ba giao dịch, khối hợp lệ"; $("t4b").textContent = la ? "Hai “giao dịch” giả, mỗi giao dịch 64 byte" : "Bốn giao dịch, giao dịch cuối lặp lại";
+  const trung = hex(goc(ta)) === hex(goc(tb));
+  const lop = t => (k, i) => k === t.length - 1 ? (trung ? "nong" : "duong") : "";
+  ve("cay4a", ta, { rong: 560, nhan: !la && !sach ? [...nhanA, "bản sao"] : nhanA, lop: lop(ta) }); ve("cay4b", tb, { rong: 560, nhan: nhanB, lop: lop(tb) });
+  $("kq4").className = trung ? "kq sai" : "kq";
+  $("kq4").textContent = trung ? `Cùng gốc ${hex(goc(ta)).slice(0, 16)}` : `Hai gốc khác nhau: ${hex(goc(ta)).slice(0, 16)} và ${hex(goc(tb)).slice(0, 16)}`;
+  $("loi4").textContent = sach ? (la ? "Lá được băm kèm byte 0x00, nút trong kèm byte 0x01, nên một nút trong không thể đọc lại thành một giao dịch." : "Nút lẻ được đẩy lên tầng trên thay cho việc ghép với bản sao, nên hai danh sách cho hai gốc khác nhau.")
+    : la ? "Hai mã băm ghép lại dài đúng 64 byte và được đọc như một giao dịch. Kẻ tấn công lợi dụng cách đọc này để thuyết phục ví nhẹ về một giao dịch không tồn tại."
+    : "Khối lặp giao dịch cuối có cùng mã với khối hợp lệ. Nút ghi nhớ mã đó là không hợp lệ sẽ từ chối cả khối đúng và tách khỏi mạng.";
+}
+$("loai4").onchange = $("qt4").onchange = ve4;
+oNhap(); $("co3").oninput(); ve4();
+}
+</script></body></html>

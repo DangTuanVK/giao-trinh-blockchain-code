@@ -11,7 +11,7 @@ h2{font-size:22px;line-height:1.25;font-weight:500;margin:0 0 8px}h3{font-size:1
 p{margin:0 0 12px}section>p{max-width:78ch}.dan{max-width:104ch;color:var(--mo);margin-bottom:20px}
 a{color:var(--camchu)}code,.ma{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--ke);background:var(--mat);border-radius:6px;padding:6px 12px}
-button{cursor:pointer;font-weight:500}button:hover{border-color:var(--ink)}button.chinh{background:var(--cam);border-color:var(--cam);color:#111}button:disabled{opacity:.45;cursor:default}
+button{cursor:pointer;font-weight:500}button:hover{border-color:var(--ink)}button.chinh{background:var(--cam);border-color:var(--cam);color:#111}button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--cam);outline-offset:2px}
 input[type=range]{padding:0;accent-color:var(--cam);width:100%;border:0;background:none}
 /* thanh điều hướng, chân trang */

@@ -61,6 +61,44 @@ can(kiemEd(an.congKhai, chu("a"), ck) && !kiemEd(an.congKhai, chu("a"), xau)
   && !kiemEd(binh.congKhai, chu("a"), ck), "Ed25519");
 console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
 
+// cây Merkle, đồng thuận ba pha và sàn tự động: so với kết quả của Chương 2, 7 và 12
+const Mk = require("./merkle.js"), DT = require("./dong-thuan.js"), San = require("./san.js");
+{
+  const kq = doc("ch02/ket-qua/cay_nho.txt"), gd = [0, 1, 2, 3, 4].map(i => chu("tx" + i)), cay = Mk.cay(gd);
+  const ngan = b => hex(b).slice(0, 8), g16 = (d, q) => hex(Mk.goc(Mk.cay(d, Mk.QUY_TAC[q]))).slice(0, 16);
+  cay.forEach((u, k) => can(kq.includes(`tầng ${k}: ${u.map(ngan).join(" ")}\n`), "tầng " + k));
+  for (const i of [2, 4]) {
+    const c = Mk.bangChung(cay, i), dung = d => hex(Mk.kiem(chu(d), c).pop()) === hex(Mk.goc(cay));
+    can(kq.includes(`tx${i}: [${c.map(x => `('${x.phia}', '${ngan(x.bam)}')`).join(", ")}] True`), "bằng chứng tx" + i);
+    can(dung("tx" + i) && !dung("tx9"), "kiểm tx" + i);
+  }
+  const la = gd.slice(0, 4).map(d => sha256(d)), hai = [Buffer.concat([la[0], la[1]]), Buffer.concat([la[2], la[3]])];
+  for (const [d, q, nhan] of [[gd.slice(0, 4), "tho", "4 giao dịch:    "], [hai, "tho", "64 byte: "], [gd.slice(0, 4), "sach", "tiền tố: "],
+    [hai, "sach", " khác "], [gd.slice(0, 3), "bitcoin", "(a,b,c)   "], [[...gd.slice(0, 3), gd[2]], "bitcoin", "(a,b,c,c) "],
+    [gd.slice(0, 3), "sach", " 3 lá "], [[...gd.slice(0, 3), gd[2]], "sach", " 4 lá "]]) can(kq.includes(nhan + g16(d, q)), nhan);
+}
+{
+  const pb = doc("ch07/ket-qua/pbft.txt"), bo = c => `{${Object.entries(c).map(([i, x]) => `${i}: (${x[0]}, ${x[1]}, '${x[2]}')`).join(", ")}}`;
+  for (const n of [4, 7, 10, 13]) can(pb.includes(`n = ${n}: chốt (150, 0, 'a'), ${DT.chay(Array(n).fill("dung")).so} thông điệp`), "ba pha n = " + n);
+  can(pb.includes("hai giá trị: " + bo(DT.chay(["haidx", "dung", "dung", "dung"]).chot)), "hai đề xuất");
+  can(pb.includes("sau khi đổi lượt: " + bo(DT.chay(Array(4).fill("dung"), { dut: true }).chot)), "đứt mạng");
+  const ng = doc("ch07/ket-qua/nguong.txt").split("nút hỏng hai mặt");
+  ["im", "haimat"].forEach((kieu, k) => { for (const n of [4, 7, 10, 13]) {
+    const o = [0, 1, 2, 3, 4, 5].filter(h => h < n).map(h => DT.tomTat(DT.thu(n, h, kieu).chot)).join(" | ");
+    can(ng[k].includes(`n = ${String(n).padStart(2)}, f = ${Math.floor((n - 1) / 3)}: ${o}\n`), `ngưỡng ${kieu} n = ${n}: ${o}`);
+  } });
+}
+{
+  const sa = doc("ch12/ket-qua/san.txt"), kp = doc("ch12/ket-qua/kep.txt"), tt = doc("ch12/ket-qua/ton_that.txt");
+  can(sa.includes(`B nhận ${San.raSan(1e4, 4e4, 1000)} y`) && sa.includes(`không phí: ${San.raSan(1e4, 4e4, 1000, 0)}`), "sàn");
+  for (const d of [1, 5, 10, 30, 50]) {
+    const r = San.kep(1e6, 4e6, 8e4, d / 1000), dong = kp.split("\n").find(x => x.trim().startsWith((d / 10).toFixed(1) + "%"));
+    can(dong.match(/\d+(?= |$)/g).join() === [r.t, r.duKien, r.nhan, (r.duKien - r.nhan) * 4, r.lai].join(), "kẹp " + d + ": " + dong);
+  }
+  for (const r of [0.25, 0.5, 0.8, 1.25, 2, 4, 10]) can(new RegExp(`^ +${r} .* ${(100 * San.tonThat(r)).toFixed(2)}%$`, "m").test(tt), "tổn thất " + r);
+}
+console.log("cây Merkle, đồng thuận, sàn: khớp kết quả Chương 2, 7 và 12");
+
 // mọi liên kết nội bộ phải trỏ tới tệp và thẻ có thật; mã id không trùng trong một trang
 const html = Object.fromEntries(fs.readdirSync(__dirname).filter(f => f.endsWith(".html")).map(f => [f, doc("truc-quan/" + f)]));
 for (const [f, s] of Object.entries(html)) {

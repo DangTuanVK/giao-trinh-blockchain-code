@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Đồng thuận Byzantine | Thí nghiệm Blockchain</title>
+<meta name="description" content="Theo dõi ba pha bỏ phiếu của đồng thuận Byzantine khi có nút im lặng hoặc gian dối.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.cuon{overflow-x:auto}#so-do{display:block;min-width:900px;width:100%}#so-do text{font-size:14px;fill:var(--ink)}#so-do .m{fill:var(--mo)}#so-do .song{stroke:var(--ke);stroke-width:2}#so-do .moc{stroke:var(--ke);stroke-dasharray:3 4}
+#so-do .tin{stroke-width:1.6;fill:none}#so-do .cu{opacity:.4}#so-do .mat{stroke-dasharray:4 4}#so-do circle{fill:var(--mat);stroke:var(--ink);stroke-width:2}#so-do .kim{fill:var(--cam);opacity:.12}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--ke)}th{font-weight:400;color:var(--mo);border:0}#nut{min-width:760px}#nut td{height:58px}#nut select{height:44px;padding:0 8px}
+.p{display:inline-block;vertical-align:middle;width:20px;height:20px;border-radius:4px;margin-right:3px;font:700 13px/20px var(--mono);text-align:center;color:#fff;background:#111214}.p.b{background:var(--cam);color:#111}.p.c{background:#2f6db3}.p.r{background:none;border:1.5px dashed var(--mo)}
+@media(prefers-color-scheme:dark){.p.a{background:#eceef0;color:#111}}
+#luoi{min-width:640px}#luoi td,#luoi th{text-align:center;padding:4px}#luoi td:first-child{text-align:left;white-space:nowrap}#luoi button{width:100%;font-size:14px;border:0}#luoi .tot{background:var(--mat)}#luoi .cho{background:var(--ke)}#luoi .xau{background:var(--cam);color:#111}#luoi .trong{border-left:3px solid var(--ink)}
+.chu{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mo);margin:10px 0 16px}
+</style></head><body data-trang="dong-thuan">
+<script src="chung.js"></script>
+<main><h1>Đồng thuận Byzantine</h1>
+<p class="dan">Các nút bỏ phiếu để cùng chọn một giá trị, dù một số nút im lặng hoặc gian dối. Lý thuyết ở Chương 7, mục Đồng thuận chịu lỗi Byzantine theo ba pha.</p>
+<section id="ba-pha" data-the="Ba pha bỏ phiếu"><h2>Bốn nút chọn một giá trị</h2>
+<p id="loi-kb"></p>
+<div class="hang"><label class="rong">Kịch bản<select id="kb"></select></label><label>Số nút<select id="n"><option>4</option><option>7</option></select></label></div>
+<div class="hang"><button class="chinh" id="chay">Chạy</button><button id="lui" aria-label="Lùi một bước">←</button><button id="toi" aria-label="Tiến một bước">→</button><label class="rong"><span id="nhan"></span><input type="range" id="buoc" min="0" value="0"></label></div>
+<div class="cuon"><svg id="so-do" role="img" aria-label="Thông điệp giữa các nút theo thời gian"></svg></div>
+<div class="chu"><span><i class="p a">a</i><i class="p b">b</i><i class="p c">c</i> giá trị trong thông điệp</span><span>Nét đứt màu xám: đổi lượt</span><span>Nét dừng giữa chừng: thông điệp bị mất</span></div>
+<p class="kq" id="kq" role="status"></p><p id="loi"></p>
+<div class="cuon"><table id="nut"><thead><tr><th>Nút</th><th>Hành vi</th><th>Lượt</th><th>Phiếu chuẩn bị</th><th>Khóa</th><th>Phiếu cam kết</th><th>Quyết định</th></tr></thead><tbody id="bang"></tbody></table></div>
+</section>
+<section id="nguong" data-the="Ngưỡng chịu lỗi"><h2>Khi ít nhất một phần ba số nút gian dối, các nút đúng có thể chốt khác nhau</h2>
+<p>Mỗi ô là một lần chạy thật của giao thức với các nút 0, 1, 2… bị hỏng. Vạch đậm đánh dấu chỗ số nút hỏng vượt ngưỡng <em>f</em>. Bấm vào ô của cụm 4 hoặc 7 nút để xem diễn biến.</p>
+<div class="hang"><label class="rong">Nút hỏng<select id="kieu"><option value="haimat">Hai mặt: bỏ phiếu a cho nửa số nút đúng, b cho nửa còn lại</option><option value="im">Im lặng: không gửi gì</option></select></label></div>
+<div class="cuon"><table id="luoi"></table></div>
+<p id="loi2" style="margin-top:16px"></p>
+<h3>Số thông điệp cho một quyết định</h3><p id="so-tin"></p>
+</section></main>
+<script src="minichain.js"></script><script src="dong-thuan.js"></script>
+<script>
+{
+const { $, vn, lap, dung } = UI, { chay, thu, tomTat } = DongThuan;
+UI.taoThe(document.querySelector("main"));
+const VAI = { dung: "Đúng", im: "Im lặng", haimat: "Hai mặt", haidx: "Hai đề xuất, sau đó im lặng" };
+const KB = [
+  ["Mọi nút đúng", [], 0, "Nút 0 là lãnh đạo và đề xuất giá trị a. Trước khi chạy, hãy đoán mỗi nút cần bao nhiêu phiếu để quyết định."],
+  ["Lãnh đạo im lặng", ["im"], 0, "Lãnh đạo không gửi đề xuất. Các nút còn lại chờ hết 1000 ms, sau đó chuyển sang lượt 1 do nút 1 dẫn dắt."],
+  ["Lãnh đạo gửi hai giá trị", ["haidx"], 0, "Lãnh đạo gửi a cho một số nút và b cho các nút còn lại, sau đó im lặng. Đây là kịch bản thứ nhất ở mục Đổi lượt của sách."],
+  ["Mất mạng trước pha cam kết", [], 1, "Mọi nút đã khóa a, nhưng phiếu cam kết chỉ tới được nút 1. Đây là kịch bản thứ hai ở mục Đổi lượt của sách."],
+  ["Quá ngưỡng, các nút im lặng", ["im", "im", "im"], 0, "Số nút im lặng vượt f, nên các nút đúng không gom đủ phiếu."],
+  ["Quá ngưỡng, các nút hai mặt", ["haimat", "haimat", "haimat"], 0, "Số nút hai mặt vượt f. Mỗi nút này bỏ phiếu a cho một nhóm và phiếu b cho nhóm kia."],
+];
+$("kb").innerHTML = KB.map((k, i) => `<option value="${i}">${k[0]}</option>`).join("") + '<option value="" hidden>Tự chọn</option>';
+let vai, dut, kq;
+const mau = v => v === "a" ? "var(--ink)" : v === "b" ? "var(--cam)" : "#2f6db3", phieu = v => `<i class="p ${v === "a" ? "a" : v === "b" ? "b" : "c"}">${v}</i>`;
+
+function datKB(i) {
+  const n = Number($("n").value), f = (n - 1) / 3, [, hong, d] = KB[i];
+  vai = Array(n).fill("dung"); hong.slice(0, hong.length > 1 ? f + 1 : 1).forEach((x, j) => { vai[j] = x; });
+  dut = !!d; $("kb").value = i; $("loi-kb").textContent = KB[i][3]; tinh();
+}
+function tinh() {
+  dung("bft");
+  kq = chay(vai, { dut, ghi: true });
+  if (Object.values(kq.chot).some(c => !c)) kq = chay(vai, { dut, ghi: true, den: 2200 });   // không kết thúc: cắt sau hai lần đổi lượt
+  $("buoc").max = kq.buoc.length - 1; $("buoc").value = 0;
+  $("ba-pha").querySelector("h2").textContent = `${kq.n === 4 ? "Bốn" : "Bảy"} nút chọn một giá trị, quyết định cần ${kq.Q} phiếu`;
+  ve();
+}
+function ve() {
+  const k = Number($("buoc").value), B = kq.buoc, L = 74, R = 20, W = 1180, cot = (W - L - R) / Math.max(1, B.length - 1), H = kq.n > 4 ? 40 : 54, Y = i => 58 + i * H, cao = Y(kq.n - 1) + 44;
+  const X = t => { let j = B.findIndex(b => b.t >= t); if (j < 0) j = B.length - 1; return L + j * cot; };
+  let s = `<rect class="kim" x="${Math.max(L, L + (k - 1) * cot)}" y="36" width="${k ? cot : 0}" height="${cao - 66}"/>`;
+  B.forEach((b, j) => {
+    s += `<line class="moc" x1="${L + j * cot}" x2="${L + j * cot}" y1="36" y2="${cao - 30}"/>`;
+    s += `<text class="m" x="${L + j * cot}" y="${cao - 10}" text-anchor="${j === B.length - 1 ? "end" : "middle"}">${vn(b.t)}${j === B.length - 1 ? " ms" : ""}</text>`;
+    const loai = [...new Set(kq.tin.filter(x => x.t === b.t).map(x => x.loai))].join(", ");
+    if (loai && j < B.length - 1) s += `<text x="${L + (j + .5) * cot}" y="20" text-anchor="middle" ${j < k ? "" : 'class="m"'}>${loai[0].toUpperCase() + loai.slice(1)}</text>`;
+  });
+  for (let i = 0; i < kq.n; i++) s += `<line class="song" x1="${L}" x2="${W - R}" y1="${Y(i)}" y2="${Y(i)}"/>`;
+  const den = B[k].t;
+  for (const m of kq.tin) {
+    if (m.t >= den) continue;
+    const x1 = X(m.t), x2 = x1 + cot, p = m.mat ? .45 : 1, y2 = Y(m.a) + (Y(m.b) - Y(m.a)) * p, dl = m.loai === "đổi lượt";
+    s += `<path class="tin ${dl || m.mat ? "mat" : ""} ${x2 < L + k * cot - 1 ? "cu" : ""}" style="stroke:${dl ? "var(--mo)" : mau(m.dl[1])}" d="M${x1 + 7} ${Y(m.a)}L${x1 + (cot - 7) * p} ${y2}"/>`;
+  }
+  for (let i = 0; i < kq.n; i++) {
+    const st = B[k].nut.find(x => x.i === i);
+    s += `<text x="0" y="${Y(i) + 5}" ${st ? "" : 'style="fill:var(--camchu)"'}>Nút ${i}</text>`;
+    if (st && st.chot) s += `<circle cx="${X(st.chot[0])}" cy="${Y(i)}" r="11" style="fill:${mau(st.chot[2])}"/><text x="${X(st.chot[0])}" y="${Y(i) + 5}" text-anchor="middle" style="font-weight:700;fill:${st.chot[2] === "a" ? "var(--bg)" : st.chot[2] === "b" ? "#111" : "#fff"}">${st.chot[2]}</text>`;
+  }
+  $("so-do").setAttribute("viewBox", `0 0 ${W} ${cao}`); $("so-do").innerHTML = s;
+  $("nhan").textContent = `Thời điểm ${vn(den)} ms, bước ${k} trong ${B.length - 1}`;
+  $("lui").disabled = k === 0; $("toi").disabled = k === B.length - 1;
+  bang(B[k]); ketLuan(k === B.length - 1);
+}
+function bang(b) {
+  const o = v => v.map(phieu).join("") + '<i class="p r"></i>'.repeat(Math.max(0, kq.Q - v.length));
+  if ($("bang").children.length !== kq.n) $("bang").innerHTML = vai.map((_, i) => `<tr><td>${i}</td><td><select data-i="${i}" aria-label="Hành vi của nút ${i}">${Object.entries(VAI).filter(([v]) => v !== "haidx" || !i).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></td>${"<td></td>".repeat(5)}</tr>`).join("");
+  [...$("bang").children].forEach((r, i) => {
+    const st = b.nut.find(x => x.i === i), c = r.children;
+    c[1].firstChild.value = vai[i];
+    const v = st ? [st.luot, o(st.cb), st.khoa[1] ? phieu(st.khoa[1]) + " lượt " + st.khoa[0] : "chưa", o(st.ck), st.chot ? phieu(st.chot[2]) + ` lúc ${vn(st.chot[0])} ms` : "chưa"] : ["–", "–", "–", "–", "–"];
+    v.forEach((h, j) => { c[j + 2].innerHTML = h; });
+  });
+}
+function ketLuan(cuoi) {
+  const e = $("kq"), l = $("loi"), t = tomTat(kq.chot), hong = vai.filter(x => x !== "dung").length, dungN = kq.n - hong;
+  e.className = "kq";
+  if (!cuoi) { e.textContent = " "; l.textContent = `Ô vuông đậm trong bảng là phiếu đã nhận, ô nét đứt là phiếu còn thiếu so với quorum ${kq.Q}.`; return; }
+  const gt = [...new Set(Object.values(kq.chot).filter(Boolean).map(c => c[2]))];
+  if (t === "đủ") { e.textContent = `${dungN} nút đúng cùng chốt ${gt[0]}`; l.textContent = `Đã gửi ${kq.so} thông điệp. ` + (hong > kq.f ? `Số nút hỏng là ${hong}, vượt f = ${kq.f}; lần chạy này vẫn thống nhất nhưng giao thức không bảo đảm điều đó.` : dut ? "Lãnh đạo mới phải đề xuất lại a vì đó là giá trị đã khóa, nên kết quả không mâu thuẫn với nút 1." : hong ? `Cụm chịu được f = ${kq.f} nút hỏng.` : "Cả ba pha hoàn tất ngay ở lượt 0."); }
+  else if (t === "dừng") { e.className = "kq sai"; e.textContent = "Không nút nào quyết định được"; l.textContent = `Chỉ còn ${dungN} nút đúng, ít hơn quorum ${kq.Q}. Các nút tiếp tục đổi lượt và chờ. Hệ thống ngừng ghi thêm nhưng không ghi sai.`; }
+  else if (t === "mâu thuẫn") { e.className = "kq sai"; e.textContent = `Các nút đúng chốt khác nhau: ${gt.join(" và ")}`; l.textContent = `Có ${hong} nút hỏng, vượt f = ${kq.f}. Phiếu của các nút hai mặt được tính ở cả hai phía nên cả hai giá trị đều đủ ${kq.Q} phiếu.`; }
+  else { const c = Object.values(kq.chot).filter(Boolean).length; e.textContent = `${c} trong ${dungN} nút đúng đã chốt ${gt[0]}, không có giá trị thứ hai`; l.textContent = `Các nút còn lại chưa đủ ${kq.Q} phiếu cho giá trị nào. Trong hệ thống thật, những nút này lấy kết quả từ nút đã chốt; mô phỏng không cài bước đồng bộ đó.`; }
+}
+$("kb").onchange = () => datKB(Number($("kb").value));
+$("n").onchange = () => datKB(Number($("kb").value || 0));
+$("buoc").oninput = () => { dung("bft"); ve(); };
+const nhich = d => { $("buoc").value = Number($("buoc").value) + d; ve(); };
+$("lui").onclick = () => { dung("bft"); nhich(-1); }; $("toi").onclick = () => { dung("bft"); nhich(1); };
+$("chay").onclick = () => { $("buoc").value = 0; ve(); lap("bft", 1100, () => { nhich(1); return Number($("buoc").value) < kq.buoc.length - 1; }); };
+$("bang").onchange = e => { vai[e.target.dataset.i] = e.target.value; dut = false; $("kb").value = ""; $("loi-kb").textContent = "Kịch bản tự chọn. Đổi hành vi của từng nút trong bảng, sau đó bấm Chạy."; tinh(); };
+
+// --- ngưỡng ---
+function luoi() {
+  const kieu = $("kieu").value, N = [4, 7, 10, 13];
+  $("luoi").innerHTML = `<thead><tr><th></th>${[0, 1, 2, 3, 4, 5].map(h => `<th>${h} nút hỏng</th>`).join("")}</tr></thead><tbody>` + N.map(n => `<tr><td>${n} nút, f = ${(n - 1) / 3}</td>` + [0, 1, 2, 3, 4, 5].map(h => {
+    if (n - h < 2) return "<td></td>";       // cần ít nhất hai nút đúng để so
+    const t = tomTat(thu(n, h, kieu).chot), lop = t === "mâu thuẫn" ? "xau" : t === "dừng" ? "cho" : "tot";
+    return `<td class="${h === (n - 1) / 3 + 1 ? "trong" : ""}"><button class="${lop}" data-n="${n}" data-h="${h}" ${n > 7 ? "disabled style='opacity:1'" : ""}>${t === "đủ" ? "cùng chốt" : t}</button></td>`;
+  }).join("") + "</tr>").join("") + "</tbody>";
+  $("loi2").textContent = kieu === "im" ? "Khi quá f nút im lặng, cụm dừng nhưng không chốt sai. Cụm chỉ mất tính sống, tính an toàn vẫn giữ." : "Từ f nút hỏng trở xuống, không ô nào mâu thuẫn. Ô ghi dạng 2/3 là trường hợp một số nút đúng đã chốt, các nút còn lại phải lấy kết quả từ chúng. Từ f + 1 nút hai mặt, hai nhóm nút đúng chốt hai giá trị khác nhau.";
+}
+$("kieu").onchange = luoi;
+$("luoi").onclick = e => {
+  const { n, h } = e.target.dataset; if (!n) return;
+  $("n").value = n; vai = Array.from({ length: Number(n) }, (_, i) => i < h ? $("kieu").value : "dung"); dut = false;
+  $("kb").value = ""; $("loi-kb").textContent = `Cụm ${n} nút với ${h} nút ${$("kieu").value === "im" ? "im lặng" : "hai mặt"}, mở từ bảng ngưỡng chịu lỗi.`;
+  UI.moThe("ba-pha"); history.replaceState(null, "", "#ba-pha"); tinh(); $("chay").click(); UI.cuon($("ba-pha"));
+};
+$("so-tin").textContent = [4, 7, 10, 13].map(n => `${n} nút gửi ${thu(n, 0, "im").so}`).join("; ") + ". Số thông điệp tăng theo bình phương số nút, theo công thức (n − 1)(2n + 1).";
+datKB(0); luoi();
+}
+</script></body></html>

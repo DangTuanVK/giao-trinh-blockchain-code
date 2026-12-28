@@ -396,7 +396,7 @@ class Mang {
   gui(a, b, loai, dl) {
     this.dem[loai] = (this.dem[loai] || 0) + 1;
     const mat = this.cat(a, b);
-    this.khiGui(a, b, loai, mat);
+    this.khiGui(a, b, loai, mat, dl);
     if (!mat) this.hen(this.tre, () => this.nut[b].nhan(a, loai, dl));
   }
   chay(den = Infinity) {

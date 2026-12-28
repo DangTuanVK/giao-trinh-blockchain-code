@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Sàn tự động | Thí nghiệm Blockchain</title>
+<meta name="description" content="Đổi token trên sàn tích không đổi, xem giao dịch kẹp lấy tiền của nạn nhân và tổn thất tạm thời của người góp vốn.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.dt{display:block;width:100%}.dt text{font-size:14px;fill:var(--mo)}.dt .truc0{stroke:var(--mo);fill:none}.dt .cong{fill:none;stroke:var(--ink);stroke-width:2.5}.dt .di{fill:none;stroke:var(--cam);stroke-width:6;stroke-linecap:round}.dt .giong{stroke:var(--mo);stroke-dasharray:4 4;fill:none}.dt .o{fill:var(--mat);stroke:var(--ink);stroke-width:2.5}.dt .m{fill:var(--cam);stroke:var(--ink);stroke-width:2}.dt .so1{fill:var(--ink);font-weight:700;font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{text-align:right;padding:6px 8px;border-top:1px solid var(--ke)}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:400;color:var(--mo);border:0}
+.ngang{height:26px;background:var(--ink);border-radius:3px}.ngang.n{background:var(--cam)}
+</style></head><body data-trang="san">
+<script src="chung.js"></script>
+<main><h1>Sàn tự động</h1>
+<p class="dan">Hợp đồng giữ hai kho token x và y, và tính giá từ tích xy = k. Lý thuyết ở Chương 12, mục Nhà tạo lập thị trường tự động.</p>
+<section id="doi" data-the="Đổi token"><h2>Lệnh càng lớn, giá càng xấu</h2>
+<p>Kéo thanh trượt để chọn lượng token đưa vào sàn. Điểm trạng thái chạy dọc đường cong, nên mỗi token đưa thêm đổi được ít hơn token trước đó.</p>
+<div class="hang"><label>Chiều đổi<select id="chieu"><option value="x">Đưa x, nhận y</option><option value="y">Đưa y, nhận x</option></select></label><label class="rong"><span id="nhanv"></span><input type="range" id="v" min="10" max="10000" step="10" value="1000"></label><button class="chinh" id="lam">Thực hiện lệnh</button><button id="lai">Làm lại</button></div>
+<div class="hai"><div class="mat"><svg class="dt" id="dt1" viewBox="0 0 600 420" role="img" aria-label="Đường cong tích không đổi"></svg></div>
+<div><div class="so" id="nhan1"></div><p id="loi1"></p><dl id="dl1"></dl><h3>Các lệnh đã thực hiện</h3><table><thead><tr><th>Lệnh</th><th>Kho x</th><th>Kho y</th><th>Tích k</th><th>Giá</th></tr></thead><tbody id="ls"></tbody></table></div></div>
+</section>
+<section id="kep" data-the="Kẹp lệnh"><h2>Kẻ kẹp mua trước và bán ngay sau nạn nhân</h2>
+<p>Nạn nhân mua x trên sàn có 1.000.000 x và 4.000.000 y. Lệnh nằm công khai trong vùng chờ, kèm mức trượt giá mà nạn nhân chấp nhận. Kẻ kẹp mua nhiều nhất trong giới hạn đó.</p>
+<div class="hang"><label class="rong"><span id="nhankv"></span><input type="range" id="kv" min="4000" max="200000" step="4000" value="80000"></label><label class="rong"><span id="nhanks"></span><input type="range" id="ks" min="1" max="50" value="10"></label></div>
+<div class="hang"><button class="chinh" id="chayk">Chạy ba lệnh</button><button data-b="0">Ban đầu</button><button data-b="1">1. Kẻ kẹp mua</button><button data-b="2">2. Nạn nhân mua</button><button data-b="3">3. Kẻ kẹp bán</button></div>
+<div class="hai"><div class="mat"><svg class="dt" id="dt2" viewBox="0 0 600 420" role="img" aria-label="Trạng thái của sàn qua ba lệnh"></svg></div>
+<div><p class="kq" id="kqk" role="status" style="margin-top:0"></p><p id="loik"></p><table><tbody id="bk"></tbody></table><p id="meo" style="margin-top:14px"></p></div></div>
+</section>
+<section id="gop-von" data-the="Người góp vốn"><h2>Giá thay đổi, người góp vốn thiệt so với giữ nguyên token</h2>
+<p>Một người góp 10.000 x và 40.000 y khi giá là 4 y một x. Kéo thanh trượt để đổi giá thị trường. Phép tính chưa cộng phí giao dịch mà người góp vốn được nhận.</p>
+<div class="hang"><label class="rong"><span id="nhanr"></span><input type="range" id="r" min="-100" max="100" value="30"></label><button data-r="0.25">Giá còn 1/4</button><button data-r="0.5">Còn một nửa</button><button data-r="2">Gấp đôi</button><button data-r="4">Gấp bốn</button></div>
+<div class="hai"><div class="mat"><svg class="dt" id="dt3" viewBox="0 0 600 340" role="img" aria-label="Tổn thất tạm thời theo tỉ số giá"></svg></div>
+<div><div class="so" id="sor"></div><p id="loir"></p><h3>Giữ nguyên trong ví</h3><div class="ngang" id="b1"></div><p id="t1"></p><h3>Góp vào sàn</h3><div class="ngang n" id="b2"></div><p id="t2"></p></div></div>
+</section></main>
+<script src="san.js"></script>
+<script>
+{
+const { $, lap, dung } = UI, { raSan, tonThat, kep } = San;
+UI.taoThe(document.querySelector("main"));
+const vn = (x, n = 0) => x.toLocaleString("vi-VN", { maximumFractionDigits: n, minimumFractionDigits: n });
+const T = 66, D = 370, P = 580, TR = 20;                      // lề của đồ thị
+const duong = (f, a, b, n = 120) => "M" + Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n).map(z => z.toFixed(1)).join(" ")).join("L");
+const truc = (cx, cy) => `<path class="truc0" d="M${T} ${TR}V${D}H${P}"/><text x="${P}" y="${D + 40}" text-anchor="end">${cx}</text><text x="${T + 8}" y="${TR - 6}">${cy}</text>`;
+
+// --- đổi token ---
+let X = 1e4, Y = 4e4, ls = [];
+const gia = (x, y) => y / x;
+function ve1() {
+  const ban = $("chieu").value === "x", v = Number($("v").value), nhan = ban ? raSan(X, Y, v) : raSan(Y, X, v);
+  const x2 = ban ? X + v : X - nhan, y2 = ban ? Y - nhan : Y + v, a = ban ? "x" : "y", b = ban ? "y" : "x";
+  const mx = 2.6 * Math.max(X, 1e4), my = 2.6 * Math.max(Y, 4e4), k = X * Y, px = x => T + x / mx * (P - T), py = y => D - y / my * (D - TR);
+  const c = x => [px(x), py(k / x)];
+  let s = truc("kho x", "kho y") + `<path class="cong" d="${duong(c, k / my, mx)}"/><path class="di" d="${duong(c, Math.min(X, x2), Math.max(X, x2), 60)}"/>`;
+  s += `<path class="giong" d="M${px(X)} ${D}V${py(Y)}H${T}M${px(x2)} ${D}V${py(y2)}H${T}"/><circle class="o" cx="${px(X)}" cy="${py(Y)}" r="7"/><circle class="m" cx="${px(x2)}" cy="${py(y2)}" r="8"/>`;
+  const gan = Math.abs(px(X) - px(x2)) < 58, sx = X < x2 ? -1 : 1, ganY = Math.abs(py(Y) - py(y2)) < 16;
+  s += `<text x="${px(X) + (gan ? sx * 26 : 0)}" y="${D + 20}" text-anchor="middle">${vn(X)}</text><text class="so1" x="${px(x2) - (gan ? sx * 26 : 0)}" y="${D + 20}" text-anchor="middle">${vn(x2)}</text>`;
+  s += `<text x="${T - 6}" y="${py(Y) + 5 + (ganY ? (Y > y2 ? -8 : 8) : 0)}" text-anchor="end">${vn(Y)}</text><text class="so1" x="${T - 6}" y="${py(y2) + 5 + (ganY ? (Y > y2 ? 8 : -8) : 0)}" text-anchor="end">${vn(y2)}</text>`;
+  $("dt1").innerHTML = s;
+  const dau = ban ? Y / X : X / Y, tb = nhan / v;
+  $("nhanv").textContent = `Đưa vào ${vn(v)} ${a}, bằng ${vn(100 * v / (ban ? X : Y), 1)}% kho ${a}`;
+  $("nhan1").innerHTML = `${vn(nhan)} ${b} <small>nhận được</small>`;
+  $("loi1").textContent = `Theo giá hiển thị trước lệnh, ${vn(v)} ${a} đổi được ${vn(v * dau)} ${b}. Lệnh nhận ít hơn ${vn(100 * (1 - tb / dau), 1)}%, gồm phí 0,3% và phần do giá trượt.`;
+  $("dl1").innerHTML = `<dt>Giá trước lệnh</dt><dd>${vn(gia(X, Y), 4)} y một x</dd><dt>Giá trung bình</dt><dd>${vn(ban ? tb : 1 / tb, 4)} y một x</dd><dt>Giá sau lệnh</dt><dd>${vn(gia(x2, y2), 4)} y một x</dd>`;
+  $("lam").disabled = !nhan;
+  return { x2, y2, ten: `${vn(v)} ${a} lấy ${vn(nhan)} ${b}` };
+}
+const veLs = () => { $("ls").innerHTML = ls.slice(-6).map(l => `<tr><td>${l[0]}</td><td>${vn(l[1])}</td><td>${vn(l[2])}</td><td>${vn(l[1] * l[2])}</td><td>${vn(gia(l[1], l[2]), 4)}</td></tr>`).join(""); };
+function gioiHan(v) { const m = $("chieu").value === "x" ? X : Y; $("v").step = m > 2e4 ? 100 : 10; $("v").min = $("v").step; $("v").max = m; $("v").value = v; ve1(); }
+function lai() { X = 1e4; Y = 4e4; ls = [["Ban đầu", X, Y]]; $("chieu").value = "x"; veLs(); gioiHan(1000); }
+$("v").oninput = ve1; $("chieu").onchange = () => gioiHan(Math.round(($("chieu").value === "x" ? X : Y) / 10));
+$("lam").onclick = () => { const r = ve1(); X = r.x2; Y = r.y2; ls.push([r.ten, X, Y]); veLs(); gioiHan(Number($("v").value)); };
+$("lai").onclick = lai;
+
+// --- kẹp lệnh ---
+let bk = 3;
+function ve2() {
+  const v = Number($("kv").value), d = Number($("ks").value) / 1000, r = kep(1e6, 4e6, v, d), du = r.du;
+  $("nhankv").textContent = `Nạn nhân đưa vào ${vn(v)} y, bằng ${vn(v / 4e4, 1)}% kho y`; $("nhanks").textContent = `Nạn nhân chấp nhận trượt giá ${vn(100 * d, 1)}%`;
+  const xs = du.map(q => q[0]), ys = du.map(q => q[1]), dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys);
+  const x0 = Math.min(...xs) - .25 * dx, x1 = Math.max(...xs) + .25 * dx, y0 = Math.min(...ys) - .25 * dy, y1 = Math.max(...ys) + .25 * dy;
+  const px = x => T + (x - x0) / (x1 - x0) * (P - T), py = y => D - (y - y0) / (y1 - y0) * (D - TR), c = k => x => [px(x), py(k / x)];
+  let s = truc("kho x", "kho y") + `<path class="cong" d="${duong(c(4e12), Math.max(x0, 4e12 / y1), Math.min(x1, 4e12 / y0))}"/>`;
+  if (bk) { const [a, b] = [du[bk - 1], du[bk]]; s += `<path class="di" d="M${px(a[0])} ${py(a[1])}L${px(b[0])} ${py(b[1])}"/>`; }
+  du.forEach((q, i) => {
+    if (i > bk) return;
+    const xa = px(q[0]), ya = py(q[1]), trai = i === 3 && ya - py(ys[2]) < 24;
+    s += `<circle class="${i === bk ? "m" : "o"}" cx="${xa}" cy="${ya}" r="${i === bk ? 9 : 7}"/><text class="so1" x="${xa + (trai ? -14 : 14)}" y="${ya + (trai ? 22 : -8)}" text-anchor="${trai ? "end" : "start"}">${["ban đầu", "sau lệnh 1", "sau lệnh 2", "sau lệnh 3"][i]}</text>`;
+  });
+  s += `<text x="${px(xs[0])}" y="${D + 20}" text-anchor="middle">${vn(xs[0])}</text><text x="${px(xs[2])}" y="${D + 20}" text-anchor="middle">${vn(xs[2])}</text><path class="giong" d="M${px(xs[0])} ${D}V${py(ys[0])}M${px(xs[2])} ${D}V${py(ys[2])}"/>`;
+  $("dt2").innerHTML = s;
+  document.querySelectorAll("[data-b]").forEach(e => e.setAttribute("aria-pressed", Number(e.dataset.b) === bk));
+  const dg = Math.abs(r.lai), thiet = (r.duKien - r.nhan) * 4;
+  $("kqk").className = bk === 3 && r.lai > 0 ? "kq sai" : "kq";
+  $("kqk").textContent = ["Lệnh của nạn nhân đang nằm trong vùng chờ", `Kẻ kẹp đưa ${vn(r.t)} y, nhận ${vn(r.mua)} x`, `Nạn nhân đưa ${vn(v)} y, nhận ${vn(r.nhan)} x`, r.lai > 0 ? `Kẻ kẹp lãi ${vn(r.lai)} y` : `Kẻ kẹp lỗ ${vn(dg)} y`][bk];
+  $("loik").textContent = [`Nếu không bị kẹp, nạn nhân nhận ${vn(r.duKien)} x. Hợp đồng hủy lệnh khi lượng nhận dưới ${vn(r.itNhat)} x.`,
+    `Lệnh mua trước đẩy giá của x từ ${vn(4, 4)} lên ${vn(gia(...du[1]), 4)} y.`,
+    `Lượng nhận thấp hơn dự kiến ${vn(r.duKien - r.nhan)} x nhưng chưa dưới giới hạn ${vn(r.itNhat)} x, nên lệnh vẫn khớp.`,
+    r.lai > 0 ? `Kẻ kẹp bán ${vn(r.mua)} x với giá cao hơn và thu ${vn(r.thu)} y. Phần lãi chưa trừ phí gas.` : "Phí 0,3% của hai lệnh lớn hơn phần giá chênh, nên không có lý do để kẹp lệnh này."][bk];
+  $("bk").innerHTML = [["Dự kiến nhận", vn(r.duKien) + " x", 0], ["Kẻ kẹp đưa vào trước", vn(r.t) + " y", 1], ["Thực nhận", vn(r.nhan) + " x", 2], ["Thiệt hại của nạn nhân, tính theo giá 4 y", vn(thiet) + " y", 2], ["Lãi của kẻ kẹp", vn(r.lai) + " y", 3]].map(([a, b, i]) => `<tr><td>${a}</td><td>${i <= bk ? b : "…"}</td></tr>`).join("");
+  $("meo").textContent = "Giảm mức trượt giá hoặc chia nhỏ lệnh để thu hẹp phần kẻ kẹp lấy được. Lệnh dưới khoảng 0,3% kho y không đủ bù phí cho kẻ kẹp. Đồ thị phóng to quanh trạng thái ban đầu nên đường cong trông gần thẳng.";
+}
+$("kv").oninput = $("ks").oninput = () => { dung("kep"); ve2(); };
+document.querySelectorAll("[data-b]").forEach(e => { e.onclick = () => { dung("kep"); bk = Number(e.dataset.b); ve2(); }; });
+$("chayk").onclick = () => { bk = 0; ve2(); lap("kep", 1800, () => { bk++; ve2(); return bk < 3; }); };
+
+// --- người góp vốn ---
+function ve3(r = 10 ** ($("r").value / 100)) {
+  const px = q => T + (Math.log10(q) + 1) / 2 * (P - T), py = l => 40 + -l / .45 * 240, l = tonThat(r), giu = 4e4 * r + 4e4, nhom = 2 * Math.sqrt(4e8 * 4 * r);
+  let s = [0, -.1, -.2, -.3, -.4].map(z => `<path class="giong" style="opacity:.4" d="M${T} ${py(z)}H${P}"/><text x="${T - 6}" y="${py(z) + 5}" text-anchor="end">${vn(100 * z)}%</text>`).join("");
+  s += [.1, .25, .5, 1, 2, 4, 10].map(q => `<text x="${px(q)}" y="306" text-anchor="middle">${q.toLocaleString("vi-VN")}</text>`).join("") + `<text x="${P}" y="330" text-anchor="end">giá mới chia giá cũ</text>`;
+  s += `<path class="cong" d="${duong(u => [px(10 ** u), py(tonThat(10 ** u))], -1, 1)}"/><circle class="m" cx="${px(r)}" cy="${py(l)}" r="9"/>`;
+  $("dt3").innerHTML = s;
+  $("nhanr").textContent = `Giá mới: ${vn(4 * r, 2)} y một x, bằng ${vn(r, 2)} lần giá cũ`;
+  $("sor").innerHTML = `${vn(100 * l, 2)}% <small>so với giữ nguyên</small>`;
+  $("loir").textContent = Math.abs(l) < 5e-5 ? "Giá không đổi nên không có tổn thất." : r > 1 ? "Khi x lên giá, người mua lấy dần x ra khỏi sàn, nên phần góp còn ít x hơn lúc đầu." : "Khi x xuống giá, người bán đưa thêm x vào sàn, nên phần góp có nhiều x hơn lúc đầu.";
+  const m = Math.max(giu, 1); $("b1").style.width = "100%"; $("b2").style.width = 100 * nhom / m + "%";
+  $("t1").textContent = `10.000 x và 40.000 y, trị giá ${vn(giu)} y`;
+  $("t2").textContent = `${vn(1e4 / Math.sqrt(r))} x và ${vn(4e4 * Math.sqrt(r))} y, trị giá ${vn(nhom)} y`;
+}
+$("r").oninput = () => ve3();
+document.querySelectorAll("[data-r]").forEach(e => { e.onclick = () => { const r = Number(e.dataset.r); $("r").value = Math.round(100 * Math.log10(r)); ve3(r); }; });
+lai(); ve2(); ve3(2); $("r").value = 30;
+}
+</script></body></html>

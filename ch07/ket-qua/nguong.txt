@@ -1,0 +1,10 @@
+nút hỏng im lặng; cột là số nút hỏng 0..5
+  n =  4, f = 1: đủ | đủ | dừng | dừng
+  n =  7, f = 2: đủ | đủ | đủ | dừng | dừng | dừng
+  n = 10, f = 3: đủ | đủ | đủ | đủ | dừng | dừng
+  n = 13, f = 4: đủ | đủ | đủ | đủ | đủ | dừng
+nút hỏng hai mặt; cột là số nút hỏng 0..5
+  n =  4, f = 1: đủ | chốt 2/3 | mâu thuẫn | đủ
+  n =  7, f = 2: đủ | đủ | chốt 3/5 | mâu thuẫn | mâu thuẫn | mâu thuẫn
+  n = 10, f = 3: đủ | đủ | đủ | chốt 4/7 | mâu thuẫn | mâu thuẫn
+  n = 13, f = 4: đủ | đủ | đủ | đủ | chốt 5/9 | mâu thuẫn
