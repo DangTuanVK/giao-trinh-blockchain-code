@@ -37,8 +37,18 @@ function kiemNho(Q, m, R, s) {
   const e = thachThuc(R, Q, m), trai = nhan(s), phai = cong(R, nhan(e, Q));
   return { e, trai, phai, dung: String(trai) === String(phai) };
 }
+// ECDSA thu nhỏ, chưa áp dụng quy tắc s thấp, cùng quy ước với ch03/ecdsa_nho.py; null khi r = 0 hoặc s = 0
+function kyEcNho(d, k, z) {
+  const Q = nhan(d), R = nhan(k), r = R[0] % n, s = md(nd(k, n) * (z + r * d), n);
+  return r && s ? { Q, R, r, s } : null;
+}
+function kiemEcNho(Q, z, r, s) {
+  const w = nd(s, n), u1 = z * w % n, u2 = r * w % n, A = nhan(u1), B = nhan(u2, Q), X = cong(A, B);
+  return { w, u1, u2, A, B, X, dung: !!X && X[0] % n === r };
+}
+function timKhoaEc(z1, s1, z2, s2, r) { const k = md((z1 - z2) * nd(md(s1 - s2, n), n), n); return { k, d: md((s1 * k - z1) * nd(r, n), n) }; }
 const timKhoa = (a, b) => md((a.s - b.s) * nd(a.e - b.e, n), n);   // hai chữ ký cùng k
 
-const ra = { vongSha, demBit, khacBit, NHO: { p, n, G, cong, nhan }, kyNho, kiemNho, timKhoa };
+const ra = { vongSha, demBit, khacBit, NHO: { p, n, G, cong, nhan }, kyNho, kiemNho, timKhoa, kyEcNho, kiemEcNho, timKhoaEc };
 if (typeof module !== "undefined") module.exports = ra; else window.MatMa = ra;
 })();

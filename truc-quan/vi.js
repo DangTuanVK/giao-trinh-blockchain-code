@@ -48,7 +48,7 @@ const day = r => { const d = [r]; for (let i = 0; i < 4; i++) d.push(d[i].map(x 
 const CHI = [day(R1), day(R1.map(i => (9 * i + 5) % 16))];
 const DICH = ["befc5879bdef6798768db97f7cf9b7dcbd67e9dfe8d65c75bcefef989e56865c9f5b68dc5cdeb856",
   "899bdff5778beec69df7c89b77c76fdb97fb866ecd5edd75f58bee6e69c9c5f885c9c5e68d65fdbb"];
-function ripemd160(m) {
+function ripemd160(m, theoDoi) {
   const n = Math.ceil((m.length + 9) / 64) * 64, d = new Uint8Array(n);
   d.set(m); d[m.length] = 0x80; d.set(M.soByte(m.length * 8, 8).reverse(), n - 8);
   const q = (x, k) => x << k | x >>> 32 - k;
@@ -57,15 +57,18 @@ function ripemd160(m) {
   let h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
   for (let o = 0; o < n; o += 64) {
     const w = R1.map(i => d[o + 4 * i] | d[o + 4 * i + 1] << 8 | d[o + 4 * i + 2] << 16 | d[o + 4 * i + 3] << 24);
+    const vet = [[], []];                     // hai nhánh chạy song song, ghi trạng thái sau mỗi bước
     const kq = [0, 1].map(v => {
       let [a, b, c, e4, e] = h;
       for (let i = 0; i < 80; i++) {
         const j = i >> 4;
         const t = q(a + F[v ? 4 - j : j](b, c, e4) + w[CHI[v][i]] + K[v][j] | 0, parseInt(DICH[v][i], 16)) + e | 0;
         a = e; e = e4; e4 = q(c, 10); c = b; b = t;
+        if (theoDoi) vet[v].push([a, b, c, e4, e]);
       }
       return [a, b, c, e4, e];
     });
+    if (theoDoi) { theoDoi([...h, ...h]); vet[0].forEach((x, i) => theoDoi([...x, ...vet[1][i]])); }
     h = h.map((_, i) => h[(i + 1) % 5] + kq[0][(i + 2) % 5] + kq[1][(i + 3) % 5] | 0);
   }
   return Uint8Array.from({ length: 20 }, (_, i) => h[i >> 2] >>> 8 * (i % 4));
@@ -275,6 +278,6 @@ function kiemDiaChi(kieu, s) {
   return /^[0-9a-f]{40}$/.test(s) ? [true, "Đúng 40 chữ số hệ 16. Minichain không có tổng kiểm nên không phát hiện được lỗi gõ."] : [false, "Địa chỉ phải có 40 chữ số hệ 16."];
 }
 const BANG = { p2wpkh: C32, p2tr: C32, p2pkh: C58, eth: "0123456789abcdefABCDEF", sol: C58, xlm: CB, mini: "0123456789abcdef" };
-const ra = { TU, KIEU, BANG, keccak256, ripemd160, cumTu, cumDung, hatGiong, hmac512, theoDuong, con, taoDiaChi, kiemDiaChi, b32 };
+const ra = { TU, KIEU, BANG, keccak256, ripemd160, cumTu, cumDung, hatGiong, hmac512, theoDuong, con, taoDiaChi, kiemDiaChi, b32, K1, P256, nghich, nen };
 if (nd) module.exports = ra; else window.Vi = ra;
 })();

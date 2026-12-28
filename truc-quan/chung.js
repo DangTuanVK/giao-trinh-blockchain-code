@@ -27,13 +27,15 @@ const UI = window.UI = {
     if (UI.giam.matches) { while (viec() !== false); return; }
     UI.dongHo[ten] = setInterval(() => { if (viec() === false) UI.dung(ten); }, ms);
   },
-  // lưới 256 bit từ tám từ 32 bit
-  veBit(id, tu, lop = "m") {
+  // lưới bit từ dãy từ 32 bit, cot ô mỗi hàng
+  veBit(id, tu, lop = "m", cot = 32) {
     const e = UI.$(id);
-    if (!e.children.length) e.innerHTML = "<i></i>".repeat(256);
-    for (let i = 0; i < 256; i++) e.children[i].className = tu[i >> 5] >>> 31 - i % 32 & 1 ? lop : "";
+    const n = 32 * tu.length;
+    if (e.children.length !== n) e.innerHTML = "<i></i>".repeat(n);
+    e.style.gridTemplateColumns = `repeat(${cot},1fr)`;
+    for (let i = 0; i < n; i++) e.children[i].className = tu[i >> 5] >>> 31 - i % 32 & 1 ? lop : "";
   },
-  tuTu: b => Array.from({ length: 8 }, (_, i) => b[4 * i] << 24 | b[4 * i + 1] << 16 | b[4 * i + 2] << 8 | b[4 * i + 3]),
+  tuTu: b => Array.from({ length: b.length / 4 }, (_, i) => b[4 * i] << 24 | b[4 * i + 1] << 16 | b[4 * i + 2] << 8 | b[4 * i + 3]),
   xor: (a, b) => a.map((x, i) => x ^ b[i]),
   // section[data-the] trong khung thành các thẻ; #ten-the trên địa chỉ mở thẳng thẻ đó
   taoThe(khung) {

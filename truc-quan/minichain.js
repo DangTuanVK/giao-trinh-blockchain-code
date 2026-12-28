@@ -73,7 +73,7 @@ function sha256(m, theoDoi) {               // theoDoi nhận trạng thái sau 
   return Uint8Array.from({ length: 32 }, (_, i) => h[i >> 2] >>> 24 - 8 * (i % 4));
 }
 
-function sha512(m) {
+function sha512(m, theoDoi) {
   const M = (1n << 64n) - 1n, d = dem(m, 128, 16), h = [...H512];
   const q = (x, n) => (x >> n | x << 64n - n) & M;
   for (let o = 0; o < d.length; o += 128) {
@@ -85,12 +85,14 @@ function sha512(m) {
         + (q(y, 19n) ^ q(y, 61n) ^ y >> 6n) & M);
     }
     let [a, b, c, e4, e, f, g, k] = h;
+    if (theoDoi) theoDoi([...h]);
     for (let i = 0; i < 80; i++) {
       const t1 = k + (q(e, 14n) ^ q(e, 18n) ^ q(e, 41n))
         + (e & f ^ (~e & M) & g) + K512[i] + w[i];
       const t2 = (q(a, 28n) ^ q(a, 34n) ^ q(a, 39n)) + (a & b ^ a & c ^ b & c);
       k = g; g = f; f = e; e = e4 + t1 & M;
       e4 = c; c = b; b = a; a = t1 + t2 & M;
+      if (theoDoi) theoDoi([a, b, c, e4, e, f, g, k]);
     }
     [a, b, c, e4, e, f, g, k].forEach((x, i) => { h[i] = h[i] + x & M; });
   }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Chữ ký số | Thí nghiệm Blockchain</title>
-<meta name="description" content="Nhân điểm trên đường cong thu nhỏ, ký và kiểm theo lược đồ Schnorr từng bước, và chữ ký Ed25519 thật.">
+<meta name="description" content="Nhân điểm trên đường cong thu nhỏ, ký và kiểm từng bước theo Schnorr hoặc ECDSA, và sáu lược đồ chữ ký thật của các nền tảng.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="chung.css">
@@ -9,6 +9,8 @@
 svg.dc{display:block;width:100%;max-width:520px;margin-inline:auto}.dc .luoi{stroke:var(--ke);stroke-width:1}.dc circle{fill:var(--mo)}.dc .di{fill:none;stroke:var(--cam);stroke-width:2.5}.dc .cu{opacity:.3}
 .dc .dau{fill:var(--cam);stroke:var(--mat);stroke-width:2}.dc text{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--mat);stroke-width:5px}.dc .tr{font-size:13px;font-weight:400;fill:var(--mo)}
 ol.buoc{list-style:none;margin:0 0 14px;padding:0}ol.buoc li{border-top:1px solid var(--ke);padding:10px 0}ol.buoc li:last-child{border-left:4px solid var(--cam);padding-left:12px}ol.buoc b{display:block}ol.buoc .ma{display:block}
+.cuonngang{overflow-x:auto}.ss{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}.ss td,.ss th{text-align:left;vertical-align:top;padding:8px;border-top:1px solid var(--ke)}.ss th{font-weight:400;color:var(--mo);border:0}
+#ld5{max-width:100%}.hang>#ve5ld{align-self:end;flex:1 1 300px;padding-bottom:10px}
 </style></head><body data-trang="chu-ky">
 <script src="chung.js"></script>
 <main><h1>Chữ ký số</h1>
@@ -22,24 +24,31 @@ ol.buoc{list-style:none;margin:0 0 14px;padding:0}ol.buoc li{border-top:1px soli
 <div class="hang"><button id="do">Ra đề mới</button><label>d là<input type="number" id="doan" min="1" max="30" disabled></label><button id="kiemdoan" disabled>Kiểm tra</button><button id="domay" disabled>Dò lần lượt</button></div>
 <p id="kqdoan" role="status"></p>
 <p>Với 31 phần tử, dò hết chỉ mất tối đa 30 bước. Nhóm của Ed25519 có khoảng 2<sup>252</sup> phần tử: ngay cả thuật toán tốt nhất đã biết cũng cần cỡ 2<sup>126</sup> phép cộng.</p></div></div></section>
-<section id="schnorr" data-the="Ký và kiểm từng bước"><h2>Ký và kiểm chữ ký từng bước</h2>
-<p>Chữ ký Schnorr trên cùng đường cong nhỏ. Các số ban đầu là ví dụ trong Chương 3; có thể đổi và tính lại bằng tay để đối chiếu.</p>
-<div class="hang"><label>Khóa bí mật d<input type="number" id="kd" min="1" max="30" value="7"></label><label>Nonce k<input type="number" id="kk" min="1" max="30" value="10"></label><label>Thông điệp m<input type="number" id="km" min="0" max="255" value="17"></label><button id="lai4">Làm lại</button></div>
+<section id="ky-kiem" data-the="Ký và kiểm từng bước"><h2>Ký và kiểm chữ ký từng bước</h2>
+<p>Hai lược đồ trên cùng đường cong nhỏ. Các số ban đầu là ví dụ trong Chương 3; có thể đổi và tính lại bằng tay để đối chiếu.</p>
+<div class="hang"><label>Lược đồ<select id="ld4"><option value="sch">Schnorr</option><option value="ec">ECDSA</option></select></label><label>Khóa bí mật d<input type="number" id="kd" min="1" max="30" value="7"></label><label>Nonce k<input type="number" id="kk" min="1" max="30" value="10"></label><label>Thông điệp m<input type="number" id="km" min="0" max="255" value="17"></label><button id="lai4">Làm lại</button></div>
 <div class="hai"><svg class="dc" id="dc2" viewBox="0 0 470 470" role="img" aria-label="Các điểm dùng trong chữ ký"></svg>
-<div><ol class="buoc" id="buoc4" aria-live="polite"></ol><div class="hang"><button class="chinh" id="tiep4">Bước tiếp theo</button><button id="doim" hidden>Sửa thông điệp</button><button id="lapk" hidden>Ký lần hai với cùng k</button></div></div></div></section>
-<section id="ed25519" data-the="Chữ ký Ed25519"><h2>Chữ ký Ed25519 thật</h2>
-<p>An ký một thông điệp bằng khóa 256 bit. Hãy sửa thông điệp người kiểm nhận được, lật một bit của chữ ký hoặc đưa nhầm khóa của Bình.</p>
+<div><ol class="buoc" id="buoc4" aria-live="polite"></ol><div class="hang"><button class="chinh" id="tiep4">Bước tiếp theo</button><button id="doim" hidden>Sửa thông điệp</button><button id="lapk" hidden>Ký lần hai với cùng k</button><button id="dois" hidden>Thay s bằng 31 − s</button></div></div></div></section>
+<section id="chu-ky-that" data-the="Chữ ký thật"><h2>Ký bằng lược đồ của các nền tảng</h2>
+<div class="hang"><label>Lược đồ chữ ký<select id="ld5"></select></label><span id="ve5ld"></span></div>
+<p>An ký một thông điệp, người kiểm nhận thông điệp và chữ ký. Hãy sửa thông điệp người kiểm nhận được, lật một bit của chữ ký hoặc đưa nhầm khóa của Bình.</p>
 <div class="hai"><div class="mat"><h3>Phía An</h3><div class="hang"><label class="rong">Thông điệp cần ký<input id="ky" value="An trả Bình 70" maxlength="80"></label><button class="chinh" id="nutky">Ký</button></div>
-<p>Chữ ký gồm hai phần, mỗi phần 32 byte.</p><p class="ma" id="ckR"></p><p class="ma" id="ckS"></p></div>
+<p id="cockk"></p><p class="ma" id="ckR"></p><p class="ma" id="ckS"></p><p class="ma" id="pk5"></p></div>
 <div class="mat"><h3>Phía người kiểm</h3><div class="hang"><label class="rong">Thông điệp nhận được<input id="nhan" maxlength="80"></label><label>Khóa công khai<select id="khoa"><option value="0">của An</option><option value="1">của Bình</option></select></label></div>
 <div class="hang"><button id="latck">Lật một bit của chữ ký</button><button id="phuchoi">Khôi phục như lúc ký</button></div></div></div>
 <div class="kq" id="kq5" role="status"></div><p id="gt5"></p>
-<div class="ba"><div><h3>R trong chữ ký</h3><div class="bit" id="b5"></div></div><div><h3>S·B − h·A tính lại</h3><div class="bit" id="b6"></div></div><div><h3>Các bit khác nhau</h3><div class="bit" id="b7"></div></div></div></section></main>
-<script src="minichain.js"></script><script src="mat-ma.js"></script>
+<div class="ba"><div><h3 id="t5"></h3><div class="bit" id="b5"></div></div><div><h3 id="t6"></h3><div class="bit" id="b6"></div></div><div><h3>Các bit khác nhau</h3><div class="bit" id="b7"></div></div></div></section>
+<section id="so-sanh" data-the="So sánh lược đồ"><h2>Sáu lược đồ, kích thước và bài toán khó</h2>
+<p>Kích thước đo trên khóa và chữ ký tạo tại chỗ. ECDSA ở đây viết r và s liền nhau. Bitcoin và Fabric dùng mã hóa DER nên dài thêm vài byte, còn Ethereum thêm một byte để khôi phục khóa công khai.</p>
+<div class="cuonngang"><table class="ss"><thead><tr><th>Lược đồ</th><th>Nơi dùng</th><th>Hàm băm</th><th>Khóa công khai</th><th>Chữ ký</th><th>Bài toán khó</th><th>Trước máy tính lượng tử</th></tr></thead><tbody id="bang7"></tbody></table></div>
+<p style="margin-top:16px">Thuật toán Shor giải được logarit rời rạc trên một máy tính lượng tử đủ lớn. Lamport chỉ dựa vào hàm băm nên không chịu tấn công này, đổi lại chữ ký dài gấp 128 lần và mỗi khóa chỉ ký được một thông điệp (Chương 15).</p></section></main>
+<script src="minichain.js"></script><script src="mat-ma.js"></script><script src="tu-bip39.js"></script><script src="vi.js"></script><script src="ky-nhieu.js"></script>
 <script>
 {
-const { $, lap, dung, veBit, tuTu, xor } = UI, { khacBit, NHO, kyNho, kiemNho, timKhoa } = MatMa;
+const { $, vn, lap, dung, veBit, tuTu, xor } = UI, { khacBit, NHO, kyNho, kiemNho, timKhoa, kyEcNho, kiemEcNho, timKhoaEc } = MatMa, { DS } = KyNhieu;
 const diem = q => q ? `(${q.join(", ")})` : "điểm vô cực";
+const cu = { "#schnorr": "#ky-kiem", "#ed25519": "#chu-ky-that" }[location.hash];     // tên thẻ trước đây
+if (cu) history.replaceState(null, "", cu);
 UI.taoThe(document.querySelector("main"));
 
 // --- đường cong thu nhỏ ---
@@ -86,8 +95,41 @@ $("domay").onclick = () => { let k = 0; lap("di", 260, () => {
 // --- ký và kiểm từng bước ---
 let b4 = 0, phu = null;
 const docSo = (i, a, b) => { const v = Math.min(b, Math.max(a, Math.floor(Number($(i).value) || 0))); return v; };
+function buocEc(d, k, m) {                  // các bước của ECDSA thu nhỏ
+  const c = kyEcNho(d, k, m);
+  if (!c) return [["Chọn k khác", `r = 0 hoặc s = 0 với k = ${k}`, "ECDSA yêu cầu cả r và s khác 0, nên người ký phải chọn một nonce khác.", { Q: NHO.nhan(d), R: NHO.nhan(k) }]];
+  const v = kiemEcNho(c.Q, m, c.r, c.s), ds = [
+    ["1. Tạo khóa", `Q = ${d}G = ${diem(c.Q)}`, "d giữ bí mật, Q được công bố.", { G: NHO.G, Q: c.Q }],
+    ["2. Chọn nonce k", `R = ${k}G = ${diem(c.R)}   r = ${c.R[0]} mod 31 = ${c.r}`, "k bí mật và chỉ dùng một lần. Chữ ký chỉ giữ hoành độ của R, rút gọn theo mô-đun 31.", { Q: c.Q, R: c.R }],
+    ["3. Lấy z từ thông điệp", `z = ${m}`, "Với chữ ký thật, z là mã băm của thông điệp. Ví dụ nhỏ dùng thẳng thông điệp.", { Q: c.Q, R: c.R }],
+    ["4. Tính s", `s = k⁻¹(z + r·d) = ${k}⁻¹·(${m} + ${c.r}·${d}) ≡ ${c.s} (mod 31)`, `Chữ ký là cặp r = ${c.r}, s = ${c.s}. Phép ký cần nghịch đảo của k, còn Schnorr chỉ cần cộng và nhân.`, { Q: c.Q, R: c.R }],
+    ["5. Người kiểm tính lại hoành độ", `w = s⁻¹ = ${v.w}   u₁ = z·w ≡ ${v.u1}, u₂ = r·w ≡ ${v.u2}   X = u₁G + u₂Q = ${diem(v.A)} + ${diem(v.B)} = ${diem(v.X)}`, `Hoành độ của X rút gọn theo mô-đun 31 bằng ${v.X[0] % 31}, trùng với r nên chữ ký hợp lệ.`, { Q: c.Q, "u₁G": v.A, "u₂Q": v.B, "X = R": v.X }],
+  ].slice(0, b4 + 1);
+  if (phu === "m") {
+    const m2 = (m + 1) % 256, w = kiemEcNho(c.Q, m2, c.r, c.s);
+    ds.push([`Sửa thông điệp thành ${m2}, giữ nguyên chữ ký`, `u₁ = ${w.u1}, u₂ = ${w.u2}   X = ${diem(w.X)}`, w.dung ? "Hoành độ tình cờ trùng r nên chữ ký vẫn qua. Với nhóm 256 bit, xác suất này không đáng kể." : `Hoành độ của X không cho lại r = ${c.r}. Chữ ký bị từ chối.`, { Q: c.Q, R: c.R, X: w.X }]);
+  }
+  if (phu === "k") {
+    let m2 = m % 31 === 5 ? 6 : 5, c2;
+    while (m2 % 31 === m % 31 || !(c2 = kyEcNho(d, k, m2))) m2++;
+    const t = timKhoaEc(m, c.s, m2, c2.s, c.r);
+    ds.push([`Ký thêm z = ${m2} với cùng k = ${k}`, `s₁ = ${c.s}, s₂ = ${c2.s}   k = (z₁ − z₂)/(s₁ − s₂) ≡ ${t.k} (mod 31)   d = (s₁k − z₁)/r ≡ ${t.d} (mod 31)`, "Hai chữ ký có cùng r nên người quan sát tính được k, từ đó tính ra khóa bí mật.", { Q: c.Q, R: c.R }]);
+  }
+  if (phu === "s") {
+    const w = kiemEcNho(c.Q, m, c.r, 31 - c.s);
+    ds.push([`Thay s bằng 31 − s = ${31 - c.s}`, `X = ${diem(w.X)}`, "X là điểm đối của R, cùng hoành độ nên phép kiểm vẫn đạt. Người thứ ba tạo được chữ ký thứ hai mà không cần d. Bitcoin, Ethereum và Fabric chỉ nhận s thấp để chặn việc này.", { Q: c.Q, R: c.R, X: w.X }]);
+  }
+  return ds;
+}
 function ve4() {
-  const d = docSo("kd", 1, 30), k = docSo("kk", 1, 30), m = docSo("km", 0, 255), c = kyNho(d, k, m), v = kiemNho(c.Q, m, c.R, c.s);
+  const lEc = $("ld4").value === "ec";
+  const ds = (lEc ? buocEc : buocSch)(docSo("kd", 1, 30), docSo("kk", 1, 30), docSo("km", 0, 255)), hong = lEc && ds[0][0] === "Chọn k khác";
+  $("buoc4").innerHTML = ds.map(x => `<li><b>${x[0]}</b><span class="ma">${x[1].replace(/ {3}/g, "<br>")}</span>${x[2]}</li>`).join("");
+  veDc("dc2", ds[ds.length - 1][3]);
+  $("tiep4").hidden = b4 >= 4 || hong; $("doim").hidden = $("lapk").hidden = b4 < 4 || hong; $("dois").hidden = b4 < 4 || hong || !lEc;
+}
+function buocSch(d, k, m) {
+  const c = kyNho(d, k, m), v = kiemNho(c.Q, m, c.R, c.s);
   const eQ = NHO.nhan(c.e, c.Q), ds = [
     ["1. Tạo khóa", `Q = ${d}G = ${diem(c.Q)}`, "d giữ bí mật, Q được công bố.", { G: NHO.G, Q: c.Q }],
     ["2. Chọn nonce k", `R = ${k}G = ${diem(c.R)}`, "k bí mật và chỉ dùng một lần. R là nửa đầu của chữ ký.", { Q: c.Q, R: c.R }],
@@ -104,36 +146,45 @@ function ve4() {
     while ((c2 = kyNho(d, k, m2)).e === c.e) m2++;
     ds.push([`Ký thêm m = ${m2} với cùng k = ${k}`, `e₁ = ${c.e}, s₁ = ${c.s}   e₂ = ${c2.e}, s₂ = ${c2.s}   d = (s₁ − s₂)/(e₁ − e₂) ≡ ${timKhoa(c, c2)} (mod 31)`, "Hai chữ ký có cùng R. Người quan sát trừ hai phương trình để khử k và tính ra khóa bí mật. Vì vậy mỗi nonce chỉ được dùng một lần.", { Q: c.Q, R: c.R }]);
   }
-  $("buoc4").innerHTML = ds.map(x => `<li><b>${x[0]}</b><span class="ma">${x[1].replace(/ {3}/g, "<br>")}</span>${x[2]}</li>`).join("");
-  veDc("dc2", ds[ds.length - 1][3]);
-  $("tiep4").hidden = b4 >= 4; $("doim").hidden = $("lapk").hidden = b4 < 4;
+  return ds;
 }
 $("tiep4").onclick = () => { b4++; ve4(); };
 $("doim").onclick = () => { phu = "m"; ve4(); };
 $("lapk").onclick = () => { phu = "k"; ve4(); };
+$("dois").onclick = () => { phu = "s"; ve4(); };
+$("ld4").onchange = () => { phu = null; ve4(); };
 $("lai4").onclick = () => { b4 = 0; phu = null; for (const [i, v] of [["kd", 7], ["kk", 10], ["km", 17]]) $(i).value = v; ve4(); };
 for (const i of ["kd", "kk", "km"]) { $(i).oninput = () => { phu = null; ve4(); }; $(i).onchange = () => { $(i).value = docSo(i, $(i).min | 0, $(i).max | 0); ve4(); }; }
 
-// --- Ed25519 ---
-const AI = [new Khoa("An"), new Khoa("Bình")];
-let ckGoc, ck5, daKy;
-function ky5() { daKy = $("ky").value; ckGoc = kyEd(AI[0].hat, chu(daKy)); phucHoi(); }
+// --- chữ ký thật ---
+const HAT = ["An", "Bình"].map(t => new Khoa(t).hatGiong), KHOA = {};
+const khoaCua = i => KHOA[i] = KHOA[i] || HAT.map(h => DS[i].khoa(h));     // chỉ tạo khi cần
+let ckGoc, ck5, daKy, L = "ed25519";
+$("ld5").innerHTML = Object.entries(DS).map(([i, x]) => `<option value="${i}">${x.noi.startsWith("Chưa") ? "" : x.noi + ": "}${x.ten}</option>`).join("");
+$("ld5").onchange = () => { L = $("ld5").value; ky5(); };
+function ky5() { daKy = $("ky").value; ckGoc = DS[L].ky(khoaCua(L)[0], chu(daKy)); phucHoi(); }
 function phucHoi() { ck5 = ckGoc.slice(); $("nhan").value = daKy; $("khoa").value = "0"; ve5(); }
 function ve5() {
-  const m = chu($("nhan").value), R = ck5.subarray(0, 32), r = tinhLaiR(AI[$("khoa").value].congKhai, m, ck5), a = tuTu(R), b = r ? tuTu(r) : new Array(8).fill(0);
+  const x5 = DS[L], pk = khoaCua(L)[$("khoa").value].pk, m = chu($("nhan").value), [R, r] = x5.tinh(pk, m, ck5), a = tuTu(R), b = r ? tuTu(r) : new Array(8).fill(0);
   const dung = !!r && hex(r) === hex(R), sai = [];
   if ($("nhan").value !== daKy) sai.push("thông điệp nhận được khác thông điệp An đã ký");
   if (hex(ck5) !== hex(ckGoc)) sai.push("chữ ký đã bị sửa");
   if ($("khoa").value !== "0") sai.push("khóa công khai không phải của An");
-  $("ckR").textContent = "R = " + hex(R); $("ckS").textContent = "S = " + hex(ck5.subarray(32));
+  const lam = L === "lamport";
+  $("ve5ld").textContent = `Băm bằng ${x5.bam}. Dựa trên bài toán ${x5.toan}.` + (lam ? " Mỗi khóa chỉ ký một thông điệp." : "");
+  $("cockk").textContent = lam ? "Chữ ký gồm 256 giá trị 32 byte, mỗi bit của mã băm mở một giá trị. Hai giá trị đầu:" : "Chữ ký gồm hai phần, mỗi phần 32 byte.";
+  ["ckR", "ckS"].forEach((i, j) => { const [t, tu, den] = x5.phan[j]; $(i).textContent = `${t} = ${hex(ck5.subarray(tu, den))}`; });
+  $("pk5").textContent = `Khóa công khai của ${$("khoa").value === "0" ? "An" : "Bình"}, ${vn(pk.length)} byte: ${hex(pk.subarray(0, 33))}${pk.length > 33 ? "…" : ""}`;
+  $("t5").textContent = x5.nhan[0]; $("t6").textContent = x5.nhan[1];
   veBit("b5", a); veBit("b6", b); veBit("b7", xor(a, b), "k");
   $("kq5").className = "kq" + (dung ? "" : " sai"); $("kq5").textContent = dung ? "Chữ ký hợp lệ" : "Chữ ký bị từ chối";
   $("gt5").textContent = dung ? "Hai dãy 256 bit trùng nhau từng bit. Người kiểm chỉ dùng thông điệp, chữ ký và khóa công khai của An."
-    : r ? `Hai dãy khác nhau ${khacBit(a, b)} bit vì ${sai.join("; ")}. Phép kiểm chỉ cho biết đúng hay sai, không chỉ ra phần nào bị sửa.` : "S nằm ngoài khoảng cho phép nên bị loại trước khi tính.";
+    : r ? `Hai dãy khác nhau ${khacBit(a, b)} bit vì ${sai.join("; ")}. Phép kiểm chỉ cho biết đúng hay sai, không chỉ ra phần nào bị sửa.` : x5.ngoai + ". Chữ ký bị loại.";
 }
 $("nutky").onclick = ky5; $("phuchoi").onclick = phucHoi; $("nhan").oninput = $("khoa").onchange = ve5;
-$("latck").onclick = () => { const i = Math.floor(Math.random() * 500); ck5[i >> 3] ^= 1 << i % 8; ve5(); };
+$("latck").onclick = () => { const i = Math.floor(Math.random() * ck5.length * 8); ck5[i >> 3] ^= 1 << i % 8; ve5(); };
 
+$("bang7").innerHTML = Object.entries(DS).map(([i, x]) => { const k = khoaCua(i)[0]; return `<tr><td>${x.ten}</td><td>${x.noi}</td><td>${x.bam}</td><td>${vn(k.pk.length)} byte</td><td>${vn(x.ky(k, chu("An trả Bình 70")).length)} byte</td><td>${x.toan[0].toUpperCase() + x.toan.slice(1)}</td><td>${x.luongTu ? "Không bị thuật toán Shor phá" : "Bị thuật toán Shor phá"}</td></tr>`; }).join("");
 nhanD(); ve3(7); ve4(); ky5();
 }
 </script></body></html>

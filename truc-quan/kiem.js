@@ -61,6 +61,55 @@ can(kiemEd(an.congKhai, chu("a"), ck) && !kiemEd(an.congKhai, chu("a"), xau)
   && !kiemEd(binh.congKhai, chu("a"), ck), "Ed25519");
 console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
 
+// chín hàm băm: so với thư viện của Node, ch02/ham_bam.py và véc-tơ thử của BLAKE3
+{
+  const BN = require("./bam-nhieu.js"), hb = doc("ch02/ket-qua/ham_bam.txt"), { keccak256 } = require("./vi.js");
+  const node = { sha256: "sha256", sha3: "sha3-256", sha512: "sha512", ripemd: "ripemd160", sha1: "sha1", md5: "md5" };
+  for (const n of [0, 1, 55, 56, 64, 111, 112, 135, 136, 137, 300]) {
+    const m = Uint8Array.from({ length: n }, (_, i) => i * 7 + n);
+    for (const [t, ten] of Object.entries(node)) can(hex(BN.bam(t, m)) === crypto.createHash(ten).update(m).digest("hex"), t + " " + n);
+    can(hex(BN.bam("keccak", m)) === hex(keccak256(m)), "Keccak " + n);
+  }
+  for (const [t, d] of [["sha256d", "4f8b42c2"], ["keccak", "4e03657a"]]) can(hb.includes("abc  -> " + hex(BN.bam(t, chu("abc")))) && hex(BN.bam(t, chu("abc"))).startsWith(d), t);
+  // tệp test_vectors.json của BLAKE3: đầu vào là 0, 1, …, 250, 0, …
+  for (const [n, d] of [[0, "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"], [1, "2d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213"], [1024, "42214739f095a406f3fc83deb889744ac00df831c10daa55189b5d121c855af7"]])
+    can(hex(BN.bam("blake3", Uint8Array.from({ length: n }, (_, i) => i % 251))) === d, "BLAKE3 " + n);
+  for (const [t, x] of Object.entries(BN.DS)) {
+    const v = BN.vet(t, chu("abc")), hai = t === "sha256d" ? 2 : 1;
+    can(v.length === x.vong + hai + 1 && v[v.length - 1].length * 32 === x.ra, "vết " + t + " " + v.length);
+  }
+  const [a, b] = BN.VA_CHAM.map(x => Uint8Array.from(Buffer.from(x, "hex")));
+  can(a.length === 128 && khacBit(a, b) === 6 && hex(BN.bam("md5", a)) === hex(BN.bam("md5", b)) && hex(sha256(a)) !== hex(sha256(b)), "va chạm MD5");
+}
+// sáu lược đồ chữ ký: so với kết quả Python và phép kiểm của Node
+{
+  const K = require("./ky-nhieu.js"), V = require("./vi.js"), mm = require("./mat-ma.js"), kq = doc("ch03/ket-qua/ecdsa_that.txt"), nho = doc("ch03/ket-qua/ecdsa_nho.txt");
+  const b32 = V.b32, dn = x => BigInt("0x" + x);
+  const ck1 = K.ecdsaKy(V.P256, dn("C9AFA9D845BA75166B5C215767B1D6934E50C3DB36E89B127B8A622B120F6721"), sha256(chu("sample")));
+  const s1 = dn(hex(ck1.subarray(32)));
+  can(kq.includes("r = " + hex(ck1.subarray(0, 32))) && kq.includes("s = " + hex(b32(V.P256.n - s1))), "RFC 6979");
+  const ck2 = K.ecdsaKy(V.K1, dn("46".repeat(32)), Uint8Array.from(Buffer.from("daf5a779ae972f972197303d7b574746c7ef83eadac0f2791ad23db92e4c8e53", "hex")));
+  can(kq.includes("r = " + hex(ck2.subarray(0, 32))) && kq.includes("s = " + hex(ck2.subarray(32))), "EIP-155");
+  can(hex(K.schnorrKy(3n, new Uint8Array(32))) === "e907831f80848d1069a5371b402410364bdf1c5f8307b0084c55f1ce2dca821525f66a4a85ea8b71e482a74f382d2ce5ebeee8fdb2172f477df4900d310536c0", "BIP-340");
+  const m = chu("An trả Bình 70"), m2 = chu("An trả Bình 71"), der = { btc: "3036301006072a8648ce3d020106052b8104000a032200", p256: "3039301306072a8648ce3d020106082a8648ce3d030107032200", ed25519: "302a300506032b6570032100" };
+  for (const [t, L] of Object.entries(K.DS)) {
+    const [k1, k2] = ["An", "Bình"].map(x => L.khoa(sha256(chu("giao trinh:" + x)))), ck = L.ky(k1, m);
+    const ok = (pk, mm2, c) => { const [a, b] = L.tinh(pk, mm2, c); return !!b && hex(a) === hex(b); };
+    can(ok(k1.pk, m, ck) && !ok(k1.pk, m2, ck) && !ok(k2.pk, m, ck), "kiểm " + t);
+    for (let i = 3; i < ck.length * 8; i += t === "lamport" ? 997 : 37) { const x = ck.slice(); x[i >> 3] ^= 1 << i % 8; can(!ok(k1.pk, m, x), `lật bit ${i} ${t}`); }
+    if (der[t]) {
+      const key = crypto.createPublicKey({ key: Buffer.from(der[t] + hex(k1.pk), "hex"), format: "der", type: "spki" });
+      can(crypto.verify(t === "ed25519" ? null : "sha256", t === "btc" ? sha256(m) : m, { key, dsaEncoding: "ieee-p1363" }, ck), "Node kiểm " + t);
+    }
+  }
+  const lk = K.DS.lamport.khoa(chu("hat giong cua An"));
+  can(K.DS.lamport.ky(lk, m).length === 8192 && lk.pk.length === 16384, "cỡ Lamport");
+  const e = mm.kyEcNho(7, 10, 17), v = mm.kiemEcNho(e.Q, 17, e.r, e.s), e2 = mm.kyEcNho(7, 10, 5), tk = mm.timKhoaEc(17, e.s, 5, e2.s, e.r);
+  can(nho.includes(`R=(${e.R.join(", ")})  chữ ký r=${e.r} s=${e.s} `) && nho.includes(`w=${v.w} u1=${v.u1} u2=${v.u2}  u1G=(${v.A.join(", ")}) u2Q=(${v.B.join(", ")}) tổng=(${v.X.join(", ")}) -> True`)
+    && !mm.kiemEcNho(e.Q, 18, e.r, e.s).dung && mm.kiemEcNho(e.Q, 17, e.r, 31 - e.s).dung && nho.includes(`là (${e2.r}, ${e2.s}); suy ra (k, d) = (${tk.k}, ${tk.d})`), "ECDSA thu nhỏ");
+}
+console.log("chín hàm băm và sáu lược đồ chữ ký: khớp thư viện, véc-tơ thử và Chương 2, 3");
+
 // cây Merkle, đồng thuận ba pha và sàn tự động: so với kết quả của Chương 2, 7 và 12
 const Mk = require("./merkle.js"), DT = require("./dong-thuan.js"), San = require("./san.js");
 {

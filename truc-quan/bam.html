@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Mã băm | Thí nghiệm Blockchain</title>
-<meta name="description" content="Quan sát SHA-256 qua 64 vòng, hiệu ứng thác lũ và việc tìm mã băm bắt đầu bằng nhiều bit 0.">
+<meta name="description" content="Chọn một trong chín hàm băm, quan sát trạng thái qua từng vòng, hiệu ứng thác lũ, việc tìm bit 0 ở đầu và một va chạm của MD5.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="chung.css">
@@ -10,56 +10,76 @@
 .truc{display:flex;justify-content:space-between;font-size:14px;color:var(--mo);margin-top:4px}
 #cot2{height:220px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{text-align:right;padding:5px 8px;border-top:1px solid var(--ke)}th{font-weight:400;color:var(--mo);border:0}
+.chonham{border-bottom:1px solid var(--ke);padding-bottom:16px;margin-bottom:8px}.chonham>span{align-self:end;padding-bottom:10px;flex:1 1 300px;color:var(--mo)}.chonham select{min-width:220px}
+body:has(#va-cham:not([hidden])) .chonham{display:none}
+.cuonngang{overflow-x:auto}.ss{min-width:860px}.ss td,.ss th{text-align:left;vertical-align:top;padding:8px}.ss td:nth-child(2){width:36%}.ss td:nth-child(1){white-space:nowrap}.ss .hong{color:var(--camchu);font-weight:700}mark{background:var(--cam);color:#111}
+#lichsu td:first-child,#tim-bit-0 th:first-child{text-align:left}
 </style></head><body data-trang="bam">
 <script src="chung.js"></script>
 <main><h1>Mã băm</h1>
-<p class="dan">SHA-256 biến một thông điệp bất kỳ thành 256 bit. Lý thuyết ở Chương 2.</p>
+<p class="dan">Hàm băm biến một thông điệp bất kỳ thành một dãy bit có độ dài cố định. Lý thuyết ở Chương 2.</p>
+<div class="hang chonham"><label>Hàm băm<select id="ham"></select></label><span id="veham"></span></div>
 <section id="thac-lu" data-the="Đổi một ký tự"><h2>Đổi một ký tự, khoảng nửa mã băm đổi theo</h2>
-<p>Sửa một trong hai thông điệp, sau đó cho SHA-256 chạy qua 64 vòng. Mỗi ô là một bit, ô đậm là 1. Mỗi hàng là một trong tám từ 32 bit của trạng thái.</p>
+<p>Sửa một trong hai thông điệp, sau đó cho hàm băm chạy qua từng vòng. Mỗi ô là một bit, ô đậm là 1. <span id="mota1"></span></p>
 <div class="hang"><label class="rong">Thông điệp 1<input id="m1" value="An trả Bình 70" maxlength="50"></label><label class="rong">Thông điệp 2<input id="m2" value="An trả Bình 71" maxlength="50"></label><button id="lat">Lật một bit ngẫu nhiên</button></div>
-<div class="hang"><button class="chinh" id="chay1">Chạy 64 vòng</button><label class="rong"><span id="nhanvong"></span><input type="range" id="vong" min="0" max="65" value="65"></label></div>
+<div class="hang"><button class="chinh" id="chay1">Chạy từng vòng</button><label class="rong"><span id="nhanvong"></span><input type="range" id="vong" min="0" max="65" value="65"></label></div>
 <div class="ba"><div><h3>Thông điệp 1</h3><div class="bit" id="b1"></div></div><div><h3>Thông điệp 2</h3><div class="bit" id="b2"></div></div><div><h3>Các bit khác nhau</h3><div class="bit" id="b3"></div></div></div>
 <div class="hai" style="margin-top:20px"><div><div class="so" id="sokhac"></div><p id="loi1" role="status"></p><div class="ma" id="h1"></div><div class="ma" id="h2"></div></div>
-<div><h3>Số bit khác nhau sau từng vòng</h3><div class="cot" id="cot1"></div><div class="truc"><span>ban đầu</span><span>vòng 32</span><span>mã băm</span></div></div></div>
+<div><h3>Số bit khác nhau sau từng vòng</h3><div class="cot" id="cot1"></div><div class="truc"><span>ban đầu</span><span>mã băm</span></div></div></div>
 </section>
-<section id="thong-ke" data-the="Lặp lại nhiều lần"><h2>Lặp lại 2000 lần, trung bình 128 bit đổi</h2><p>Mỗi lần thử lật một bit của một thông điệp ngẫu nhiên và đếm số bit đầu ra bị đổi. Nếu mỗi bit đổi độc lập với xác suất 1/2, các lần thử tụ quanh 128 theo hình chuông.</p>
-<div class="hang"><button id="chay2">Thử 2000 lần</button><span id="tk"></span></div><div class="mat"><div class="cot" id="cot2"></div><div class="truc"><span>96 bit</span><span>128</span><span>160 bit</span></div></div></section>
+<section id="thong-ke" data-the="Lặp lại nhiều lần"><h2 id="td2"></h2><p>Mỗi lần thử lật một bit của một thông điệp ngẫu nhiên và đếm số bit đầu ra bị đổi. Nếu mỗi bit đổi độc lập với xác suất 1/2, các lần thử tụ quanh một nửa số bit đầu ra theo hình chuông.</p>
+<div class="hang"><button id="chay2">Thử 2000 lần</button><span id="tk"></span></div><div class="mat"><div class="cot" id="cot2"></div><div class="truc" id="truc2"></div></div></section>
 <section id="tim-bit-0" data-the="Tìm bit 0 ở đầu"><h2>Tìm mã băm bắt đầu bằng nhiều bit 0</h2>
 <p>Không có công thức nào cho biết trước số cần thêm vào thông điệp, nên chỉ có cách thử lần lượt. Thêm một bit 0 thì số lần thử trung bình tăng gấp đôi. Bằng chứng công việc dựa trên tính chất này.</p>
 <div class="hang"><label class="rong"><span id="nhanbit"></span><input type="range" id="sobit" min="4" max="18" value="10"></label><button class="chinh" id="dao">Bắt đầu tìm</button></div>
-<div class="hai"><div><div class="so" id="solan">0 <small>lần thử</small></div><p>256 bit của lần thử gần nhất:</p><div class="bit tho" id="b4"></div><p class="ma" id="thu" style="margin-top:8px"></p></div>
-<div><table><thead><tr><th>Số bit 0</th><th>Lần thử</th><th>Trung bình lý thuyết</th></tr></thead><tbody id="lichsu"></tbody></table></div></div></section></main>
-<script src="minichain.js"></script><script src="mat-ma.js"></script>
+<div class="hai"><div><div class="so" id="solan">0 <small>lần thử</small></div><p>Mã băm của lần thử gần nhất:</p><div class="bit tho" id="b4"></div><p class="ma" id="thu" style="margin-top:8px"></p></div>
+<div><table><thead><tr><th>Hàm băm</th><th>Số bit 0</th><th>Lần thử</th><th>Trung bình lý thuyết</th></tr></thead><tbody id="lichsu"></tbody></table></div></div></section>
+<section id="so-sanh" data-the="So sánh chín hàm"><h2>Cùng một thông điệp qua chín hàm băm</h2>
+<p>Đổi thông điệp để xem mọi mã băm đổi theo. Bấm tên một hàm để dùng hàm đó ở các thẻ khác.</p>
+<div class="hang"><label class="rong">Thông điệp<input id="m5" value="An trả Bình 70" maxlength="200"></label></div>
+<div class="cuonngang"><table class="ss"><thead><tr><th>Hàm băm</th><th>Mã băm</th><th>Số bit</th><th>Nơi dùng</th><th>Độ an toàn</th></tr></thead><tbody id="bangss"></tbody></table></div></section>
+<section id="va-cham" data-the="Va chạm của MD5"><h2>Hai thông điệp khác nhau có cùng mã MD5</h2>
+<p>Hai thông điệp sau dài 128 byte và khác nhau sáu bit, nằm ở các byte tô màu. Trang tính lại mã băm của cả hai bằng hàm chọn ở các nút dưới đây. Với MD5 hai mã trùng nhau, nên một cam kết hay chữ ký dựa trên MD5 không phân biệt được hai thông điệp.</p>
+<div class="hang" id="nut6"></div>
+<div class="hai"><div class="mat"><h3>Thông điệp 1</h3><p class="ma" id="vc1"></p><h3>Mã băm</h3><p class="ma" id="vh1"></p></div><div class="mat"><h3>Thông điệp 2</h3><p class="ma" id="vc2"></p><h3>Mã băm</h3><p class="ma" id="vh2"></p></div></div>
+<div class="kq" id="kq6" role="status"></div><p>Va chạm này được dựng riêng cho cấu trúc của MD5. Các hàm khác cho hai mã khác nhau, kể cả SHA-1, hàm có những cặp va chạm khác đã được công bố.</p></section></main>
+<script src="minichain.js"></script><script src="mat-ma.js"></script><script src="tu-bip39.js"></script><script src="vi.js"></script><script src="bam-nhieu.js"></script>
 <script>
 {
-const { $, vn, lap, dung, dongHo, veBit, tuTu, xor } = UI, { vongSha, khacBit } = MatMa;
+const { $, vn, lap, dung, dongHo, veBit, tuTu, xor } = UI, { khacBit } = MatMa, { DS, bam, vet, VA_CHAM } = BamNhieu;
 UI.taoThe(document.querySelector("main"));
+let H = "sha256";                           // hàm đang chọn, dùng chung cho mọi thẻ
+const rong = t => t.length >= 16 && H !== "ripemd" && H !== "blake3" ? 64 : 32;
+$("ham").innerHTML = Object.entries(DS).map(([i, x]) => `<option value="${i}">${x.ten}${x.hong ? " (đã bị phá)" : ""}</option>`).join("");
 
 // --- thác lũ ---
 let v1, v2, khac;
-function tinh1() {
+function tinh1(cuoi) {
   dung("vong");
-  const a = chu($("m1").value), b = chu($("m2").value), dai = Math.max(a.length, b.length) > 55;
+  const a = chu($("m1").value), b = chu($("m2").value), { toiDa, ten } = DS[H], dai = Math.max(a.length, b.length) > toiDa;
   $("chay1").disabled = $("vong").disabled = dai;
-  if (dai) { $("loi1").textContent = "Thông điệp dài quá 55 byte cần nhiều hơn một khối SHA-256. Hãy rút ngắn để xem từng vòng."; return; }
-  v1 = vongSha(a); v2 = vongSha(b); khac = v1.map((x, i) => khacBit(x, v2[i]));
-  $("h1").textContent = hex(sha256(a)); $("h2").textContent = hex(sha256(b));
+  if (dai) { $("loi1").textContent = `Thông điệp dài quá ${toiDa} byte cần nhiều hơn một khối ${ten}. Hãy rút ngắn để xem từng vòng.`; return; }
+  v1 = vet(H, a); v2 = vet(H, b); khac = v1.map((x, i) => khacBit(x, v2[i]));
+  $("h1").textContent = hex(bam(H, a)); $("h2").textContent = hex(bam(H, b));
+  $("vong").max = v1.length - 1; if (cuoi) $("vong").value = v1.length - 1;
   const dau = khac.findIndex(x => x), vao = a.length === b.length ? a.reduce((s, x, i) => s + MatMa.demBit(x ^ b[i]), 0) : 0;
+  const rongLan = khac.findIndex((x, i) => x > 0.4 * 32 * v1[i].length);
   $("loi1").textContent = dau < 0 ? "Hai thông điệp giống nhau nên mọi trạng thái trùng nhau."
-    : (vao ? `Hai thông điệp khác nhau ${vao} bit. ` : "Hai thông điệp dài khác nhau. ") + `Khác biệt đi vào trạng thái ở vòng ${dau} và lan ra cả tám từ sau vài vòng.`;
-  $("cot1").innerHTML = khac.map(x => `<i style="height:${x / 1.6}%"></i>`).join("");
+    : (vao ? `Hai thông điệp khác nhau ${vao} bit. ` : "Hai thông điệp dài khác nhau. ") + (dau ? `Khác biệt đi vào trạng thái ở vòng ${dau}` : "Khác biệt có ngay trong trạng thái ban đầu") + (rongLan < 0 ? "." : ` và vượt 40% số bit từ vòng ${rongLan}.`);
+  $("cot1").innerHTML = khac.map((x, i) => `<i style="height:${Math.min(100, 5 * x / v1[i].length)}%"></i>`).join("");
   veVong();
 }
 function veVong() {
-  const t = Number($("vong").value);
-  $("nhanvong").textContent = t === 0 ? "Trạng thái ban đầu" : t === 65 ? "Mã băm (cộng thêm trạng thái ban đầu)" : `Sau vòng ${t} trong 64 vòng`;
-  veBit("b1", v1[t]); veBit("b2", v2[t]); veBit("b3", xor(v1[t], v2[t]), "k");
-  $("sokhac").innerHTML = `${khac[t]} <small>trong 256 bit khác nhau</small>`;
+  const t = Number($("vong").value), n = v1.length - 1, hai = H === "sha256d", c = rong(v1[t]), r = hai && t > 64 ? t - 65 : t;
+  $("nhanvong").textContent = t === n ? "Mã băm" : (hai ? (t > 64 ? "lần băm 2, " : "lần băm 1, ") : "") + (r === 0 ? "trạng thái ban đầu" : `sau vòng ${r} trong ${hai ? 64 : DS[H].vong} vòng`);
+  $("nhanvong").textContent = $("nhanvong").textContent.replace(/^./, c => c.toUpperCase());
+  veBit("b1", v1[t], "m", c); veBit("b2", v2[t], "m", c); veBit("b3", xor(v1[t], v2[t]), "k", c);
+  $("sokhac").innerHTML = `${khac[t]} <small>trong ${32 * v1[t].length} bit khác nhau</small>`;
   [...$("cot1").children].forEach((x, i) => { x.className = i === t ? "ht" : ""; });
 }
-$("m1").oninput = $("m2").oninput = () => { $("vong").value = 65; tinh1(); };
+$("m1").oninput = $("m2").oninput = () => { tinh1(true); };
 $("vong").oninput = () => { dung("vong"); veVong(); };
-$("chay1").onclick = () => { $("vong").value = 0; veVong(); lap("vong", 110, () => { $("vong").value++; veVong(); return Number($("vong").value) < 65; }); };
+$("chay1").onclick = () => { $("vong").value = 0; veVong(); const n = v1.length - 1; lap("vong", Math.min(500, 7000 / n), () => { $("vong").value++; veVong(); return Number($("vong").value) < n; }); };
 $("lat").onclick = () => {                  // đổi bit thấp nhất của một chữ cái hay chữ số không dấu
   const s = $("m1").value, vt = [...s].map((c, i) => i).filter(i => /[A-Za-z0-9]/.test(s[i]) && /[A-Za-z0-9]/.test(String.fromCharCode(s.charCodeAt(i) ^ 1)));
   if (!vt.length) { $("loi1").textContent = "Thông điệp 1 cần có ít nhất một chữ cái không dấu hoặc chữ số."; return; }
@@ -68,14 +88,16 @@ $("lat").onclick = () => {                  // đổi bit thấp nhất của m�
   tinh1(); $("chay1").click();
 };
 function thongKe() {
-  const o = new Array(65).fill(0); let N = 0, tong = 0;
-  const veCot = () => { const c = Math.max(...o, 1); $("cot2").innerHTML = o.map((x, i) => `<i class="${i === 32 ? "ht" : ""}" style="height:${100 * x / c}%"></i>`).join(""); };
+  const f = m => bam(H, m), giua = DS[H].ra / 2, w = Math.round(2 * Math.sqrt(DS[H].ra)), o = new Array(2 * w + 1).fill(0); let N = 0, tong = 0;
+  const veCot = () => { const c = Math.max(...o, 1); $("cot2").innerHTML = o.map((x, i) => `<i class="${i === w ? "ht" : ""}" style="height:${100 * x / c}%"></i>`).join(""); };
+  $("td2").textContent = `Lặp lại 2000 lần với ${DS[H].ten}, trung bình ${giua} bit đổi`; $("tk").textContent = "";
+  $("truc2").innerHTML = `<span>${giua - w} bit</span><span>${giua}</span><span>${giua + w} bit</span>`;
   veCot(); return { them() {
     for (let i = 0; i < 40; i++) {
-      const m = crypto.getRandomValues(new Uint8Array(33)), k = m[32], a = tuTu(sha256(m.slice(0, 32)));
+      const m = crypto.getRandomValues(new Uint8Array(33)), k = m[32], a = tuTu(f(m.slice(0, 32)));
       m[k >> 3] ^= 1 << k % 8;
-      const x = khacBit(a, tuTu(sha256(m.slice(0, 32))));
-      N++; tong += x; o[Math.min(64, Math.max(0, x - 96))]++;
+      const x = khacBit(a, tuTu(f(m.slice(0, 32))));
+      N++; tong += x; o[Math.min(2 * w, Math.max(0, x - giua + w))]++;
     }
     veCot(); $("tk").textContent = `${vn(N)} lần, trung bình ${vn(tong / N)} bit đổi`;
     return N < 2000;
@@ -87,19 +109,19 @@ $("chay2").onclick = () => { const t = thongKe(); lap("tk", 40, t.them); };
 // --- tìm mã băm có n bit 0 ---
 const nhanBit = () => { const b = $("sobit").value; $("nhanbit").textContent = `Cần ${b} bit 0 ở đầu, trung bình ${vn(2 ** b)} lần thử`; };
 let goc2 = 0;
-function hien2(i, s, d) { $("solan").innerHTML = `${vn(i)} <small>lần thử</small>`; $("thu").textContent = `SHA-256("${s}") = ${hex(d)}`; veBit("b4", tuTu(d)); }
+function hien2(i, s, d) { $("solan").innerHTML = `${vn(i)} <small>lần thử</small>`; $("thu").textContent = `${DS[H].ten}("${s}") = ${hex(d)}`; veBit("b4", tuTu(d)); }
 $("sobit").oninput = () => { if (dongHo.dao) { dung("dao"); $("dao").textContent = "Bắt đầu tìm"; } nhanBit(); };
 $("dao").onclick = () => {
   if (dongHo.dao) { dung("dao"); $("dao").textContent = "Bắt đầu tìm"; return; }
   const b = Number($("sobit").value), moi = Math.max(1, Math.round(2 ** b / 120)); let i = 0;
   goc2++; $("dao").textContent = "Dừng";
   lap("dao", 40, () => {
-    let s, d;
-    for (let j = 0; j < moi; j++) {
-      s = `An trả Bình 70 #${goc2}-${i++}`; d = sha256(chu(s));
+    let s, d; const het = performance.now() + 30;      // không giữ trang quá lâu với hàm chậm
+    for (let j = 0; j < moi && (j === 0 || performance.now() < het); j++) {
+      s = `An trả Bình 70 #${goc2}-${i++}`; d = bam(H, chu(s));
       if ((d[0] << 24 | d[1] << 16 | d[2] << 8 | d[3]) >>> 32 - b === 0) {
         hien2(i, s, d); $("dao").textContent = "Tìm lần nữa";
-        $("lichsu").insertAdjacentHTML("afterbegin", `<tr><td>${b}</td><td>${vn(i)}</td><td>${vn(2 ** b)}</td></tr>`);
+        $("lichsu").insertAdjacentHTML("afterbegin", `<tr><td>${DS[H].ten}</td><td>${b}</td><td>${vn(i)}</td><td>${vn(2 ** b)}</td></tr>`);
         while ($("lichsu").children.length > 8) $("lichsu").lastChild.remove();
         return false;
       }
@@ -109,6 +131,34 @@ $("dao").onclick = () => {
 };
 
 
-tinh1(); thongKe(); nhanBit(); veBit("b4", new Array(8).fill(0));
+
+// --- so sánh và va chạm ---
+function bang5() {
+  const m = chu($("m5").value);
+  $("bangss").innerHTML = Object.entries(DS).map(([i, x]) => `<tr${i === H ? ' class="ht"' : ""}><td><button data-ham="${i}" aria-pressed="${i === H}">${x.ten}</button></td><td class="ma">${hex(bam(i, m))}</td><td>${x.ra}</td><td>${x.dung}</td><td${x.hong ? ' class="hong"' : ""}>${x.at}</td></tr>`).join("");
+}
+$("m5").oninput = bang5;
+$("bangss").onclick = e => { const i = e.target.dataset.ham; if (i) { doiHam(i); $("bangss").querySelector(`[data-ham=${i}]`).focus(); } };
+const VC = VA_CHAM.map(tuHex);
+VC.forEach((b, i) => { $("vc" + (i + 1)).innerHTML = [...b].map((x, j) => { const s = hex([x]); return x !== VC[1 - i][j] ? `<mark>${s}</mark>` : s; }).join(""); });
+$("nut6").innerHTML = ["md5", "sha1", "sha256", "keccak"].map(i => `<button data-ham="${i}">${DS[i].ten}</button>`).join("");
+function ve6(t) {
+  const [a, b] = VC.map(x => bam(t, x)), giong = hex(a) === hex(b);
+  $("vh1").textContent = hex(a); $("vh2").textContent = hex(b);
+  $("kq6").className = "kq" + (giong ? " sai" : ""); $("kq6").textContent = giong ? `Hai mã ${DS[t].ten} trùng nhau` : `Hai mã ${DS[t].ten} khác nhau ${khacBit(tuTu(a), tuTu(b))} bit`;
+  for (const x of $("nut6").children) x.setAttribute("aria-pressed", x.dataset.ham === t);
+}
+$("nut6").onclick = e => { if (e.target.dataset.ham) ve6(e.target.dataset.ham); };
+
+function doiHam(i) {
+  H = i; const x = DS[i];
+  for (const t of ["dao", "tk"]) dung(t);
+  $("ham").value = i; $("veham").textContent = `Đầu ra ${x.ra} bit, ${x.vong} vòng. ${x.dung}. ${x.at}.`;
+  $("mota1").textContent = { ripemd: "Hàm có hai nhánh chạy song song, mỗi nhánh năm từ 32 bit, xếp nối tiếp nhau.", keccak: "Trạng thái có 1600 bit, mỗi hàng là một làn 64 bit. Mã băm chỉ lấy 256 bit.", blake3: "Trạng thái có 16 từ 32 bit, mỗi hàng một từ.", sha512: "Mỗi hàng là một trong tám từ 64 bit của trạng thái." }[i === "sha3" ? "keccak" : i] || "Mỗi hàng là một từ 32 bit của trạng thái.";
+  $("dao").textContent = "Bắt đầu tìm"; $("solan").innerHTML = "0 <small>lần thử</small>"; $("thu").textContent = ""; veBit("b4", new Array(x.ra / 32).fill(0));
+  tinh1(true); thongKe(); bang5();
+}
+$("ham").onchange = () => doiHam($("ham").value);
+nhanBit(); doiHam(H); ve6("md5");
 }
 </script></body></html>

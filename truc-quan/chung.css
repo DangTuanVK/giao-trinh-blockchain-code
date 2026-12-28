@@ -23,7 +23,7 @@ input[type=range]{padding:0;accent-color:var(--cam);width:100%;border:0;backgrou
 footer{border-top:1px solid var(--ke);color:var(--mo);font-size:14px;padding-block:18px}footer p{margin:0;max-width:100ch}
 /* thẻ: mỗi thí nghiệm một thẻ */
 [role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--ke);margin-bottom:24px;overflow-x:auto;scrollbar-width:none}
-[role=tab]{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mo);padding:10px 14px;white-space:nowrap}[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--cam);font-weight:700}[role=tab]:focus-visible{outline-offset:-3px}
+[role=tab]{flex:none;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mo);padding:10px 14px;white-space:nowrap}[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--cam);font-weight:700}[role=tab]:focus-visible{outline-offset:-3px}
 /* thành phần */
 .mat{background:var(--mat);border-radius:8px;padding:16px}
 .hang{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 16px}.hang label{display:grid;gap:3px;font-size:14px;color:var(--mo)}.hang label.rong{flex:1 1 240px}.hang label input:not([type=range]),.hang label select{color:var(--ink);width:100%}.hang label input[type=number]{width:92px}.hang>span{align-self:center}
