@@ -1,7 +1,7 @@
 // Phần dùng chung của các trang thí nghiệm: thanh điều hướng, thẻ, lưới bit, đồng hồ.
 "use strict";
 (() => {
-const TRANG = [["bam", "Mã băm"], ["merkle", "Cây Merkle"], ["chu-ky", "Chữ ký số"], ["vi", "Địa chỉ ví"], ["kien-truc", "Kiến trúc nút"], ["mang", "Mạng ba nút"], ["dong-thuan", "Đồng thuận"], ["san", "Sàn tự động"]];
+const TRANG = [["bam", "Mã băm"], ["merkle", "Cây Merkle"], ["chu-ky", "Chữ ký số"], ["vi", "Địa chỉ ví"], ["kien-truc", "Kiến trúc nút"], ["chuoi", "Tự dựng chuỗi"], ["mang", "Mạng ba nút"], ["dong-thuan", "Đồng thuận"], ["san", "Sàn tự động"]];
 const nay = document.body.dataset.trang, vt = TRANG.findIndex(x => x[0] === nay);
 const el = (ten, html, lop) => { const e = document.createElement(ten); e.innerHTML = html; if (lop) e.className = lop; return e; };
 document.body.prepend(el("div", `<div><a class="ten" href="index.html">Thí nghiệm Blockchain</a><nav aria-label="Các thí nghiệm">${TRANG.map(([i, t]) => `<a href="${i}.html"${i === nay ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>`, "thanh"));

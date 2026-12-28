@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tự dựng chuỗi | Thí nghiệm Blockchain</title>
+<meta name="description" content="Tạo ví cho ba nút, gán số dư ban đầu, giao dịch qua lại và tra cứu chuỗi bằng trình duyệt khối.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.vi{background:var(--mat);border-radius:8px;padding:16px;display:grid;gap:12px;align-content:start}.vi label{display:grid;gap:3px;font-size:14px;color:var(--mo)}.vi input{color:var(--ink);width:100%;font-size:16px}.vi h3{margin:0}.vi dl{margin:0;grid-template-columns:minmax(0,1fr);gap:0}.vi dt{font-size:14px;margin-top:8px}.vi .ma{font-size:13px}
+.goc{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-top:2px solid var(--ink);margin-top:20px;padding-top:16px}.goc p{margin:0;max-width:70ch}
+.tk{background:var(--mat);border-radius:8px;padding:14px 16px;display:grid;gap:8px;align-content:start}.tk h3{display:flex;justify-content:space-between;margin:0}.tk h3 span{font-weight:400;color:var(--mo);font-size:14px}.tk .so{font-size:38px}.tk .thanh1{height:10px;background:var(--bg);border-radius:2px}.tk .thanh1 i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .4s}.tk p{margin:0;font-size:14px;color:var(--mo);min-height:21px}
+.day1{display:flex;gap:26px;overflow-x:auto;padding:4px 2px 12px}.day1 button{flex:none;width:132px;text-align:left;position:relative;font-size:14px;line-height:1.45;border:1.5px solid var(--ink)}.day1 button+button::before{content:"";position:absolute;right:100%;top:50%;width:26px;height:1.5px;background:var(--mo);margin-right:1.5px}.day1 b{display:block;font-size:16px}.day1 button:last-child{border-color:var(--cam);border-width:2.5px}
+.cuon{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 14px 8px 0;border-top:1px solid var(--ke);white-space:nowrap}th{font-weight:400;color:var(--mo);border:0}.p{text-align:right}
+a.x{font-family:var(--mono);font-size:14px}a.x.t{font-family:inherit;font-size:inherit}.cong{font-weight:700}.tru{color:var(--camchu);font-weight:700}
+#bao{min-height:24px;font-weight:500}#bao.sai{color:var(--camchu)}
+.tom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}.tom div{border-top:2px solid var(--ink);padding-top:8px}.tom b{display:block;font-size:28px;font-weight:500;line-height:1.2}.tom span{font-size:14px;color:var(--mo)}
+#xem{min-height:360px}#xem h2{margin-bottom:12px}#xem>*+h3{margin-top:28px}#xem dl{grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:0;font-size:16px}#xem dt,#xem dd{padding:8px 0;border-top:1px solid var(--ke)}
+.dt{display:block;width:100%;max-height:260px}.dt text{font-size:13px;fill:var(--mo)}.dt path{fill:none;stroke-width:3}.dt .l{stroke:var(--ke);stroke-width:1}
+.c0{stroke:var(--ink);fill:var(--ink)}.c1{stroke:var(--cam);fill:var(--cam)}.c2{stroke:#2f6db3;fill:#2f6db3}
+@media(max-width:820px){.tom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body data-trang="chuoi">
+<script src="chung.js"></script>
+<main><h1>Tự dựng chuỗi</h1>
+<p class="dan">Tạo ví cho ba người, ghi số dư ban đầu vào khối gốc, cho họ chuyển tiền qua lại và tra cứu kết quả. Mỗi người chạy một nút riêng. Lý thuyết ở các Chương 3, 4 và 5.</p>
+<section id="tao-vi" data-the="1. Tạo ví"><h2>Ba ví và số dư ban đầu</h2>
+<p>Mỗi ví bắt đầu từ 32 byte ngẫu nhiên. Khóa công khai được tính từ dãy byte này, địa chỉ là 20 byte đầu của mã băm tính từ khóa công khai. Khi đổi ví hoặc số dư, mã khối gốc đổi theo.</p>
+<div class="ba" id="vi"></div>
+<div class="goc"><div><h3>Khối gốc</h3><p class="ma" id="magoc"></p><p id="loigoc"></p></div><div class="hang" style="margin:0"><button id="ngau">Tạo cả ba ví ngẫu nhiên</button><button id="sach">Về ví của sách</button><button class="chinh" id="sang">Sang bước giao dịch</button></div></div>
+</section>
+<section id="giao-dich" data-the="2. Giao dịch"><h2>Chuyển tiền và đào khối</h2>
+<p>Người gửi ký giao dịch và gửi qua nút của mình, giao dịch lan tới vùng chờ của cả ba nút. Số dư chỉ đổi khi một nút đào khối, và chủ nút đó nhận phí.</p>
+<form class="hang" id="gd"><label>Từ<select id="tu"></select></label><label>Tới<select id="den"></select></label><label>Số tiền<input type="number" id="tien" min="1" max="1000000" value="30" required></label><label>Phí<input type="number" id="phi" min="0" max="1000" value="1" required></label><button class="chinh">Ký và gửi</button><button type="button" id="tudong">Tự động giao dịch</button></form>
+<p id="bao" role="status"></p>
+<div class="ba" id="tk"></div>
+<h3 style="margin-top:24px">Vùng chờ</h3><div class="cuon" id="cho"></div>
+<h3 style="margin-top:24px">Chuỗi khối</h3><div class="day1" id="day"></div>
+<h3 style="margin-top:12px">Thử gian lận</h3><p>Mỗi lựa chọn dưới đây tạo một giao dịch sai và gửi tới nút A để xem lý do bị từ chối.</p>
+<div class="hang"><button data-gian="qua">Chi quá số dư</button><button data-gian="lai">Gửi lại giao dịch đã ghi</button><button data-gian="gia">Ký thay người khác</button></div>
+</section>
+<section id="trinh-duyet" data-the="3. Trình duyệt khối">
+<form class="hang" id="tim"><label class="rong">Tìm theo số khối, mã khối, mã giao dịch, địa chỉ hoặc tên<input id="o" autocomplete="off" spellcheck="false"></label><button>Tìm</button><label>Đọc sổ của nút<select id="doc"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></label></form>
+<div id="xem"></div>
+</section></main>
+<script src="minichain.js"></script><script src="ba-vi.js"></script>
+<script>
+{
+const { $, lap, dung, dongHo } = UI, { MangVi, traCuu, TEN_NUT } = BaVi;
+UI.taoThe(document.querySelector("main"));
+const vn = x => x.toLocaleString("vi-VN"), an = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), ngan = s => s.slice(0, 10) + "…";
+let khoa, soDu, M, xem = ["tong"];
+
+const cao = () => M.nut[0].chuoi.cao(), ten = d => { const k = khoa.find(x => x.diaChi === d); return k ? k.ten : ""; };
+const lk = (loai, v, chu, lop = "") => `<a class="x ${lop}" href="#trinh-duyet" data-xem="${loai}:${v}">${chu}</a>`;
+const lkVi = d => lk("vi", d, an(ten(d)) || ngan(d), "t"), lkGd = m => lk("gd", m, ngan(m)), lkK = (h, chu) => lk("khoi", h, chu || "Khối " + h, "t");
+
+// --- 1. ví và khối gốc ---
+function datLai() { dungTuDong(); M = new MangVi(khoa, soDu); xem = ["tong"]; bao(""); ve(); }
+function veVi() {
+  const khoaLai = cao() > 0 || M.dangCho().length > 0;
+  $("vi").innerHTML = khoa.map((k, i) => `<div class="vi"><h3>Nút ${TEN_NUT[i]}</h3><label>Chủ ví<input data-ten="${i}" value="${an(k.ten)}" maxlength="14"></label><label>Số dư ban đầu<input type="number" min="0" max="1000000" data-du="${i}" value="${soDu[i]}" ${khoaLai ? "disabled" : ""}></label><dl><dt>Khóa bí mật, chỉ để học</dt><dd class="ma">${hex(k.hatGiong)}</dd><dt>Khóa công khai</dt><dd class="ma">${hex(k.congKhai)}</dd><dt>Địa chỉ</dt><dd class="ma"><b>${k.diaChi}</b></dd></dl><button data-moi="${i}" ${khoaLai ? "disabled" : ""}>Tạo ví ngẫu nhiên</button></div>`).join("");
+  veGoc();
+}
+function veGoc() {
+  const da = cao() > 0 || M.dangCho().length > 0;
+  $("magoc").textContent = M.nut[0].chuoi.goc;
+  $("loigoc").textContent = da ? "Chuỗi đang chạy từ khối gốc này. Muốn đổi ví hoặc số dư, hãy bấm Bắt đầu lại; các khối và giao dịch hiện có sẽ mất." : `Ghi ${vn(soDu.reduce((a, b) => a + b))} đơn vị tiền cho ba địa chỉ. Các giao dịch về sau chỉ chuyển số tiền này qua lại.`;
+  $("ngau").textContent = da ? "Bắt đầu lại" : "Tạo cả ba ví ngẫu nhiên"; $("sach").disabled = da;
+}
+const viMoi = (t = "") => new Khoa(t, crypto.getRandomValues(new Uint8Array(32)));
+$("vi").oninput = e => {
+  const { ten: t, du } = e.target.dataset;
+  if (t) { khoa[t].ten = e.target.value.trim() || "Ví " + TEN_NUT[t]; ve(false); }
+  if (du) { soDu[du] = Math.min(1e6, Math.max(0, Math.floor(Number(e.target.value) || 0))); M = new MangVi(khoa, soDu); xem = ["tong"]; ve(false); }
+};
+$("vi").onclick = e => { const i = e.target.dataset.moi; if (i) { khoa[i] = viMoi(khoa[i].ten); datLai(); } };
+$("ngau").onclick = () => { if (!(cao() > 0 || M.dangCho().length)) khoa = khoa.map(k => viMoi(k.ten)); datLai(); };
+const viSach = () => { khoa = ["An", "Bình", "Chi"].map(t => new Khoa(t)); soDu = [100, 20, 0]; };
+$("sach").onclick = () => { viSach(); datLai(); };
+$("sang").onclick = () => $("the-giao-dich").click();
+
+// --- 2. giao dịch ---
+function bao(s, sai) { $("bao").textContent = s; $("bao").className = sai ? "sai" : ""; }
+function gui(i, j, tien, phi) {
+  const g = M.ky(i, j, tien, phi), ly = M.gui(i, g);
+  bao(ly ? `Nút ${TEN_NUT[i]} từ chối giao dịch của ${khoa[i].ten}: ${ly}.` : `${khoa[i].ten} chuyển ${vn(tien)} cho ${khoa[j].ten}, phí ${vn(phi)}. Giao dịch đang chờ ở cả ba nút.`, ly);
+  return ly;
+}
+function dao(i) {
+  const k = M.dao(i), phi = k.giaoDich.reduce((s, g) => s + g.phi, 0);
+  bao(`${khoa[i].ten} đào được khối ${k.tieuDe.chieuCao} sau ${vn(k.tieuDe.nonce + 1)} lần băm, ghi ${k.giaoDich.length} giao dịch và nhận phí ${vn(phi)}. Hai nút kia đã kiểm và nối khối này.`);
+}
+$("gd").onsubmit = e => {
+  e.preventDefault(); dungTuDong();
+  const i = Number($("tu").value), j = Number($("den").value);
+  if (i === j) bao("Người gửi và người nhận phải khác nhau.", true);
+  else gui(i, j, Math.floor($("tien").value), Math.floor($("phi").value));
+  ve();
+};
+$("tk").onclick = e => { const i = e.target.dataset.dao; if (i) { dungTuDong(); dao(Number(i)); ve(); } };
+function dungTuDong() { dung("tu"); $("tudong").textContent = "Tự động giao dịch"; }
+$("tudong").onclick = () => {
+  if (dongHo.tu) { dungTuDong(); return; }
+  let b = 0; $("tudong").textContent = "Dừng";
+  lap("tu", 900, () => {                    // năm khối, mỗi khối ba giao dịch ngẫu nhiên
+    const x = b % 4 < 3 && M.ngauNhien();
+    if (x) gui(...x); else if (b % 4 === 3) dao(cao() % 3);
+    else if (!M.dangCho().length) { ve(); dungTuDong(); bao("Không ví nào đủ tiền để giao dịch. Hãy đặt số dư ban đầu ở thẻ 1.", true); return false; }
+    ve();
+    if (++b === 20) { dungTuDong(); return false; }
+  });
+};
+document.querySelectorAll("[data-gian]").forEach(e => { e.onclick = () => {
+  dungTuDong();
+  const { gd } = traCuu(M.nut[0].chuoi, M.so), du = k => (M.nut[0].chuoi.tt.tk.get(k.diaChi) || [0])[0];
+  let g, mo, giai;
+  if (e.dataset.gian === "qua") { g = M.ky(0, 1, du(khoa[0]) + 1, 0); mo = `${khoa[0].ten} chi ${vn(g.tien)}`; giai = "Mỗi nút tự tra số dư trong sổ của mình."; }
+  else if (e.dataset.gian === "lai") {
+    if (!gd.size) { bao("Chưa có giao dịch nào trong khối. Hãy gửi một giao dịch và đào khối trước.", true); return; }
+    g = [...gd.values()].pop().g; mo = `Gửi lại giao dịch ${ngan(g.ma())}`; giai = "Mỗi số thứ tự của người gửi chỉ dùng được một lần.";
+  } else {
+    g = M.ky(0, 2, 1, 0); g.chuKy = kyEd(khoa[2].hat, noi(chu("minichain/giao-dich:"), g.than()));
+    mo = `${khoa[2].ten} tạo giao dịch lấy 1 từ ví ${khoa[0].ten} và ký bằng khóa của mình`; giai = `Chữ ký phải khớp khóa công khai của ${khoa[0].ten}.`;
+  }
+  const ly = M.xet(M.nut[0], g); bao(`${mo}: ${ly ? "bị từ chối, " + ly : "được nhận"}. ${giai}`, ly);
+  $("bao").scrollIntoView({ block: "nearest" });
+}; });
+function veGiaoDich() {
+  const c = M.nut[0].chuoi, tong = Math.max(1, soDu.reduce((a, b) => a + b)), cho = M.dangCho();
+  for (const id of ["tu", "den"]) { const v = $(id).value; $(id).innerHTML = khoa.map((k, i) => `<option value="${i}">${an(k.ten)}</option>`).join(""); $(id).value = v || (id === "tu" ? "0" : "1"); }
+  $("tk").innerHTML = khoa.map((k, i) => {
+    const v = (c.tt.tk.get(k.diaChi) || [0])[0], ra = cho.filter(g => g.gui === k.diaChi).reduce((s, g) => s + g.tien + g.phi, 0), vao = cho.filter(g => g.den === k.diaChi).reduce((s, g) => s + g.tien, 0);
+    return `<div class="tk"><h3>${an(k.ten)}<span>nút ${TEN_NUT[i]}</span></h3><div class="so">${vn(v)}</div><div class="thanh1"><i style="width:${100 * v / tong}%"></i></div><p>${ra || vao ? "Đang chờ: " + [ra && `chi ${vn(ra)}`, vao && `nhận ${vn(vao)}`].filter(Boolean).join(", ") : "Không có khoản đang chờ"}</p><div>${lk("vi", k.diaChi, ngan(k.diaChi))}</div><button data-dao="${i}">Đào khối ở nút ${TEN_NUT[i]}</button></div>`;
+  }).join("");
+  $("cho").innerHTML = cho.length ? bangGd(cho.map(g => ({ g }))) : "<p>Trống. Hãy ký một giao dịch ở trên.</p>";
+  const d = $("day"), n = d.children.length;
+  d.innerHTML = c.duong().map(ma => { const k = c.khoi.get(ma), t = k.tieuDe; return `<button data-xem="khoi:${t.chieuCao}"><b>${t.chieuCao ? "Khối " + t.chieuCao : "Khối gốc"}</b><span class="ma">${ma.slice(0, 8)}</span><br>${t.chieuCao ? `${k.giaoDich.length} giao dịch` : "3 số dư"}</button>`; }).join("");
+  if (d.children.length !== n) d.scrollLeft = d.scrollWidth;
+}
+const bangGd = ds => `<table><thead><tr><th>Mã giao dịch</th><th>Từ</th><th>Tới</th><th class="p">Số tiền</th><th class="p">Phí</th><th>Trạng thái</th></tr></thead><tbody>${ds.map(({ g, h }) => `<tr><td>${lkGd(g.ma())}</td><td>${lkVi(g.gui)}</td><td>${lkVi(g.den)}</td><td class="p">${vn(g.tien)}</td><td class="p">${vn(g.phi)}</td><td>${h ? lkK(h) : "đang chờ"}</td></tr>`).join("")}</tbody></table>`;
+
+// --- 3. trình duyệt khối ---
+function bieuDo(khoi) {
+  const W = 1100, H = 240, L = 50, R = 110, max = Math.max(1, ...khoi.flatMap(k => Object.values(k.du))), n = Math.max(1, khoi.length - 1);
+  const x = i => L + i * (W - L - R) / n, y = v => H - 28 - v / max * (H - 48);
+  const buoc = Math.ceil(khoi.length / 16), cuoi = khoa.map((k, i) => [i, y(khoi[khoi.length - 1].du[k.diaChi] || 0)]).sort((a, b) => a[1] - b[1]);
+  cuoi.forEach((c, i) => { if (i) c[1] = Math.max(c[1], cuoi[i - 1][1] + 17); });
+  const day = Math.max(0, cuoi[2][1] - (H - 24)), nhan = Object.fromEntries(cuoi.map(([i, v]) => [i, v - day]));
+  return `<div class="cuon"><svg class="dt" style="min-width:620px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Số dư của ba ví sau từng khối">`
+    + [0, .5, 1].map(p => `<path class="l" d="M${L} ${y(p * max)}H${W - R}"/><text x="${L - 8}" y="${y(p * max) + 4}" text-anchor="end">${vn(Math.round(p * max))}</text>`).join("")
+    + khoi.map((k, i) => i % buoc ? "" : `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${i ? i : "gốc"}</text>`).join("")
+    + khoa.map((k, i) => `<path class="c${i}" style="fill:none" d="M${khoi.map((b, j) => `${j ? `H${x(j)}V` : x(0) + " "}${y(b.du[k.diaChi] || 0)}`).join("")}"/><circle class="c${i}" r="4" cx="${x(khoi.length - 1)}" cy="${y(khoi[khoi.length - 1].du[k.diaChi] || 0)}"/><text x="${x(khoi.length - 1) + 12}" y="${nhan[i] + 5}" style="fill:var(--ink);font-weight:700">${an(k.ten)}</text>`).join("") + "</svg></div>";
+}
+function veXem() {
+  const c = M.nut[Number($("doc").value)].chuoi, { khoi, gd, bien } = traCuu(c, M.so), cho = M.dangCho(M.nut[Number($("doc").value)]), dinh = khoi.length - 1;
+  const [loai, v] = xem, ve0 = `<p>${lk("tong", "", "← Tổng quan", "t")}</p>`, dl = o => `<dl>${o.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`, ma = s => `<span class="ma">${s}</span>`;
+  const bangKhoi = ds => `<div class="cuon"><table><thead><tr><th>Khối</th><th>Mã khối</th><th>Người đào</th><th class="p">Giao dịch</th><th class="p">Phí</th></tr></thead><tbody>${ds.map(k => `<tr><td>${lkK(k.h, k.h ? k.h : "0, khối gốc")}</td><td>${lk("khoi", k.h, ngan(k.ma))}</td><td>${k.h ? lkVi(k.k.tieuDe.nguoiTao) : "không có"}</td><td class="p">${k.k.giaoDich.length}</td><td class="p">${vn(k.phi)}</td></tr>`).join("")}</tbody></table></div>`;
+  let s;
+  if (loai === "khoi" && khoi[v]) {
+    const { k, ma: m, h, phi } = khoi[v], t = k.tieuDe;
+    s = `${ve0}<h2>${h ? "Khối " + h : "Khối gốc"}</h2><p>${h ? lkK(h - 1, "← Khối trước") : ""} ${h < dinh ? "&nbsp; " + lkK(h + 1, "Khối sau →") : ""}</p>`
+      + dl([["Mã khối", ma(m)], ["Khối cha", h ? lk("khoi", h - 1, t.truoc) : "không có"], ["Số khối tính từ khối này", vn(dinh - h + 1)], ["Người đào", h ? lkVi(t.nguoiTao) + `, nhận phí ${vn(phi)}` : "không có"], ["Thời gian", vn(t.thoiGian) + " ms"], ["Gốc giao dịch", ma(t.gocGd)], ["Gốc trạng thái", ma(t.gocTt)], ...(h ? [["Mục tiêu", ma("0x" + t.mucTieu.toString(16))], ["Nonce", vn(t.nonce)]] : [])])
+      + `<h3>${h ? "Giao dịch trong khối" : "Số dư ban đầu"}</h3>` + (h ? (k.giaoDich.length ? `<div class="cuon">${bangGd(k.giaoDich.map(g => ({ g, h })))}</div>` : "<p>Vùng chờ trống khi đào nên khối không có giao dịch.</p>")
+        : dl(khoa.map(x => [lkVi(x.diaChi), vn(M.so[x.diaChi])])));
+  } else if (loai === "gd" && (gd.has(v) || cho.some(g => g.ma() === v))) {
+    const { g, h, i } = gd.get(v) || { g: cho.find(x => x.ma() === v) }, dung1 = kiemEd(g.khoa, noi(chu("minichain/giao-dich:"), g.than()), g.chuKy);
+    s = `${ve0}<h2>${an(ten(g.gui))} chuyển ${vn(g.tien)} cho ${an(ten(g.den))}</h2>` + dl([["Mã giao dịch", ma(v)], ["Trạng thái", h ? `Đã ghi ở ${lkK(h)}, vị trí ${i + 1}, có ${vn(dinh - h + 1)} xác nhận` : "Đang chờ, chưa thuộc khối nào"], ["Người gửi", lkVi(g.gui) + " " + ma(g.gui)], ["Người nhận", lkVi(g.den) + " " + ma(g.den)], ["Số tiền", vn(g.tien)], ["Phí", vn(g.phi) + (h ? `, trả cho ${lkVi(khoi[h].k.tieuDe.nguoiTao)}` : "")], ["Số thứ tự của người gửi", g.so], ["Khóa công khai", ma(hex(g.khoa))], ["Chữ ký", ma(hex(g.chuKy))], ["Kiểm chữ ký", dung1 ? "Đúng" : "Sai"], ["Kích thước", g.raByte().length + " byte"]]);
+  } else if (loai === "vi" && bien.has(v)) {
+    const b = bien.get(v), tk = c.tt.tk.get(v) || [0, 0], ky = khoi[dinh].h;
+    s = `${ve0}<h2>Ví của ${an(ten(v))}</h2>` + dl([["Địa chỉ", ma(v)], ["Số dư", `<b>${vn(tk[0])}</b> tại khối ${ky}`], ["Số giao dịch đã gửi", tk[1]], ["Đang chờ", vn(cho.filter(g => g.gui === v || g.den === v).length) + " giao dịch"]])
+      + `<h3>Biến động số dư</h3><div class="cuon"><table><thead><tr><th>Khối</th><th>Nội dung</th><th>Mã giao dịch</th><th class="p">Thay đổi</th><th class="p">Số dư</th></tr></thead><tbody>${b.slice().reverse().map(o => `<tr><td>${lkK(o.h, o.h || "gốc")}</td><td>${o.loai === "goc" ? "Số dư ban đầu" : o.loai === "phi" ? "Nhận phí khi đào khối" : o.loai === "chi" ? `Chuyển cho ${lkVi(o.g.den)}, phí ${vn(o.g.phi)}` : `Nhận từ ${lkVi(o.g.gui)}`}</td><td>${o.g ? lkGd(o.g.ma()) : ""}</td><td class="p ${o.v < 0 ? "tru" : "cong"}">${o.v < 0 ? "−" : "+"}${vn(Math.abs(o.v))}</td><td class="p">${vn(o.du)}</td></tr>`).join("")}</tbody></table></div>`;
+  } else {
+    const ds = [...cho.map(g => ({ g })).reverse(), ...[...gd.values()].reverse()];
+    s = `<div class="tom"><div><b>${vn(dinh)}</b><span>chiều cao của chuỗi</span></div><div><b>${vn(gd.size)}</b><span>giao dịch đã ghi</span></div><div><b>${vn(Object.values(khoi[dinh].du).reduce((a, b) => a + b, 0))}</b><span>tổng số tiền, không đổi</span></div><div><b>${vn(cho.length)}</b><span>giao dịch đang chờ</span></div></div>`
+      + (loai === "khong" ? `<p class="kq sai">Không tìm thấy “${an(v)}”</p>` : "")
+      + `<h2>Số dư sau từng khối</h2>${bieuDo(khoi)}<p>Xem ví: ${khoa.map(k => lkVi(k.diaChi)).join(", ")}</p><h2>Khối mới nhất</h2>${bangKhoi(khoi.slice().reverse().slice(0, 8))}<h2 style="margin-top:28px">Giao dịch mới nhất</h2>${ds.length ? `<div class="cuon">${bangGd(ds.slice(0, 10))}</div>` : "<p>Chưa có giao dịch. Hãy tạo ở thẻ 2.</p>"}`;
+  }
+  $("xem").innerHTML = s;
+}
+function mo(x, cuon = true) { xem = x; if (location.hash !== "#trinh-duyet") history.replaceState(null, "", "#trinh-duyet"); UI.moThe("trinh-duyet"); veXem(); if (cuon) UI.cuon($("trinh-duyet")); }
+document.querySelector("main").addEventListener("click", e => {
+  const a = e.target.closest("[data-xem]"); if (!a) return;
+  e.preventDefault(); const [l, v] = a.dataset.xem.split(":"); mo([l, v]);
+});
+$("tim").onsubmit = e => {
+  e.preventDefault();
+  const q = $("o").value.trim(), t = q.toLowerCase(), { khoi, gd } = traCuu(M.nut[Number($("doc").value)].chuoi, M.so);
+  if (!q) return mo(["tong"], false);
+  if (/^\d{1,6}$/.test(q) && khoi[Number(q)]) return mo(["khoi", Number(q)], false);
+  const k = khoa.find(x => x.ten.toLowerCase() === t); if (k) return mo(["vi", k.diaChi], false);
+  if (/^[0-9a-f]{4,}/.test(t)) {            // chấp nhận phần đầu của mã
+    const p = t.replace(/…$/, ""), kh = khoi.find(x => x.ma.startsWith(p)), g = [...gd.keys(), ...M.dangCho().map(x => x.ma())].find(m => m.startsWith(p)), d = khoa.find(x => x.diaChi.startsWith(p));
+    if (kh) return mo(["khoi", kh.h], false); if (g) return mo(["gd", g], false); if (d) return mo(["vi", d.diaChi], false);
+  }
+  mo(["khong", q], false);
+};
+$("doc").onchange = veXem;
+function ve(caVi = true) { if (caVi) veVi(); else veGoc(); veGiaoDich(); veXem(); }
+
+viSach(); datLai();
+}
+</script></body></html>

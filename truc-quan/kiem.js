@@ -99,13 +99,40 @@ const Mk = require("./merkle.js"), DT = require("./dong-thuan.js"), San = requir
 }
 console.log("cây Merkle, đồng thuận, sàn: khớp kết quả Chương 2, 7 và 12");
 
+// ba ví giao dịch qua lại: so với phuluc/ba_vi.py, sau đó thử các giao dịch gian lận và chạy ngẫu nhiên
+{
+  const { MangVi, traCuu } = require("./ba-vi.js"), bv = doc("phuluc/ket-qua/ba_vi.txt").trim().split("\n");
+  const T = ["An", "Bình", "Chi"], v = T.map(t => new Khoa(t)), M = new MangVi(v, [100, 20, 0]), N = M.nut[0], ds = [];
+  ds.push("khối gốc " + N.chuoi.goc.slice(0, 12));
+  const gui = (i, j, t, p) => can(M.gui(i, M.ky(i, j, t, p)) === "", `gửi ${i} ${j} ${t}`);
+  const dao = i => { const k = M.dao(i); ds.push(`khối ${k.tieuDe.chieuCao} ${k.ma().slice(0, 12)} do ${T[i]} đào, ${k.giaoDich.length} giao dịch, số dư [${v.map(x => N.chuoi.tt.tk.get(x.diaChi)[0]).join(", ")}]`); };
+  gui(0, 1, 30, 1); gui(0, 2, 10, 2); dao(0); gui(2, 1, 4, 1); gui(1, 0, 25, 1); gui(1, 2, 5, 2); dao(1); gui(0, 2, 7, 1); dao(2);
+  const ten = d => T[v.findIndex(x => x.diaChi === d)], tc = traCuu(N.chuoi, M.so), dau = x => (x > 0 ? "+" : "") + x;
+  ds.push("lịch sử của Chi:", ...tc.bien.get(v[2].diaChi).slice(1).map(b => b.g
+    ? `  khối ${b.h} ${b.g.ma().slice(0, 12)} ${ten(b.g.gui)} -> ${ten(b.g.den)}: ${dau(b.v)}` : `  khối ${b.h} phí nhận được: ${dau(b.v)}`));
+  can(ds.join("\n") === bv.join("\n"), "ba ví:\n" + ds.join("\n"));
+  const cu = [...tc.gd.values()][0].g, gia = Object.assign(Object.create(Object.getPrototypeOf(cu)), M.ky(1, 2, 5, 1));
+  gia.chuKy = M.ky(2, 1, 5, 1).chuKy;
+  can(M.gui(0, cu).startsWith("số thứ tự 0 đã dùng"), "phát lại"); can(M.gui(1, gia) === "sai chữ ký", "giả chữ ký");
+  can(M.gui(1, M.ky(1, 0, 1000, 1)).includes("không đủ 1001"), "quá số dư");
+  let r = 7; const rng = () => (r = r * 48271 % 2147483647) / 2147483647;
+  for (let b = 0; b < 8; b++) {
+    for (let i = 0; i < 3; i++) { const x = M.ngauNhien(rng); if (x) can(M.gui(x[0], M.ky(...x)) === "", "ngẫu nhiên"); }
+    M.dao(b % 3);
+    can(new Set(M.nut.map(n => n.chuoi.dinh)).size === 1 && M.dangCho().length === 0, "ba nút cùng đỉnh");
+    const c = traCuu(N.chuoi, M.so).khoi.pop(), du = Object.values(c.du);
+    can(du.reduce((a, x) => a + x) === 120 && v.every(x => N.chuoi.tt.tk.get(x.diaChi)[0] === c.du[x.diaChi]), "bảo toàn số tiền");
+  }
+}
+console.log("ba ví: khớp phuluc/ba_vi.py, 8 khối ngẫu nhiên giữ đúng tổng 120");
+
 // mọi liên kết nội bộ phải trỏ tới tệp và thẻ có thật; mã id không trùng trong một trang
 const html = Object.fromEntries(fs.readdirSync(__dirname).filter(f => f.endsWith(".html")).map(f => [f, doc("truc-quan/" + f)]));
 for (const [f, s] of Object.entries(html)) {
   for (const [, l] of s.matchAll(/(?:href|src)="([^"$]+)"/g)) {
     if (/^https?:/.test(l)) continue;
     const [tep, the] = l.split("#");
-    can(fs.existsSync(path.join(__dirname, tep)) && (!the || html[tep].includes(`id="${the}"`)), f + " -> " + l);
+    can(fs.existsSync(path.join(__dirname, tep)) && (!the || html[tep || f].includes(`id="${the}"`)), f + " -> " + l);
   }
   const id = [...s.matchAll(/ id="([^"$]+)"/g)].map(x => x[1]);
   can(new Set(id).size === id.length, "id trùng trong " + f + ": " + id.filter((x, i) => id.indexOf(x) !== i));

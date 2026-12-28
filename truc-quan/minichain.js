@@ -164,9 +164,10 @@ function tachKhoa(hatGiong) {                // hạt giống 32 byte -> số b�
   return { a, tienTo: h.subarray(32), A: nen(nhan(a, B)) };
 }
 class Khoa {
-  constructor(ten) {
+  constructor(ten, hatGiong = sha256(chu("giao trinh:" + ten))) {
     this.ten = ten;
-    this.hat = tachKhoa(sha256(chu("giao trinh:" + ten)));
+    this.hatGiong = hatGiong;
+    this.hat = tachKhoa(hatGiong);
     this.congKhai = this.hat.A;
     this.diaChi = diaChi(this.congKhai);
   }
@@ -455,4 +456,4 @@ class Nut {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { hex, tuHex, noi, soByte, tuByte, tachKhoa, chu, sha256, sha512, kyEd, kiemEd, tinhLaiR, Khoa, GiaoDich, Chuoi, Khoi, Mang, Nut };
+  module.exports = { hex, tuHex, noi, soByte, tuByte, tachKhoa, chu, sha256, sha512, kyEd, kiemEd, tinhLaiR, Khoa, GiaoDich, TrangThai, Chuoi, Khoi, Mang, Nut };

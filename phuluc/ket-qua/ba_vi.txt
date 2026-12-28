@@ -1,0 +1,10 @@
+khối gốc a9f41f6ff5fc
+khối 1 002fe452347e do An đào, 2 giao dịch, số dư [60, 50, 10]
+khối 2 0029cc7042cd do Bình đào, 3 giao dịch, số dư [85, 25, 10]
+khối 3 0013a7791cf2 do Chi đào, 1 giao dịch, số dư [77, 25, 18]
+lịch sử của Chi:
+  khối 1 ed465ee9a5d4 An -> Chi: +10
+  khối 2 da854a0043be Bình -> Chi: +5
+  khối 2 66271b650e2f Chi -> Bình: -5
+  khối 3 70505e8fe7fd An -> Chi: +7
+  khối 3 phí nhận được: +1
