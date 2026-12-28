@@ -61,6 +61,19 @@ can(kiemEd(an.congKhai, chu("a"), ck) && !kiemEd(an.congKhai, chu("a"), xau)
   && !kiemEd(binh.congKhai, chu("a"), ck), "Ed25519");
 console.log("mã băm và chữ ký: khớp kết quả Chương 2 và 3");
 
+// mọi liên kết nội bộ phải trỏ tới tệp và thẻ có thật; mã id không trùng trong một trang
+const html = Object.fromEntries(fs.readdirSync(__dirname).filter(f => f.endsWith(".html")).map(f => [f, doc("truc-quan/" + f)]));
+for (const [f, s] of Object.entries(html)) {
+  for (const [, l] of s.matchAll(/(?:href|src)="([^"$]+)"/g)) {
+    if (/^https?:/.test(l)) continue;
+    const [tep, the] = l.split("#");
+    can(fs.existsSync(path.join(__dirname, tep)) && (!the || html[tep].includes(`id="${the}"`)), f + " -> " + l);
+  }
+  const id = [...s.matchAll(/ id="([^"$]+)"/g)].map(x => x[1]);
+  can(new Set(id).size === id.length, "id trùng trong " + f + ": " + id.filter((x, i) => id.indexOf(x) !== i));
+}
+console.log("liên kết giữa các trang: đủ");
+
 // trang kiến trúc: tệp, phương thức, số dòng và quan hệ phải có thật trong mã Python
 const { PHAN, MO_DUN } = require("./kien-truc.js"), md = doc("phuluc/ket-qua/mo_dun.txt");
 for (const p of Object.values(PHAN)) for (const h of p.ham) {

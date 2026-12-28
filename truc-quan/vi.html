@@ -1,60 +1,40 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Tạo địa chỉ ví</title>
+<title>Địa chỉ ví | Thí nghiệm Blockchain</title>
+<meta name="description" content="Từ 128 bit ngẫu nhiên tới cụm từ khôi phục, cây khóa và địa chỉ trên năm nền tảng.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
 <style>
-:root{color-scheme:light;--bg:#e9eaec;--ink:#111214;--mat:#fff;--mo:#5a5e64;--ke:#c3c6cb;--camchu:#b83800;--cam:#ff4f00;--mono:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141517;--ink:#eceef0;--mat:#1f2124;--mo:#a3a8af;--ke:#3a3e44;--camchu:#ff8a57}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-header,section,footer{padding:20px max(4vw,16px)}header>*,section>*,footer>*{max-width:1240px;margin-inline:auto}
-section{border-top:1px solid var(--ke);padding-block:32px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:500;margin-block:8px 6px;letter-spacing:-.02em}
-h2{font-size:26px;line-height:1.2;font-weight:500;margin-block:0 8px}h3{font-size:17px;margin:0 0 6px}
-p{margin-block:0 12px}section>p,header p{padding-right:max(0px,calc(100% - 78ch))}a{color:var(--camchu)}
-button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--ke);background:var(--mat);border-radius:6px;padding:6px 12px}
-button{cursor:pointer;font-weight:500}button:hover{border-color:var(--ink)}button.chinh{background:var(--cam);border-color:var(--cam);color:#111}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
-input[type=range]{padding:0;accent-color:var(--cam);width:100%;border:0;background:none}
-.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-block:0 16px}.hang label{display:grid;gap:3px;font-size:14px;color:var(--mo)}.hang label.rong{flex:1 1 240px}.hang input:not([type=range]),.hang select{color:var(--ink);width:100%}.hang input[type=number]{width:92px}
-.mat{background:var(--mat);border-radius:8px;padding:16px}
-.ma{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
-.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.canh{border:2px solid var(--cam);border-radius:8px;padding:12px 14px}header .canh{padding-right:14px;margin-top:14px}
 .tu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.tu>div{background:var(--mat);border-radius:8px;padding:12px}
 .o{display:grid;grid-template-columns:repeat(11,1fr);gap:2px}.o button,.o i{aspect-ratio:1;min-height:0;padding:0;border-radius:2px;border:1px solid var(--mo);background:var(--mat)}.o .m{background:var(--ink)}.o i{border-color:var(--cam)}.o i.m{background:var(--cam)}
 .tu b{display:block;font-size:20px;margin-top:6px}.tu span{color:var(--mo);font-size:14px;font-variant-numeric:tabular-nums}.tu .doi{outline:3px solid var(--cam)}
-.kq{font-size:20px;font-weight:700;margin-block:10px 4px}.kq.sai{color:var(--camchu)}
 .cay{display:flex;gap:26px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:16px}.cay div{flex:1 0 128px;background:var(--mat);border:2px solid var(--ink);border-radius:8px;padding:10px;position:relative;font-size:14px}.cay div.th{border-style:dashed}.cay div+div::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);font-size:20px}.cay b{display:block;font:700 18px var(--mono)}.cay span{color:var(--mo);display:block}
 .ds{display:grid;gap:8px}.ds button{display:grid;align-content:center;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 16px;text-align:left;font-weight:400}.ds .ma:first-child{color:var(--mo)}
 .kieu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.kieu [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 ol{list-style:none;margin:0 0 14px;padding:0;counter-reset:b}ol li{background:var(--mat);border-radius:8px;padding:12px 14px;margin-bottom:22px;position:relative;counter-increment:b}ol li+li::before{content:"↓";position:absolute;top:-24px;left:20px;font-size:18px}ol b::before{content:counter(b) ". "}ol .ma{display:block;margin-block:4px}ol li.moi{outline:3px solid var(--cam)}ol li span{color:var(--mo);font-size:15px}
 .dc{font:clamp(16px,2.4vw,22px)/1.5 var(--mono);overflow-wrap:anywhere;margin-bottom:12px}.dc .d{color:var(--mo)}.dc .k{background:var(--cam);color:#111}
 @keyframes hien{from{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:no-preference){ol li.moi{animation:hien .4s}}
-footer{color:var(--mo);font-size:14px}
-@media(max-width:820px){.hai{grid-template-columns:minmax(0,1fr)}}@media(max-width:1000px){.tu{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tu>div{padding:8px}.ds button{grid-template-columns:minmax(0,1fr)}}
-</style></head><body>
-<header><h1>Tạo địa chỉ ví</h1>
-<p>Đi từ một dãy bit ngẫu nhiên tới cụm từ khôi phục, cây khóa và địa chỉ trên năm nền tảng, theo Chương 3 của Giáo trình Công nghệ Blockchain. Xem thêm: <a href="index.html">Phòng thí nghiệm minichain</a>, <a href="mat-ma.html">Mã băm và chữ ký số</a>, <a href="kien-truc.html">Kiến trúc minichain</a>.</p>
-<p class="canh"><strong>Không gửi tiền thật tới địa chỉ trên trang này.</strong> Các địa chỉ có định dạng thật nhưng khóa bí mật hiện công khai trên màn hình. Trang không có ô nhập khóa hay cụm từ; đừng nhập cụm từ của ví thật vào bất kỳ trang web nào.</p></header>
-
-<section><h2>Từ bit ngẫu nhiên tới 12 từ</h2>
+@media(max-width:1000px){.tu{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tu>div{padding:8px}.ds button{grid-template-columns:minmax(0,1fr)}}
+</style></head><body data-trang="vi">
+<script src="chung.js"></script>
+<main><h1>Địa chỉ ví</h1>
+<p class="dan">Đi từ một dãy bit ngẫu nhiên tới cụm từ khôi phục, cây khóa và địa chỉ trên năm nền tảng. Lý thuyết ở Chương 3.</p>
+<p class="canh"><strong>Không gửi tiền thật tới địa chỉ trên trang này.</strong> Các địa chỉ có định dạng thật nhưng khóa bí mật hiện công khai trên màn hình. Trang không có ô nhập khóa hay cụm từ; đừng nhập cụm từ của ví thật vào bất kỳ trang web nào.</p>
+<section id="cum-tu" data-the="Cụm từ khôi phục"><h2>Từ bit ngẫu nhiên tới 12 từ</h2>
 <p>Bấm vào một ô để lật bit. Mỗi nhóm 11 bit là số thứ tự của một từ trong danh sách 2048 từ của BIP-39. Bốn ô cam ở nhóm cuối là bit kiểm tra, lấy từ SHA-256 của 128 bit ngẫu nhiên.</p>
 <div class="hang"><button class="chinh" id="nn">Tạo ngẫu nhiên</button><button id="mau">Mẫu trong sách</button><button id="mau0">Toàn bit 0</button></div>
 <div class="tu" id="tu"></div>
 <div class="mat"><h3>Chép sai một từ</h3><p>Người dùng chép nhầm một từ thành từ khác trong danh sách. Phần mềm ví tính lại bốn bit kiểm tra để phát hiện.</p>
 <div class="hang"><button id="saitu">Đổi một từ ngẫu nhiên</button><button id="sai500">Thử 500 lần</button></div><div id="kqtu" role="status"></div></div></section>
-
-<section><h2>Từ cụm từ tới cây khóa</h2>
+<section id="cay-khoa" data-the="Cây khóa"><h2>Từ cụm từ tới cây khóa</h2>
 <p>Cụm từ đi qua 2048 vòng HMAC-SHA512 để thành hạt giống 64 byte. Từ hạt giống, ví suy ra mọi khóa theo một đường dẫn. Chỉ cần sao lưu cụm từ là khôi phục được mọi địa chỉ bên dưới.</p>
 <div class="hang"><label>Loại địa chỉ<select id="loai"></select></label><label class="rong">Mật khẩu phụ (tùy chọn)<input id="mk" maxlength="40" placeholder="để trống" autocomplete="off"></label></div>
 <p class="ma" id="hat"></p>
 <div class="cay" id="cay"></div>
-<p>Khung liền là nhánh cứng, tính con cần khóa bí mật của cha. Khung nét đứt là nhánh thường, tính được địa chỉ con chỉ từ khóa công khai. Bấm vào một địa chỉ để xem cách tính ở phần dưới.</p>
+<p>Khung liền là nhánh cứng, tính con cần khóa bí mật của cha. Khung nét đứt là nhánh thường, tính được địa chỉ con chỉ từ khóa công khai. Bấm vào một địa chỉ để xem cách tính từng bước.</p>
 <div class="ds" id="ds"></div></section>
-
-<section id="s3"><h2>Từ khóa bí mật tới địa chỉ</h2>
+<section id="dia-chi" data-the="Từ khóa tới địa chỉ"><h2>Từ khóa bí mật tới địa chỉ</h2>
 <p>Cùng một dãy 32 byte cho những địa chỉ khác nhau tùy nền tảng. Mỗi nền tảng chọn đường cong, hàm băm và cách viết riêng.</p>
 <div class="hang"><button id="khoasach">Khóa mẫu trong sách</button><button id="khoann">Khóa ngẫu nhiên</button><span id="nguon"></span></div>
 <div class="kieu" id="kieu" role="group" aria-label="Nền tảng"></div>
@@ -62,13 +42,12 @@ footer{color:var(--mo);font-size:14px}
 <div class="mat"><h3 id="tendc"></h3><div class="dc" id="dc"></div>
 <div id="gosai"><h3>Gõ sai một ký tự</h3><p>Sửa địa chỉ trong ô, hoặc để trang đổi một ký tự bất kỳ, sau đó xem ví có phát hiện được không.</p>
 <div class="hang"><label class="rong">Địa chỉ người gửi gõ<input id="go" class="ma" spellcheck="false" autocomplete="off"></label></div>
-<div class="hang"><button id="doi">Đổi một ký tự</button><button id="phuc">Khôi phục</button></div><div class="kq" id="kqdc" role="status"></div><p id="gtdc"></p></div></div></div></section>
-
-<footer><p>Mọi phép tính chạy trong trình duyệt, trang không gửi dữ liệu đi đâu. Mã dùng để học, chưa chạy trong thời gian hằng và chưa được kiểm định.</p></footer>
+<div class="hang"><button id="doi">Đổi một ký tự</button><button id="phuc">Khôi phục</button></div><div class="kq" id="kqdc" role="status"></div><p id="gtdc"></p></div></div></div></section></main>
 <script src="minichain.js"></script><script src="tu-bip39.js"></script><script src="vi.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), { TU, KIEU, BANG, cumTu, cumDung, hatGiong, theoDuong, con, taoDiaChi, kiemDiaChi, b32 } = Vi;
+UI.taoThe(document.querySelector("main"));
+const { $ } = UI, { TU, KIEU, BANG, cumTu, cumDung, hatGiong, theoDuong, con, taoDiaChi, kiemDiaChi, b32 } = Vi;
 const ngau = n => crypto.getRandomValues(new Uint8Array(n)), chonSo = n => Math.floor(Math.random() * n);
 
 // --- 1. cụm từ ---
@@ -104,7 +83,7 @@ async function ve2() {
 }
 $("loai").onchange = ve2;
 let henMk = 0; $("mk").oninput = () => { clearTimeout(henMk); henMk = setTimeout(ve2, 250); };
-$("ds").onclick = ev => { const x = ev.target.closest("button"); if (!x) return; datKhoa(khoaCay[x.dataset.i], "Khóa " + x.firstChild.textContent, $("loai").value); $("s3").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+$("ds").onclick = ev => { const x = ev.target.closest("button"); if (!x) return; datKhoa(khoaCay[x.dataset.i], "Khóa " + x.firstChild.textContent, $("loai").value); UI.moThe("dia-chi"); UI.cuon(document.querySelector("[role=tablist]")); };
 
 // --- 3. địa chỉ ---
 let bm, kieu = "p2wpkh", kq, hien = 1;

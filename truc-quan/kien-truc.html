@@ -1,53 +1,35 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Kiến trúc minichain</title>
+<title>Kiến trúc nút | Thí nghiệm Blockchain</title>
+<meta name="description" content="Các phần bên trong một nút minichain và đường đi của một giao dịch, kèm mã nguồn.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
 <style>
-:root{color-scheme:light;--bg:#e9eaec;--ink:#111214;--mat:#fff;--mo:#5a5e64;--ke:#c3c6cb;--camchu:#b83800;--cam:#ff4f00;--mono:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141517;--ink:#eceef0;--mat:#1f2124;--mo:#a3a8af;--ke:#3a3e44;--camchu:#ff8a57}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-header,section,footer{padding:20px max(4vw,16px)}header>*,section>*,footer>*{max-width:1240px;margin-inline:auto}
-section{border-top:1px solid var(--ke);padding-block:32px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:500;margin-block:8px 6px;letter-spacing:-.02em}
-h2{font-size:26px;line-height:1.2;font-weight:500;margin-block:0 8px}h3{font-size:17px;margin:0 0 6px}
-p{margin-block:0 12px}section>p,header p{padding-right:max(0px,calc(100% - 78ch))}a{color:var(--camchu)}
-button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--ke);background:var(--mat);border-radius:6px;padding:6px 12px}
-button{cursor:pointer;font-weight:500}button:hover{border-color:var(--ink)}button.chinh{background:var(--cam);border-color:var(--cam);color:#111}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
-input[type=range]{padding:0;accent-color:var(--cam);width:100%;border:0;background:none}
-.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-block:0 16px}.hang label{display:grid;gap:3px;font-size:14px;color:var(--mo)}.hang label.rong{flex:1 1 240px}.hang input:not([type=range]),.hang select{color:var(--ink);width:100%}.hang input[type=number]{width:92px}
-.mat{background:var(--mat);border-radius:8px;padding:16px}
-.ma{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
-.hai{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.hai{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.cuon+.hai{margin-top:20px}
 .cuon{overflow-x:auto;background:var(--mat);border-radius:8px;padding:8px}.cuon svg{display:block;width:100%}#nut{min-width:860px}#dt{min-width:560px}
 svg .khung{fill:none;stroke:var(--ink);stroke-width:2}svg .tennut{font-size:20px;font-weight:700}svg text{fill:var(--ink);text-anchor:middle;font-size:16px}svg .m{font:12.5px var(--mono);fill:var(--mo)}
 #dt text{font-size:21px}#dt .m{font-size:15px}svg g[tabindex]{cursor:pointer}svg g rect{fill:var(--bg);stroke:var(--mo);stroke-width:1.5}svg g:hover rect{stroke:var(--ink)}svg g:focus-visible{outline:none}svg g:focus-visible rect{stroke:var(--cam);stroke-width:4}svg g text:first-of-type{font-weight:700}
 svg .sang rect{fill:var(--cam);stroke:var(--cam)}svg .sang text{fill:#111}svg .chon rect{stroke:var(--cam);stroke-width:4}svg .mo{opacity:.3}
 svg .noi{stroke:var(--mo);stroke-width:1.6;fill:none}svg .noi.di{stroke:var(--cam);stroke-width:4}svg .goi{fill:var(--cam);stroke:var(--mat);stroke-width:3}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 12px;font-size:15px}dt{color:var(--mo)}dd{margin:0;overflow-wrap:anywhere}
 .tien{display:flex;gap:6px;margin-bottom:12px}.tien i{flex:1;height:6px;border-radius:3px;background:var(--ke)}.tien .xong{background:var(--cam)}
-footer{color:var(--mo);font-size:14px}
 @media(max-width:820px){.hai{grid-template-columns:minmax(0,1fr)}}
-</style></head><body>
-<header><h1>Kiến trúc minichain</h1>
-<p>Theo một giao dịch từ lúc An ký cho tới khi nằm trong sổ của hai nút. Số liệu do trang tính thật, trùng với bước 1 của <a href="index.html">Phòng thí nghiệm minichain</a>. Xem thêm: <a href="mat-ma.html">Mã băm và chữ ký số</a>, <a href="vi.html">Tạo địa chỉ ví</a>.</p></header>
-<section><h2>Bên trong một nút</h2>
-<p>Bấm vào một phần để xem vai trò và mở mã nguồn, hoặc chạy từng bước để xem dữ liệu đi qua các phần.</p>
+</style></head><body data-trang="kien-truc">
+<script src="chung.js"></script>
+<main><h1>Kiến trúc nút</h1>
+<p class="dan">Theo một giao dịch từ lúc An ký cho tới khi nằm trong sổ của hai nút. Lý thuyết ở các Chương 4, 5, 6 và Phụ lục D.</p>
+<section id="mot-nut" data-the="Bên trong một nút"><p>Bấm vào một phần để xem vai trò và mở mã nguồn, hoặc chạy từng bước để xem dữ liệu đi qua các phần.</p>
 <div class="hang"><button class="chinh" id="tiep">Bước tiếp theo</button><button id="lui">Lùi một bước</button><button id="tu">Chạy tự động</button><button id="lai">Làm lại</button></div>
 <div class="tien" id="tien" aria-hidden="true"></div>
 <div class="cuon" id="cuon"><svg id="nut" viewBox="0 0 1140 440" role="group" aria-label="Sơ đồ các phần của một nút"></svg></div>
 <div class="hai"><div id="buoc" role="status"></div><div class="mat" id="phan"></div></div></section>
-<section><h2>Các mô-đun của lõi</h2>
-<p>Mũi tên đi từ mô-đun dùng tới mô-đun được dùng. Bấm vào một mô-đun để thấy những tệp cần đọc trước.</p>
-<div class="hai"><div class="cuon"><svg id="dt" viewBox="45 0 830 465" role="group" aria-label="Quan hệ giữa các mô-đun"></svg></div><div class="mat" id="mdct"></div></div></section>
-<footer><p>Mã nguồn Python của minichain dùng để học, không dùng cho tài sản thật.</p></footer>
+<section id="mo-dun" data-the="Các mô-đun mã nguồn"><p>Mũi tên đi từ mô-đun dùng tới mô-đun được dùng. Bấm vào một mô-đun để thấy những tệp cần đọc trước.</p>
+<div class="hai"><div class="cuon"><svg id="dt" viewBox="45 0 830 465" role="group" aria-label="Quan hệ giữa các mô-đun"></svg></div><div class="mat" id="mdct"></div></div></section></main>
 <script src="minichain.js"></script><script src="kien-truc.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), { PHAN, NOI, MO_DUN } = KienTruc;
-const giam = matchMedia("(prefers-reduced-motion: reduce)");
+UI.taoThe(document.querySelector("main"));
+const { $, giam } = UI, { PHAN, NOI, MO_DUN } = KienTruc;
 const MA = "https://github.com/DangTuanVK/giao-trinh-blockchain-code/blob/main/minichain/";
 
 // --- chạy thật kịch bản: An chuyển 30 cho Bình, A đào khối 1, B nhận khối ---
