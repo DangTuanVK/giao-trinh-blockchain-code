@@ -1,0 +1,23 @@
+khóa chung Q: 0254728742ed85a2
+  An    D 0340ae1c82cb9c60 C 031dc774f072c9af hợp lệ: True
+  Bình  D 02c02ae7279bb726 C 02fcbaf2e415d10a hợp lệ: True
+  Chi   D 030af355c0cd8b51 C 030cbee19ed3de4f hợp lệ: True
+  Dung  D 0275161576ab149b C 0353185b365e5d9b hợp lệ: True
+  Em    D 036a0593229efff2 C 02c1c9270475f0ab hợp lệ: True
+phần giải mã đúng: [True, True, True]
+1 người giữ khóa mở được: None
+2 người giữ khóa mở được: None
+3 người giữ khóa mở được: 3
+Dung mã hóa số 5, hợp lệ: False
+  nếu bỏ qua kiểm tra, tổng: 7
+Bình chép phiếu của An, hợp lệ: False
+cả ba thông đồng, phiếu của An: 1
+
+nullifier
+  gốc 1638c807de088e0b
+  Ngân sách 2027 An    1 688ed4a773a0b7d9 chấp nhận
+  Ngân sách 2027 Bình  0 94cc07b426acb8e0 chấp nhận
+  Ngân sách 2027 An    0 688ed4a773a0b7d9 từ chối: đã bỏ phiếu
+  Ngân sách 2027 Giang 1 d3821da2a042bb60 từ chối: chứng minh sai
+  Bầu lớp trưởng An    1 f7f280e487e1c7b5 chấp nhận
+  kết quả [1, 1] [0, 1]

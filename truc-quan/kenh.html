@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Kênh thanh toán | Thí nghiệm Blockchain</title>
+<meta name="description" content="Mở kênh, trả tiền ngoài chuỗi, công bố trạng thái cũ và bị phạt, trả qua nút trung gian, đo khả năng đi qua của một tuyến.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.cot{display:flex;height:64px;border-radius:6px;overflow:hidden;font-weight:700}.cot div{display:grid;place-items:center;overflow:hidden;white-space:nowrap;transition:flex-grow .3s}.cot .a{background:var(--ink);color:var(--mat)}.cot .b{background:var(--cam);color:#111}.cot .m{background:var(--ke);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--ke)}th{font-weight:400;color:var(--mo);border:0}td button{min-height:36px;padding:2px 10px;font-size:14px}.cuon{overflow:auto;max-height:420px}
+#hinh2 svg{display:block;width:100%}#hinh2 text{font-size:14px;fill:var(--ink)}#hinh2 .nho{fill:var(--mo)}#hinh2 .o{fill:var(--mat);stroke:var(--ink);stroke-width:2}#hinh2 .day{stroke:var(--ke);stroke-width:3}#hinh2 .khoa{stroke:var(--ink);stroke-width:3;stroke-dasharray:6 5}#hinh2 .xong{stroke:var(--cam);stroke-width:5}#hinh2 .truc{stroke:var(--mo);stroke-width:2}#hinh2 .moc{stroke:var(--ink);stroke-width:2}#hinh2 .nay{fill:var(--cam)}#hinh2 .dam{font-weight:700}
+.kenh3{display:grid;gap:10px;margin-bottom:12px}.kenh3>div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;font-size:15px}.th{position:relative;height:34px;border-radius:6px;overflow:hidden;background:var(--ke)}.th i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.th.kem i{background:var(--cam)}.th b{position:absolute;top:0;bottom:0;border-left:3px dashed var(--mo)}
+</style></head><body data-trang="kenh">
+<script src="chung.js"></script>
+<main><h1>Kênh thanh toán</h1>
+<p class="dan">Hai bên khóa tiền trên chuỗi một lần, sau đó trả cho nhau nhiều lần mà không ghi gì lên chuỗi. Lý thuyết ở Chương 14, mục Kênh thanh toán và Lightning.</p>
+<section id="hai-ben" data-the="Kênh hai bên"><h2>Trả ngoài chuỗi, chỉ mở và đóng kênh trên chuỗi</h2>
+<div id="doan1"></div>
+<div class="cot" id="cot1" role="img"></div><p id="loi1" style="margin:8px 0 16px"></p>
+<div class="hang" id="tra"><label>Số tiền<input type="number" id="so1" min="1" max="80" value="10"></label><button class="chinh" id="ab">An trả Bình</button><button id="ba">Bình trả An</button><button id="nghin">Trả qua lại 1.000 lần</button></div>
+<div class="hang"><button id="hoptac">Đóng hợp tác</button><button id="donphuong">An đóng đơn phương</button><button id="phat">Bình phạt</button><button id="cho144">Chờ 144 khối, An rút</button><button id="moi1">Mở kênh mới</button></div>
+<div class="hai"><div><h3>Bản cam kết An giữ</h3><div class="cuon"><table><thead><tr><th>Số</th><th>An</th><th>Bình</th><th>Bí mật thu hồi Bình giữ</th><th></th></tr></thead><tbody id="ds1"></tbody></table></div></div>
+<div><h3>Trên chuỗi</h3><p class="kq" id="kq1" role="status" style="margin-top:0"></p><p id="gt1"></p><dl id="dl1"></dl></div></div>
+</section>
+<section id="trung-gian" data-the="Qua nút trung gian"><h2>An trả Chi qua Bình bằng khóa băm có hạn</h2>
+<div id="doan2"></div>
+<p>An khóa 101 cho Bình, Bình khóa 100 cho Chi, cả hai cùng dùng một mã băm H. Ai đưa ra R với SHA-256(R) = H trước hạn thì lấy được tiền; quá hạn, người khóa lấy lại.</p>
+<div class="hang"><label class="rong"><span id="nm2"></span><input type="range" id="mo2" min="0" max="110" value="50"></label><label class="rong"><span id="nt2"></span><input type="range" id="tre2" min="1" max="60" value="6"></label><label class="rong"><span id="nh2"></span><input type="range" id="han2" min="100" max="160" step="5" value="140"></label><button class="chinh" id="chay2">Chạy</button></div>
+<div class="mat" id="hinh2"></div>
+<p class="kq" id="kq2" role="status"></p><p id="gt2"></p>
+</section>
+<section id="di-qua" data-the="Khả năng đi qua"><h2>Một tuyến chỉ đi qua khi mọi kênh còn đủ tiền ở đúng phía</h2>
+<div id="doan3"></div>
+<p>Tuyến gồm ba kênh, mỗi kênh có dung lượng 1 triệu sat. Người gửi biết dung lượng nhưng không biết số dư ở mỗi phía, nên giả định mọi mức số dư đều có cơ hội như nhau.</p>
+<div class="hang"><label class="rong"><span id="na3"></span><input type="range" id="a3" min="10000" max="900000" step="10000" value="300000"></label><label class="rong"><span id="nm3"></span><input type="range" id="m3" min="1" max="8" value="1"></label><button class="chinh" id="thu3">Thử một lần</button><button id="chay3">Thử 10.000 lần</button></div>
+<div class="hai"><div><h3>Lần thử gần nhất, tuyến thứ nhất</h3><div class="kenh3" id="k3"></div><p id="gt3"></p></div>
+<div><div class="so" id="p3"></div><dl id="dl3"></dl></div></div>
+</section></main>
+<script src="minichain.js"></script><script src="kenh.js"></script>
+<script>
+{
+const { $, vn, lap, dung, doan } = UI, T = KenhTT, dat = (i, v) => { $(i).value = v; };
+const pt = p => (p > 0 && p < .001 ? "dưới 0,1" : vn(100 * p)) + "%", nguyen = x => x.toLocaleString("vi-VN", { maximumFractionDigits: 0 });
+UI.taoThe(document.querySelector("main"));
+
+// --- kênh hai bên ---
+let k, tin;
+const moKenh = () => { k = new T.Kenh(); tin = ["Kênh đang mở", "An góp 60 và Bình góp 20 bằng một giao dịch trên chuỗi. Tiền trong kênh chỉ chi được khi có chữ ký của cả hai."]; };
+const xong = () => !!(k.dong || k.xong);
+function ve1() {
+  const [a, b] = k.nay, d = k.dong, con = !xong();
+  $("cot1").innerHTML = con ? `<div class="a" style="flex:${a} 0 0px">${a > 8 ? "An " + a : a || ""}</div><div class="b" style="flex:${b} 0 0px">${b > 8 ? "Bình " + b : b || ""}</div>` : `<div class="m" style="flex:1">Kênh đã đóng</div>`;
+  $("cot1").setAttribute("aria-label", con ? `Trong kênh An có ${a}, Bình có ${b}` : "Kênh đã đóng");
+  $("loi1").textContent = con ? `Dung lượng 80. Đã trả ${vn(k.tt.length - 1)} lần.` : `Kênh đã trả ${vn(k.tt.length - 1)} lần trước khi đóng.`;
+  const n = k.tt.length, tu = Math.max(0, n - 30);
+  $("ds1").innerHTML = k.tt.slice(tu).map((s, j) => { const i = tu + j, bm = k.nhan[1].get(i); return `<tr><td>${vn(i)}</td><td>${s[0]}</td><td>${s[1]}</td><td>${bm ? `<code>${hex(bm).slice(0, 10)}…</code>` : "chưa có"}</td><td>${con ? `<button data-n="${i}">An công bố</button>` : d && d.n === i ? "<b>đã công bố</b>" : ""}</td></tr>`; }).reverse().join("") + (tu ? `<tr><td colspan="5">và ${vn(tu)} bản cũ hơn</td></tr>` : "");
+  $("kq1").textContent = tin[0]; $("kq1").className = "kq" + (tin[2] ? " sai" : ""); $("gt1").textContent = tin[1];
+  $("dl1").innerHTML = `<dt>Số dư của An</dt><dd>${k.du[0]}</dd><dt>Số dư của Bình</dt><dd>${k.du[1]}</dd><dt>${con ? "Trong kênh" : "Đang bị khóa"}</dt><dd>${con ? 80 : d ? d.so : 0}</dd><dt>Giao dịch trên chuỗi</dt><dd>${k.soGd}</dd>`;
+  for (const i of ["ab", "ba", "nghin", "hoptac", "donphuong", "so1"]) $(i).disabled = !con;
+  $("phat").disabled = $("cho144").disabled = !(d && d.so);
+}
+function tra(i) {
+  const so = Math.floor(Number($("so1").value));
+  try { k.tra(i, so); tin = ["Kênh đang mở", `${T.TEN[i]} trả ${so}. Hai bên ký bản số ${k.tt.length - 1}, sau đó trao cho nhau bí mật thu hồi của bản số ${k.tt.length - 2}. Chuỗi không nhận thêm giao dịch nào.`]; }
+  catch (e) { tin = ["Không trả được", `${T.TEN[i]} chỉ có ${k.nay[i]} trong kênh. Số tiền phải từ 1 tới mức đó.`, 1]; }
+  ve1();
+}
+function congBo(n) {
+  const cu = n < k.tt.length - 1; k.phat(0, n);
+  tin = [cu ? `An công bố bản cũ số ${n}` : "An đóng bằng bản mới nhất", `Phần của Bình trong bản này là ${k.tt[n][1]}, được trả ngay. Phần của An là ${k.tt[n][0]}, bị khóa 144 khối. ` + (cu ? "Trong thời gian đó, Bình có thể phạt vì đã giữ bí mật thu hồi của bản này." : "Bình chưa có bí mật thu hồi của bản mới nhất nên không phạt được."), cu]; ve1();
+}
+$("ds1").onclick = e => { const n = e.target.dataset.n; if (n !== undefined) congBo(Number(n)); };
+$("ab").onclick = () => tra(0); $("ba").onclick = () => tra(1); $("donphuong").onclick = () => congBo(k.tt.length - 1);
+const nghin = () => { for (let i = 0; i < 1000; i++) k.nay[0] ? k.tra(0, 1) : k.tra(1, 80); tin = ["Kênh đang mở", `Vừa trả thêm 1.000 lần. Trên chuỗi vẫn chỉ có ${k.soGd} giao dịch.`]; ve1(); };
+$("nghin").onclick = nghin;
+$("hoptac").onclick = () => { k.dongHopTac(); tin = ["Đã đóng hợp tác", "Hai bên cùng ký một giao dịch chia số dư theo bản mới nhất. Không bên nào phải chờ."]; ve1(); };
+const phat = () => { tin = k.trungPhat() ? ["Bình lấy toàn bộ phần của An", "Bình đưa bí mật thu hồi lên chuỗi và lấy ngay phần đang bị khóa. An mất toàn bộ tiền trong kênh.", 1] : ["Bình không phạt được", "An công bố bản mới nhất. Bí mật thu hồi của bản này chưa được trao cho Bình."]; ve1(); };
+$("phat").onclick = phat;
+$("cho144").onclick = () => { const cu = k.dong.n < k.tt.length - 1; k.cao += 144; k.rut(); tin = cu ? ["Hết hạn, An lấy được tiền của bản cũ", "Bình không theo dõi chuỗi trong 144 khối nên mất quyền phạt. Vì vậy người dùng kênh phải trực tuyến định kỳ hoặc thuê một bên theo dõi hộ.", 1] : ["An rút được phần của mình", "Đóng đơn phương cần thêm một giao dịch và 144 khối chờ, khoảng một ngày trên Bitcoin."]; ve1(); };
+$("moi1").onclick = () => { moKenh(); ve1(); };
+const mau = () => { moKenh(); for (const [i, x] of [[0, 25], [1, 5], [0, 30]]) k.tra(i, x); };
+doan("doan1", [
+  { hoi: "An và Bình trả qua lại 1.000 lần trong kênh, sau đó đóng hợp tác. Có bao nhiêu giao dịch được ghi lên chuỗi?", chon: ["2", "1.000", "1.002"], dung: 0,
+    chay(x) { moKenh(); nghin(); setTimeout(() => { $("hoptac").click(); x(); }, UI.giam.matches ? 0 : 900); }, giai: () => `Chuỗi chỉ có ${k.soGd} giao dịch: một giao dịch mở kênh và một giao dịch đóng. Các lần trả là bản cam kết mới mà hai bên ký với nhau.` },
+  { hoi: "Kênh đã qua bốn bản: An có 60, 35, 40 và nay là 10. An công bố bản đầu để lấy lại 60, còn Bình đang theo dõi chuỗi. An nhận được bao nhiêu từ kênh?", chon: ["60", "10", "0"], dung: 2,
+    chay(x) { mau(); congBo(0); setTimeout(() => { phat(); x(); }, UI.giam.matches ? 0 : 1800); }, giai: "An nhận 0. Khi chuyển sang bản mới, An đã trao cho Bình bí mật thu hồi của bản đầu. Bình dùng bí mật này để lấy cả 60 đang bị khóa, cộng với 20 được trả ngay." },
+]);
+
+// --- khóa băm có hạn ---
+let gio = 0;
+const kb = () => { const m = Number($("mo2").value), chi = m > 100 ? null : m, t = Number($("tre2").value), AB = Number($("han2").value); return { chi, t, AB, thay: chi === null ? 0 : chi + t, r: T.htlc({ BC: 100, AB }, chi, chi === null ? 0 : chi + t) }; };
+function ve2() {
+  const { chi, t, AB, thay, r } = kb(), W = Math.max(330, $("hinh2").clientWidth - 32 || 1100), X = b => 14 + b / 165 * (W - 28), P = [44, W / 2, W - 44], toiMo = chi !== null && gio >= chi, toiThay = chi !== null && gio >= thay;
+  const nhanBC = r.nhan && toiMo, nhanAB = r.dung && toiThay, traBC = !nhanBC && gio >= 100, traAB = !nhanAB && gio >= AB;
+  const canh = (i, so, xg, tl) => `<path class="${xg ? "xong" : tl ? "day" : "khoa"}" d="M${P[i] + 32} 60H${P[i + 1] - 32}"/><text x="${(P[i] + P[i + 1]) / 2}" y="46" text-anchor="middle" class="dam">${xg ? `đã trả ${so}` : tl ? "đã hoàn lại" : `khóa ${so}`}</text>`;
+  const du = [nhanAB ? -101 : 0, (nhanAB ? 101 : 0) - (nhanBC ? 100 : 0), nhanBC ? 100 : 0];
+  let s = `<svg viewBox="0 0 ${W} 240" role="img" aria-label="Khối ${gio}">` + canh(0, 101, nhanAB, traAB) + canh(1, 100, nhanBC, traBC);
+  ["An", "Bình", "Chi"].forEach((n, i) => { s += `<circle class="o" cx="${P[i]}" cy="60" r="30"/><text x="${P[i]}" y="65" text-anchor="middle" class="dam">${n}</text><text x="${P[i]}" y="110" text-anchor="middle">${du[i] > 0 ? "+" : du[i] < 0 ? "−" : ""}${Math.abs(du[i])}</text>`; });
+  s += `<path class="truc" d="M${X(0)} 170H${X(165)}"/>`;
+  const cung = AB === 100, moc = [[100, cung ? "cả hai hết hạn ở khối 100" : "hạn của Chi: khối 100", 217]]; if (!cung) moc.push([AB, "hạn của Bình: khối " + AB, 236]);
+  for (const [b, n, y] of moc) s += `<path class="moc" d="M${X(b)} 160V180"/><text x="${X(b)}" y="${y}" text-anchor="${b > 115 ? "end" : "middle"}" class="nho">${n}</text>`;
+  if (chi !== null) s += `<circle cx="${X(chi)}" cy="170" r="6" fill="var(--ink)"/><text x="${X(chi)}" y="198" text-anchor="${chi < 12 ? "start" : "middle"}">Chi mở</text>`;
+  $("hinh2").innerHTML = s + `<path class="nay" d="M${X(gio)} 160l-8 -14h16z"/><text x="${Math.min(W - 40, Math.max(34, X(gio)))}" y="140" text-anchor="middle" class="dam">khối ${gio}</text></svg>`;
+  $("nm2").textContent = chi === null ? "Chi không mở khóa" : `Chi mở khóa ở khối ${chi}`; $("nt2").textContent = `Bình dùng lại R sau ${t} khối`; $("nh2").textContent = `Hạn của khoản An khóa cho Bình: khối ${AB}`;
+  const het = gio >= 165;
+  $("kq2").className = "kq" + (het && r.nhan && !r.dung ? " sai" : "");
+  $("kq2").textContent = !het ? (gio ? "Đang chạy…" : "Hai khoản tiền đã khóa, chờ Chi mở") : r.dung ? "Chi nhận 100, Bình lãi 1 tiền phí" : r.nhan ? "Bình mất 100" : "Không ai mất tiền";
+  $("gt2").textContent = !het ? (toiMo && r.nhan ? "Chi đã công khai R khi nhận tiền, nên Bình cũng thấy R." : "Chi chưa công khai R.") : r.dung ? "Bình thấy R khi Chi nhận tiền, và dùng lại R trước hạn để lấy 101 của An." : r.nhan ? `Bình trả Chi 100, nhưng tới khối ${thay} mới dùng lại R, khi khoản An khóa đã hết hạn ở khối ${AB}. An lấy lại 101. Hạn phía An phải muộn hơn hạn phía Chi đủ lâu để Bình kịp phản ứng.` : chi === null ? "Quá hạn, Bình lấy lại 100 và An lấy lại 101." : "Chi mở đúng lúc khoản tiền đã hết hạn nên không nhận được.";
+}
+function chay2(x) { gio = 0; ve2(); lap("htlc", 45, () => { gio = Math.min(165, gio + 3); ve2(); if (gio === 165 && x) x(); return gio < 165; }); }
+$("chay2").onclick = () => chay2(); for (const i of ["mo2", "tre2", "han2"]) $(i).oninput = () => { dung("htlc"); gio = 0; ve2(); };
+doan("doan2", [
+  { hoi: "Bình đứng giữa và chuyển tiền hộ. Sau khi Chi nhận 100, Bình lấy tiền của An bằng cách nào?", chon: ["Tin An sẽ trả", "Dùng lại R mà Chi đã công khai", "Nhờ một bên thứ ba xác nhận"], dung: 1,
+    chay(x) { dat("mo2", 50); dat("tre2", 6); dat("han2", 140); chay2(x); }, giai: "Chi chỉ nhận được tiền khi công khai R. Hai khoản khóa dùng chung mã băm H, nên R này cũng mở được khoản An khóa cho Bình." },
+  { hoi: "Hai khoản tiền cùng hết hạn ở khối 100. Chi chờ tới khối 99 mới mở, và Bình cần 6 khối để phản ứng. Ai mất tiền?", chon: ["An", "Bình", "Chi", "Không ai"], dung: 1,
+    chay(x) { dat("mo2", 99); dat("tre2", 6); dat("han2", 100); chay2(x); }, giai: "Bình đã trả Chi 100 nhưng không còn kịp lấy 101 của An. Vì vậy mỗi chặng về phía người gửi phải có hạn muộn hơn chặng kế tiếp. Hãy kéo hạn lên 140 và chạy lại." },
+]);
+
+// --- khả năng đi qua ---
+const DL = [1e6, 1e6, 1e6]; let lan = null, mp3 = null;
+const phan = () => Math.floor(Number($("a3").value) / Number($("m3").value));
+const boc = () => DL.map(c => Math.floor(Math.random() * (c + 1)));
+function motLan() { const p = phan(), m = Number($("m3").value); const t = Array.from({ length: m }, boc); return { t, ok: t.every(x => x.every(d => d >= p)) }; }
+function ve3() {
+  const a = Number($("a3").value), m = Number($("m3").value), p = phan(), q = T.tuyen(DL, p);
+  $("na3").textContent = `Số tiền: ${vn(a)} sat`; $("nm3").textContent = m === 1 ? "Gửi trên một tuyến" : `Chia đều cho ${m} tuyến, mỗi tuyến ${nguyen(p)} sat`;
+  $("p3").innerHTML = `${pt(q ** m)} <small>cơ hội đi qua ngay lần đầu</small>`;
+  $("dl3").innerHTML = `<dt>Một phần, một tuyến</dt><dd>${pt(q)}</dd><dt>Mô phỏng</dt><dd>${mp3 ? `${pt(mp3.k / mp3.n)} sau ${vn(mp3.n)} lần thử` : "chưa chạy"}</dd><dt>Có thêm 2 tuyến dự phòng</dt><dd>${pt(T.itNhat(m + 2, m, q))}</dd>`;
+  $("k3").innerHTML = ["An – Bình", "Bình – Dung", "Dung – Chi"].map((n, i) => { const d = lan ? lan.t[0][i] : null; return `<div><span>${n}</span><div class="th ${d !== null && d < p ? "kem" : ""}" role="img" aria-label="${d === null ? "chưa biết số dư" : `số dư phía gửi ${vn(d)}`}"><i style="width:${d === null ? 0 : d / 1e4}%"></i><b style="left:${p / 1e4}%"></b></div></div>`; }).join("");
+  $("gt3").textContent = !lan ? "Vạch đứt là số tiền cần đi qua. Hãy thử một lần để bốc ngẫu nhiên số dư." : lan.ok ? "Đi qua. Mọi kênh đều còn đủ tiền ở phía gửi." : lan.t[0].every(d => d >= p) ? "Tuyến này đi qua, nhưng một tuyến khác bị kẹt nên cả khoản trả bị hủy." : "Không đi qua. Thanh màu cam là kênh thiếu tiền ở phía gửi.";
+}
+function nhieu(x) { mp3 = { n: 0, k: 0 }; lap("dq", 40, () => { for (let i = 0; i < 400; i++) { lan = motLan(); mp3.n++; mp3.k += lan.ok; } ve3(); if (mp3.n >= 1e4 && x) x(); return mp3.n < 1e4; }); }
+$("thu3").onclick = () => { lan = motLan(); ve3(); }; $("chay3").onclick = () => nhieu();
+$("a3").oninput = $("m3").oninput = () => { dung("dq"); lan = mp3 = null; ve3(); };
+addEventListener("resize", ve2);
+doan("doan3", [
+  { hoi: "Mỗi kênh có dung lượng 1 triệu sat. Trả 500.000 sat qua ba kênh thì cơ hội đi qua là bao nhiêu?", chon: ["Khoảng 100%", "Khoảng 50%", "Khoảng 12%"], dung: 2,
+    chay(x) { dat("a3", 500000); dat("m3", 1); nhieu(x); }, giai: () => `Công thức cho ${pt(T.tuyen(DL, 5e5))}. Mỗi kênh còn đủ tiền với xác suất khoảng một nửa, và cả ba kênh phải cùng đủ. Dung lượng công khai không cho biết tiền đang nằm ở phía nào.` },
+  { hoi: "Trả 600.000 sat. Chia thành 4 phần đi 4 tuyến khác nhau, cơ hội cả 4 phần cùng đi qua thay đổi thế nào so với một tuyến?", chon: ["Tăng, khoảng 6% lên 14%", "Giảm, vì cần nhiều tuyến hơn", "Không đổi"], dung: 0,
+    chay(x) { dat("a3", 600000); dat("m3", 4); nhieu(x); }, giai: () => `Một tuyến cho ${pt(T.tuyen(DL, 6e5))}, bốn tuyến cho ${pt(T.tuyen(DL, 15e4) ** 4)}. Khi có thêm hai tuyến dự phòng để thay phần bị kẹt, cơ hội lên ${pt(T.itNhat(6, 4, T.tuyen(DL, 15e4)))}.` },
+]);
+moKenh(); ve1(); ve2(); ve3();
+}
+</script></body></html>

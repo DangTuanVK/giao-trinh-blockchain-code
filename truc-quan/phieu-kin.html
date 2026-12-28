@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Bỏ phiếu kín | Thí nghiệm Blockchain</title>
+<meta name="description" content="Đếm phiếu mà không mở từng lá phiếu, chặn bỏ phiếu hai lần mà không biết ai bỏ, chuyển tiền kín bằng phiếu và nullifier.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--ke);vertical-align:middle}th{font-weight:400;color:var(--mo);border:0}.cuon{overflow-x:auto}#b1{min-width:640px}td select{height:44px;padding-block:0}td .do{color:var(--camchu);font-weight:700}
+.tich{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tich button[aria-pressed=true]{background:var(--ink);color:var(--mat)}
+.the{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font:14px var(--mono)}.the span{background:var(--mat);border-radius:6px;padding:8px 12px}
+</style></head><body data-trang="phieu-kin">
+<script src="chung.js"></script>
+<main><h1>Bỏ phiếu kín</h1>
+<p class="dan">Sổ cái công khai mà lá phiếu vẫn kín: có thể che nội dung lá phiếu, hoặc che người bỏ. Trang dùng các công cụ ở Chương 15: cam kết, chứng minh không tiết lộ tri thức và nullifier.</p>
+<section id="che-phieu" data-the="Che lá phiếu"><h2>Cộng các lá phiếu đang mã hóa, chỉ mở tổng</h2>
+<div id="doan1"></div>
+<p>Năm cử tri mã hóa lựa chọn của mình bằng một khóa chung. Khóa bí mật chia cho ba người giữ, mỗi người một phần. Sổ ghi tên cử tri và lá phiếu mã hóa.</p>
+<div class="cuon"><table id="b1"><thead><tr><th>Cử tri</th><th>Lựa chọn, chỉ cử tri biết</th><th>Lá phiếu trên sổ</th><th>Chứng minh lá phiếu là 0 hoặc 1</th></tr></thead><tbody id="ds1"></tbody></table></div>
+<div class="hang" style="margin-top:16px"><button class="chinh" id="ma">Mã hóa và gửi năm lá phiếu</button><button id="kiem" aria-pressed="true">Sổ có kiểm chứng minh</button></div>
+<div class="hai"><div><h3>Người giữ khóa tham gia mở</h3><div class="tich" id="giu"></div><div class="hang"><button id="mo">Mở tổng</button><button id="moAn">Mở riêng lá phiếu của An</button></div></div>
+<div><p class="kq" id="kq1" role="status" style="margin-top:0"></p><p id="gt1"></p></div></div>
+</section>
+<section id="che-nguoi" data-the="Che người bỏ"><h2>Mỗi cử tri một phiếu, sổ không ghi tên</h2>
+<div id="doan2"></div>
+<p>Sổ có danh sách thẻ của năm cử tri, mỗi thẻ là mã băm của một bí mật. Khi bỏ phiếu, cử tri chứng minh mình có một thẻ trong danh sách và công bố nullifier, là mã băm của bí mật và tên cuộc bỏ phiếu.</p>
+<div class="hang"><label>Người bỏ<select id="ai"></select></label><label>Cuộc bỏ phiếu<select id="cuoc"></select></label><label>Lựa chọn<select id="chon"><option value="1">Đồng ý</option><option value="0">Không đồng ý</option></select></label><button class="chinh" id="bo">Bỏ phiếu</button><button id="lai2">Làm lại</button></div>
+<div class="hai"><div><h3>Chỉ người bỏ biết</h3><dl id="rieng"></dl></div><div><p class="kq" id="kq2" role="status" style="margin-top:0"></p><p id="gt2"></p></div></div>
+<h3 style="margin-top:16px">Sổ ghi</h3><div class="cuon"><table><thead><tr><th>Cuộc bỏ phiếu</th><th>Nullifier</th><th>Lựa chọn</th></tr></thead><tbody id="so2"></tbody></table></div><p id="dem2" style="margin-top:12px"></p>
+<p>Trang kiểm trực tiếp trên bí mật của người bỏ. Hệ thống thật thay bước này bằng một chứng minh zk-SNARK để nút không nhìn thấy bí mật.</p>
+</section>
+<section id="chuyen-tien" data-the="Chuyển tiền kín"><h2>Tiền là phiếu trong cây Merkle, chi tiêu bằng nullifier</h2>
+<div id="doan3"></div>
+<p>Cùng ý tưởng nullifier được dùng để che giao dịch tiền. Quỹ có bốn phiếu: An 100, Bình 20, Chi 100, Dung 5. Tiền vào phải bằng tiền ra.</p>
+<div class="hang"><label>Người chi<select id="chu3"></select></label><label>Phiếu dùng<select id="ph3"></select></label><label>Trả cho<select id="toi3"></select></label><label>Số tiền trả<input type="number" id="tra3" min="0" value="30"></label><label>Tiền giữ lại<input type="number" id="giu3" min="0" value="70"></label><button class="chinh" id="chi3">Gửi</button><button id="lai3">Làm lại</button></div>
+<p class="kq" id="kq3" role="status"></p><p id="gt3"></p>
+<div class="hai"><div><h3>Mạng nhìn thấy</h3><dl id="mang3"></dl></div><div><h3>Chỉ người chi biết</h3><dl id="rieng3"></dl></div></div>
+<h3 style="margin-top:16px">Các phiếu trong cây, theo mắt của mạng</h3><div class="the" id="cay3"></div>
+</section></main>
+<script src="minichain.js"></script><script src="tu-bip39.js"></script><script src="vi.js"></script><script src="merkle.js"></script><script src="bo-phieu.js"></script>
+<script>
+{
+const { $, lap, dung, doan } = UI, V = BoPhieu, dat = (i, v) => { $(i).value = v; };
+const ngauSo = () => tuByte(crypto.getRandomValues(new Uint8Array(32))) % (V.E.n - 1n) + 1n, ngauByte = () => crypto.getRandomValues(new Uint8Array(32));
+const ng = (b, n = 12) => `<code>${hex(b).slice(0, n)}…</code>`, chua = "<span style='color:var(--mo)'>chưa gửi</span>";
+UI.taoThe(document.querySelector("main"));
+const TEN = ["An", "Bình", "Chi", "Dung", "Em"];
+
+// --- cách 1 ---
+const GIU = ["Người giữ 1", "Người giữ 2", "Người giữ 3"], khoa = GIU.map(ngauSo), Q = khoa.reduce((a, s) => V.E.cong(a, V.nhan(s)), null);
+let chon = [1, 0, 1, 1, 0], phieu = [], kiem = true; const thamGia = new Set([0, 1, 2]);
+const kq1 = (a, b, sai) => { $("kq1").textContent = a; $("gt1").textContent = b; $("kq1").className = "kq" + (sai ? " sai" : ""); };
+function ve1() {
+  $("ds1").innerHTML = TEN.map((t, i) => { const p = phieu[i]; return `<tr><td>${t}</td><td><select data-i="${i}" aria-label="Lựa chọn của ${t}">${[[1, "Đồng ý"], [0, "Không đồng ý"], [5, "Gian lận: ghi số 5"]].map(([v, n]) => `<option value="${v}" ${chon[i] === v ? "selected" : ""}>${n}</option>`).join("")}</select></td><td>${p ? `D ${ng(V.nen(p.D), 10)} C ${ng(V.nen(p.C), 10)}` : chua}</td><td>${!p ? "" : p.ok ? "đúng" : `<span class="do">sai${kiem ? ", bị loại" : ", vẫn được nhận"}</span>`}</td></tr>`; }).join("");
+  $("kiem").setAttribute("aria-pressed", kiem); $("kiem").textContent = kiem ? "Sổ có kiểm chứng minh" : "Sổ không kiểm chứng minh";
+  $("giu").innerHTML = GIU.map((g, i) => `<button data-i="${i}" aria-pressed="${thamGia.has(i)}">${g}</button>`).join("");
+  $("mo").disabled = $("moAn").disabled = phieu.length < 5;
+}
+function xoa1() { dung("mh"); phieu = []; ve1(); kq1("Chưa có lá phiếu nào", "Hãy mã hóa và gửi năm lá phiếu."); }
+function ma(x) { xoa1(); kq1("Đang mã hóa…", ""); lap("mh", 120, () => { const i = phieu.length, p = V.bo(Q, chon[i], TEN[i], ngauSo); p.ok = V.kiemPhieu(Q, p); phieu.push(p); ve1(); if (i < 4) return; kq1("Đã nhận năm lá phiếu", "Người xem sổ biết ai đã bỏ phiếu, nhưng không đọc được lựa chọn của từng người."); if (x) x(); return false; }); }
+const phan = D => [...thamGia].map(i => V.nhan(khoa[i], D)), nhanPhieu = () => phieu.filter(p => p.ok || !kiem);
+function mo() {
+  const ds = nhanPhieu(), [D, C] = V.tong(ds), t = V.mo(C, phan(D), 25), n = thamGia.size;
+  if (t === null) return kq1("Không mở được", `Mới có ${n} trên 3 phần khóa. Phần còn thiếu che tổng như một số ngẫu nhiên, nên không suy ra được kết quả, kể cả kết quả gần đúng.`, 1);
+  const lo = ds.some(p => !p.ok);
+  kq1(`Tổng là ${t} phiếu đồng ý trên ${ds.length} lá phiếu`, lo ? "Tổng sai vì có lá phiếu ghi số 5 được cộng vào. Từ tổng không biết được lá nào gian lận." : `Phép cộng thực hiện trên bản mã, không lá phiếu nào bị mở.${ds.length < 5 ? ` Đã loại ${5 - ds.length} lá có chứng minh sai.` : ""}`, lo);
+}
+function moAn() { const p = phieu[0], t = V.mo(p.C, phan(p.D), 25); t === null ? kq1("Không mở được", `Mới có ${thamGia.size} trên 3 phần khóa.`, 1) : kq1(`Lá phiếu của An là ${t}`, "Cả ba người giữ khóa thông đồng thì mở được từng lá phiếu. Thiết kế này dựa vào giả thiết có ít nhất một người giữ khóa trung thực.", 1); }
+$("ds1").onchange = e => { chon[Number(e.target.dataset.i)] = Number(e.target.value); xoa1(); }; $("ma").onclick = () => ma(); $("mo").onclick = mo; $("moAn").onclick = moAn;
+$("kiem").onclick = () => { kiem = !kiem; ve1(); if (phieu.length === 5) kq1("Đã đổi quy tắc của sổ", "Hãy mở tổng lại."); };
+$("giu").onclick = e => { const i = e.target.dataset.i; if (i === undefined) return; thamGia.has(+i) ? thamGia.delete(+i) : thamGia.add(+i); ve1(); $("giu").children[i].focus(); };
+const datGiu = (...ds) => { thamGia.clear(); ds.forEach(i => thamGia.add(i)); };
+doan("doan1", [
+  { hoi: "Hai trong ba người giữ khóa muốn xem trước kết quả. Họ mở được gì?", chon: ["Tổng, nhưng không mở được từng lá", "Hai phần ba số lá phiếu", "Không mở được gì"], dung: 2,
+    chay(x) { chon = [1, 0, 1, 1, 0]; kiem = true; datGiu(0, 1); ma(() => { mo(); x(); }); }, giai: "Cần đủ cả ba phần khóa. Hãy chọn thêm người giữ thứ ba và mở lại để thấy tổng." },
+  { hoi: "Dung mã hóa số 5 thay vì số 1. Lá phiếu đã mã hóa nên không ai đọc được. Sổ phát hiện bằng cách nào?", chon: ["Không phát hiện được", "Dung không tạo được chứng minh đúng", "Người giữ khóa mở lá phiếu của Dung"], dung: 1,
+    chay(x) { chon = [1, 0, 1, 5, 0]; kiem = true; datGiu(0, 1, 2); ma(() => { mo(); x(); }); }, giai: "Mỗi lá phiếu kèm chứng minh rằng số bên trong là 0 hoặc 1, không nói là số nào. Với số 5, chứng minh này không tạo được. Hãy tắt việc kiểm chứng minh và mở tổng lại: kết quả tăng thêm 5." },
+]);
+
+// --- cách 2 ---
+const CUOC = ["Ngân sách 2027", "Bầu lớp trưởng"], NG = [...TEN, "Giang"]; let bm, cuoc, so2;
+$("ai").innerHTML = NG.map(t => `<option>${t}</option>`).join(""); $("cuoc").innerHTML = CUOC.map(t => `<option>${t}</option>`).join("");
+function lai2() { bm = Object.fromEntries(NG.map(t => [t, ngauByte()])); const ds = TEN.map(t => V.the(bm[t])); cuoc = Object.fromEntries(CUOC.map(t => [t, new V.Cuoc(t, ds)])); cuoc.ds = ds; so2 = []; $("rieng").innerHTML = "<dt>Trạng thái</dt><dd>chưa bỏ phiếu</dd>"; $("kq2").className = "kq"; $("kq2").textContent = "Chưa có lá phiếu nào"; $("gt2").textContent = "Giang không có trong danh sách cử tri."; ve2(); }
+function ve2() {
+  $("so2").innerHTML = so2.map(x => `<tr><td>${x[0]}</td><td>${ng(x[1], 20)}</td><td>${x[2] ? "Đồng ý" : "Không đồng ý"}</td></tr>`).join("") || "<tr><td colspan='3'>Chưa có dòng nào</td></tr>";
+  $("dem2").textContent = CUOC.map(t => `${t}: ${cuoc[t].dem[1]} đồng ý, ${cuoc[t].dem[0]} không đồng ý`).join(". ") + ".";
+}
+function bo2(t, c, v) {
+  dat("ai", t); dat("cuoc", c); dat("chon", v);
+  const a = bm[t], i = Math.max(0, TEN.indexOf(t)), nf = V.nullifier(a, c), kq = cuoc[c].bo(nf, v, { a, duong: V.duong(cuoc.ds, i) }), ok = kq === "chấp nhận";
+  if (ok) so2.push([c, nf, v]);
+  $("rieng").innerHTML = `<dt>Tên</dt><dd>${t}</dd><dt>Bí mật</dt><dd>${ng(a)}</dd><dt>Thẻ</dt><dd>${ng(V.the(a))}${TEN.includes(t) ? `, thẻ số ${i} trong danh sách` : ", không có trong danh sách"}</dd><dt>Nullifier</dt><dd>${ng(nf, 20)}</dd>`;
+  $("kq2").className = "kq" + (ok ? "" : " sai"); $("kq2").textContent = ok ? "Sổ nhận lá phiếu" : "Sổ " + kq;
+  $("gt2").textContent = ok ? "Sổ chỉ ghi nullifier và lựa chọn. Người xem biết một cử tri hợp lệ đã bỏ phiếu, không biết là ai trong năm người." : kq.includes("đã bỏ") ? "Nullifier này đã có trên sổ. Cùng bí mật và cùng cuộc bỏ phiếu luôn cho cùng nullifier, dù lựa chọn khác." : "Thẻ của người bỏ không nằm trong cây Merkle của danh sách cử tri.";
+  ve2();
+}
+$("bo").onclick = () => bo2($("ai").value, $("cuoc").value, Number($("chon").value)); $("lai2").onclick = lai2;
+doan("doan2", [
+  { hoi: "An đã bỏ phiếu đồng ý, sau đó bỏ thêm một phiếu không đồng ý. Sổ không ghi tên thì có chặn được không?", chon: ["Có, nullifier bị trùng", "Không, vì lựa chọn đã khác", "Có, nhưng phải mở danh tính của An"], dung: 0,
+    chay(x) { lai2(); bo2("An", CUOC[0], 1); bo2("Bình", CUOC[0], 0); bo2("An", CUOC[0], 0); x(); }, giai: "Nullifier chỉ phụ thuộc bí mật của An và tên cuộc bỏ phiếu. Sổ từ chối giá trị đã có mà không cần biết giá trị này của ai." },
+  { hoi: "An tham gia cả hai cuộc bỏ phiếu. Người xem sổ có nối được hai lá phiếu này với nhau không?", chon: ["Có, cùng nullifier", "Không, hai nullifier khác nhau"], dung: 1,
+    chay(x) { lai2(); bo2("An", CUOC[0], 1); bo2("An", CUOC[1], 1); x(); }, giai: "Tên cuộc bỏ phiếu nằm trong đầu vào của hàm băm, nên hai nullifier khác nhau và không cho thấy cùng một người." },
+  { hoi: "Cả năm cử tri đều bỏ phiếu đồng ý. Người ngoài có biết An đã chọn gì không?", chon: ["Không, sổ không ghi tên", "Có, suy từ kết quả"], dung: 1,
+    chay(x) { lai2(); for (const t of TEN) bo2(t, CUOC[0], 1); x(); }, giai: "Kết quả 5 trên 5 cho biết lựa chọn của mọi người. Phiếu kín che được phần nào còn tùy số cử tri và kết quả; không kỹ thuật mật mã nào che được điều mà kết quả đã nói ra." },
+]);
+
+// --- chuyển tiền kín ---
+const CHU = ["An", "Bình", "Chi", "Dung"]; let q3, vi3, bm3, dan;
+$("chu3").innerHTML = $("toi3").innerHTML = CHU.map(t => `<option>${t}</option>`).join(""); dat("toi3", "Bình");
+function lai3() {
+  q3 = new V.Quy(); vi3 = []; bm3 = Object.fromEntries(CHU.map(t => [t, ngauByte()]));
+  [["An", 100], ["Bình", 20], ["Chi", 100], ["Dung", 5]].forEach(([t, v]) => { const rho = ngauByte(); q3.them(V.phieu(v, V.khoa(bm3[t]), rho)); vi3.push([v, t, rho]); });
+  $("kq3").className = "kq"; $("kq3").textContent = "Chưa có giao dịch"; $("gt3").textContent = "Danh sách phiếu dưới đây chỉ gồm các mã băm. Mạng không biết chủ và số tiền."; $("mang3").innerHTML = "<dt>Giao dịch</dt><dd>chưa có</dd>"; $("rieng3").innerHTML = vi3.map(([v, t], i) => `<dt>Phiếu ${i}</dt><dd>${t} giữ, trị giá ${v}</dd>`).join(""); ve3();
+}
+function ve3(i) { const cu = i ?? $("ph3").value; $("ph3").innerHTML = vi3.map(([v, t], j) => `<option value="${j}">Phiếu ${j}: ${t}, ${v}</option>`).join(""); dat("ph3", cu || 0); $("cay3").innerHTML = q3.phieu.map((p, j) => `<span>${j}: ${hex(p).slice(0, 8)}</span>`).join(""); }
+function chi3(ten, i, toi, tra, giu) {
+  dat("chu3", ten); dat("toi3", toi); dat("tra3", tra); dat("giu3", giu);
+  const [v, , rho] = vi3[i], ra = [[tra, toi], [giu, ten]].filter(x => x[0] > 0).map(([x, t]) => [x, t, ngauByte()]);
+  const [ck, w] = q3.lap(i, v, bm3[ten], rho, ra.map(([x, t, r]) => [x, V.khoa(bm3[t]), r])), loi = q3.loi(ck, w), kq = q3.chi(ck, w), ok = kq === "chấp nhận";
+  if (ok) vi3.push(...ra);
+  $("kq3").className = "kq" + (ok ? "" : " sai"); $("kq3").textContent = ok ? "Mạng chấp nhận" : "Mạng " + kq;
+  $("gt3").textContent = ok ? `Cây có thêm ${ra.length} phiếu mới. Phiếu ${i} vẫn nằm trong cây và không bị đánh dấu, nên mạng không biết phiếu nào vừa được chi.` : kq.includes("đã chi") ? "Nullifier của phiếu này đã được công bố ở một giao dịch trước." : `Lý do, chỉ người chi thấy: ${loi === "phiếu không có trong cây" ? "bí mật của người chi không khớp với chủ của phiếu, nên cam kết tính lại không có trong cây" : loi}. Mạng chỉ biết chứng minh sai.`;
+  $("mang3").innerHTML = `<dt>Gốc của cây</dt><dd>${ng(ck.goc)}</dd><dt>Nullifier</dt><dd>${ng(ck.null)}</dd><dt>Phiếu mới</dt><dd>${ck.ra.map(x => ng(x)).join(" ") || "không có"}</dd>`;
+  $("rieng3").innerHTML = `<dt>Phiếu đã dùng</dt><dd>phiếu ${i}, trị giá ${v}</dd><dt>Người nhận</dt><dd>${toi} ${tra}${giu ? `, ${ten} giữ lại ${giu}` : ""}</dd><dt>Tiền vào, tiền ra</dt><dd>${v} và ${tra + giu}</dd>`; ve3(i);
+}
+$("chi3").onclick = () => chi3($("chu3").value, Number($("ph3").value), $("toi3").value, Math.max(0, Math.floor(Number($("tra3").value))), Math.max(0, Math.floor(Number($("giu3").value)))); $("lai3").onclick = lai3;
+doan("doan3", [
+  { hoi: "An chi phiếu 100, trả Bình 30 và giữ lại 70. Mạng biết được điều gì?", chon: ["Số tiền, không biết người", "Người gửi, không biết số tiền", "Chỉ biết một phiếu nào đó đã được chi hợp lệ"], dung: 2,
+    chay(x) { lai3(); chi3("An", 0, "Bình", 30, 70); x(); }, giai: "Mạng thấy gốc của cây, một nullifier và hai mã băm mới. Người gửi, người nhận và số tiền đều nằm ở phần chỉ người chi biết." },
+  { hoi: "Dung có phiếu 5 nhưng tạo phiếu mới trị giá 50. Các số tiền đều bị che thì có ai phát hiện không?", chon: ["Có, chứng minh không tạo được", "Không, tiền giả đã vào quỹ"], dung: 0,
+    chay(x) { lai3(); chi3("Dung", 3, "Dung", 50, 0); x(); }, giai: "Mệnh đề cần chứng minh gồm cả điều kiện tiền vào bằng tiền ra. Nếu phần chứng minh có lỗi, tiền giả sẽ không ai nhìn thấy, nên lỗi ở đây nguy hiểm hơn ở sổ công khai." },
+]);
+xoa1(); lai2(); lai3();
+}
+</script></body></html>

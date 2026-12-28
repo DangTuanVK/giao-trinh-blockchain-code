@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Bằng chứng cổ phần | Thí nghiệm Blockchain</title>
+<meta name="description" content="Chọn người đề xuất theo cổ phần, bỏ phiếu chốt khối giữa bốn nút, chọn nhánh GHOST và các vi phạm bị phạt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.vach{display:grid;gap:8px}.vach>div{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}.vach span:last-child{text-align:right;font-variant-numeric:tabular-nums}.th{position:relative;height:26px;background:var(--mat);border-radius:4px}.th i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink)}.th b{position:absolute;top:-3px;bottom:-3px;border-left:4px solid var(--cam)}
+.o100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;font:13px var(--mono);margin-top:4px}.o100 i{font-style:normal;text-align:center;background:var(--mat);border-radius:3px;padding:3px 0}.o100 .E{background:var(--cam);color:#111}
+.cuon{overflow-x:auto}#cay2 svg{display:block}.kh rect{fill:var(--mat);stroke:var(--mo);stroke-width:1.5}.kh.bm rect{stroke:var(--ink);stroke-width:4}.kh.ch rect{fill:var(--ink);stroke:var(--ink);stroke-width:4}svg text{font-size:14px;fill:var(--ink)}.kh.ch text{fill:var(--mat)}.kh text{font-weight:700}svg .nho{fill:var(--mo);font-size:13px}svg .day{stroke:var(--mo);stroke-width:2;fill:none}
+.chu{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mo);margin:10px 0 0}.chu i{display:inline-block;width:18px;height:18px;border-radius:3px;vertical-align:middle;margin-right:6px;border:1.5px solid var(--mo);background:var(--mat)}.chu .bm{border:4px solid var(--ink)}.chu .ch{background:var(--ink);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--ke)}th{font-weight:400;color:var(--mo);border:0}
+#cay3 svg,#truc svg{display:block;width:100%}#cay3 svg{max-width:780px}#cay3 .di rect{fill:var(--cam);stroke:var(--cam)}#cay3 .di text{fill:#111}#cay3 .dai rect{stroke-dasharray:5 4;stroke:var(--ink);stroke-width:2.5}
+#truc path{fill:none;stroke-width:3.5}#truc .p1{stroke:var(--ink)}#truc .p2{stroke:var(--cam)}#truc .t{stroke:var(--ke);stroke-width:2}
+</style></head><body data-trang="co-phan">
+<script src="chung.js"></script>
+<main><h1>Bằng chứng cổ phần</h1>
+<p class="dan">Tiền đặt cọc thay cho điện năng: cổ phần quyết định ai đề xuất khối, phiếu có chữ ký chốt khối, và người ký hai phiếu mâu thuẫn bị mất cọc. Lý thuyết ở Chương 9.</p>
+<section id="chon" data-the="Chọn người đề xuất"><h2>Số lượt đề xuất tỉ lệ với cổ phần</h2>
+<div id="doan1"></div>
+<div class="hang" id="cp"></div>
+<div class="hang"><button class="chinh" id="chay1">Chạy 2.000 slot</button></div>
+<div class="hai"><div><h3>Cổ phần và lượt đề xuất</h3><div class="vach" id="v1"></div><p style="font-size:14px;color:var(--mo);margin-top:10px">Thanh: phần lượt đã đề xuất. Vạch cam: cổ phần.</p></div><div><h3>100 slot đầu tiên</h3><div class="o100" id="o1"></div><p id="gt1" style="margin-top:12px"></p></div></div>
+</section>
+<section id="chot" data-the="Bỏ phiếu và chốt"><h2>Khối được chốt khi đủ hai phần ba cổ phần bỏ phiếu</h2>
+<div id="doan2"></div>
+<p>Bốn nút A, B, C, D, mỗi nút giữ 25% cổ phần. Mỗi slot có một người đề xuất khối, sau đó mọi nút bỏ phiếu. Đây là mô phỏng của Chương 9, với chữ ký thật.</p>
+<div class="hang"><button class="chinh" id="tiep2">Slot tiếp theo</button><button id="nam2">Chạy 5 slot</button><button id="chia2" aria-pressed="false">Cắt mạng {A, B} và {C, D}</button><button id="tatC" aria-pressed="false">Tắt nút C</button><button id="tatD" aria-pressed="false">Tắt nút D</button><button id="lai2">Làm lại</button></div>
+<div class="mat"><div class="cuon" id="cay2"></div><div class="chu"><span><i></i>đã nhận</span><span><i class="bm"></i>đã biện minh</span><span><i class="ch"></i>đã chốt</span><span>Chữ dưới khối: đỉnh của từng nút</span></div></div>
+<p class="kq" id="kq2" role="status"></p><p id="gt2"></p>
+<table><thead><tr><th>Nút</th><th>Đỉnh</th><th>Khối đã chốt</th><th>Trạng thái</th></tr></thead><tbody id="b2"></tbody></table>
+</section>
+<section id="ghost" data-the="Chọn nhánh"><h2>Nhánh nhiều phiếu thắng, dù ngắn hơn</h2>
+<div id="doan3"></div>
+<p>Năm người giữ 30, 25, 20, 15 và 10 phần cổ phần. Mỗi người chỉ tính phiếu mới nhất, và phiếu cho một khối cũng tính cho mọi khối đứng trước. Hãy đổi phiếu và xem đỉnh được chọn.</p>
+<div class="hang" id="ph3"></div>
+<div class="mat cuon" id="cay3"></div>
+<p class="kq" id="kq3" role="status"></p><p id="gt3"></p>
+</section>
+<section id="phat" data-the="Vi phạm và mức phạt"><h2>Hai phiếu có chữ ký là đủ bằng chứng để phạt</h2>
+<div id="doan4"></div>
+<p>Mỗi phiếu nối một điểm nguồn đã biện minh với một điểm đích. Hãy chọn hai phiếu của cùng một người.</p>
+<div class="hai"><div class="mat" id="truc"></div><div><div class="hang" id="chon4"></div><p class="kq" id="kq4" role="status"></p><p id="gt4"></p></div></div>
+<h3 style="margin-top:24px">Càng nhiều người cùng vi phạm, mỗi người mất càng nhiều</h3>
+<div class="hang"><label class="rong"><span id="nc4"></span><input type="range" id="c4" min="0" max="40" step="0.5" value="1"></label></div>
+<div class="so" id="m4"></div><p id="gc4"></p>
+</section></main>
+<script src="minichain.js"></script><script src="pos.js"></script>
+<script>
+{
+const { $, vn, lap, dung, doan } = UI, S = PoS, dat = (i, v) => { $(i).value = v; };
+UI.taoThe(document.querySelector("main"));
+const NG = Object.keys(S.CO_PHAN), so2 = (x, n = 2) => x.toLocaleString("vi-VN", { maximumFractionDigits: n });
+
+// --- chọn người đề xuất ---
+let hat, dem, dau100;
+$("cp").innerHTML = NG.map(t => `<label class="rong" style="flex-basis:150px"><span id="n${t}"></span><input type="range" id="cp${t}" min="0" max="60" value="${S.CO_PHAN[t]}"></label>`).join("");
+const cp = () => Object.fromEntries(NG.map(t => [t, Number($("cp" + t).value)]));
+function xoa1() { dung("dx"); hat = crypto.getRandomValues(new Uint8Array(32)); dem = Object.fromEntries(NG.map(t => [t, 0])); dau100 = []; ve1(); }
+function ve1() {
+  const c = cp(), tg = NG.reduce((a, t) => a + c[t], 0) || 1, n = NG.reduce((a, t) => a + dem[t], 0);
+  for (const t of NG) $("n" + t).textContent = `${t} cọc ${c[t]}`;
+  $("v1").innerHTML = NG.map(t => { const p = 100 * c[t] / tg, l = n ? 100 * dem[t] / n : 0; return `<div><span>${t}, cổ phần ${vn(p)}%</span><div class="th"><i style="width:${l}%"></i><b style="left:${p}%"></b></div><span>${vn(dem[t])} lượt</span></div>`; }).join("");
+  $("o1").innerHTML = dau100.map(t => `<i class="${t}">${t}</i>`).join("");
+  const s = dau100.map(t => t === "E" ? " " : "x").join("").split(" "), dai = Math.max(...s.map(x => x.length));
+  $("gt1").textContent = n ? `Sau ${vn(n)} slot. Ô cam là lượt của E. Trong 100 slot đầu, khoảng dài nhất E không được chọn là ${dai} slot.` : "Chưa chạy.";
+  $("chay1").disabled = !NG.some(t => c[t]);
+}
+function chay1(x) { xoa1(); const c = cp(); let i = 0; if (!NG.some(t => c[t])) return; lap("dx", 40, () => { for (let j = 0; j < 100; j++) { const t = S.nguoiDeXuat(hat, ++i, c); dem[t]++; if (dau100.length < 100) dau100.push(t); } ve1(); if (i >= 2000 && x) x(); return i < 2000; }); }
+$("chay1").onclick = () => chay1(); $("cp").oninput = xoa1; const goc1 = () => NG.forEach(t => dat("cp" + t, S.CO_PHAN[t]));
+doan("doan1", [
+  { hoi: "E giữ 10% cổ phần. Xác suất E không được chọn lần nào trong 10 slot liên tiếp là bao nhiêu?", chon: ["0%, vì trung bình có 1 lượt", "Khoảng 10%", "Khoảng 35%"], dung: 2,
+    chay(x) { goc1(); chay1(x); }, giai: "Xác suất là 0,9 mũ 10, khoảng 34,9%. Mỗi slot được bốc độc lập, nên cổ phần chỉ quyết định tỉ lệ khi số slot đủ lớn." },
+  { hoi: "A có 30 cọc và chia ra cho hai danh tính, mỗi danh tính 15. Tổng số lượt đề xuất của A thay đổi thế nào?", chon: ["Tăng gấp đôi", "Không đổi", "Giảm một nửa"], dung: 1,
+    chay(x) { goc1(); dat("cpA", 15); dat("cpE", 15); dat("cpD", 25); dat("cpB", 25); dat("cpC", 20); chay1(x); }, giai: "Ở lần chạy này, A và E mỗi bên giữ 15 phần, cộng lại vẫn khoảng 30% số lượt. Tạo thêm danh tính không tạo thêm cổ phần, vì vậy cách chọn này chống được tấn công nhiều danh tính." },
+]);
+
+// --- bốn nút ---
+let m, lan2, sk;
+const lai2 = () => { dung("pos"); m = new S.BonNut(); lan2 = new Map([[m.goc, 0]]); sk = "Chưa có slot nào. Khối gốc coi như đã chốt."; ve2(); };
+function tiep() {
+  const cu = Math.max(...S.TEN.map(t => m.nut[t].chuoi.cao(m.nut[t].chuoi.chot))); m.tiep();
+  const d = m.deXuat(m.slot), moi = Math.max(...S.TEN.map(t => m.nut[t].chuoi.cao(m.nut[t].chuoi.chot)));
+  sk = m.tat.has(d) ? `Slot ${m.slot}: tới lượt ${d} nhưng nút này đang tắt, nên không có khối.` : `Slot ${m.slot}: ${d} đề xuất một khối.`; sk += moi > cu ? ` Khối ở chiều cao ${moi} được chốt.` : " Chưa chốt thêm khối nào.";
+}
+function ve2() {
+  const K = new Map(); for (const t of S.TEN) for (const [ma, k] of m.nut[t].chuoi.khoi) if (!K.has(ma)) K.set(ma, k.tieuDe);
+  const ds = [...K].sort((a, b) => (a[1].slot || 0) - (b[1].slot || 0));
+  for (const [ma, t] of ds) if (!lan2.has(ma)) { const anh = ds.some(([x, y]) => x !== ma && y.truoc === t.truoc && lan2.has(x) && lan2.get(x) === lan2.get(t.truoc)); lan2.set(ma, anh ? Math.max(...lan2.values()) + 1 : lan2.get(t.truoc)); }
+  const chot = new Set(S.TEN.flatMap(t => m.nut[t].chuoi.duong(m.nut[t].chuoi.chot))), bm = new Set(S.TEN.flatMap(t => [...m.nut[t].chuoi.bienMinh]));
+  const X = s => 14 + 74 * s, Y = l => 34 + 78 * l, H = Y(Math.max(...lan2.values())) + 62, W = Math.max(X(m.slot) + 70, 560);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cây khối sau slot ${m.slot}">`;
+  for (let i = 0; i <= m.slot; i++) s += `<text class="nho" x="${X(i) + 25}" y="16" text-anchor="middle">${i ? "slot " + i : "gốc"}</text>`;
+  for (const [ma, t] of ds) if (t.truoc && K.has(t.truoc)) { const p = K.get(t.truoc), x1 = X(p.slot || 0) + 50, y1 = Y(lan2.get(t.truoc)) + 15, x2 = X(t.slot), y2 = Y(lan2.get(ma)) + 15; s += `<path class="day" d="M${x1} ${y1}${y1 === y2 ? "" : `C${x1 + 14} ${y1} ${x2 - 14 - 0} ${y2} ${x2} ${y2}`}${y1 === y2 ? `H${x2}` : ""}"/>`; }
+  for (const [ma, t] of ds) { const x = X(t.slot || 0), y = Y(lan2.get(ma)), ai = S.TEN.filter(n => m.nut[n].chuoi.dinh === ma); s += `<g class="kh ${chot.has(ma) ? "ch" : bm.has(ma) ? "bm" : ""}"><rect x="${x}" y="${y}" width="50" height="30" rx="4"/><text x="${x + 25}" y="${y + 20}" text-anchor="middle">${t.chieuCao}</text></g><text x="${x + 25}" y="${y + 47}" text-anchor="middle">${ai.join(" ")}</text>`; }
+  $("cay2").innerHTML = s + "</svg>"; $("cay2").scrollLeft = 1e5;
+  const cao = S.TEN.map(t => m.nut[t].chuoi.cao(m.nut[t].chuoi.chot)), mc = Math.max(...cao), dinh = Math.max(...S.TEN.map(t => m.nut[t].chuoi.cao()));
+  $("kq2").textContent = `Đã chốt tới chiều cao ${mc}, đỉnh ở chiều cao ${dinh}`; $("gt2").textContent = sk;
+  $("b2").innerHTML = S.TEN.map(t => { const c = m.nut[t].chuoi; return `<tr><td>${t}</td><td>${c.cao()}, <code>${c.dinh.slice(0, 6)}</code></td><td>${c.cao(c.chot)}, <code>${c.chot.slice(0, 6)}</code></td><td>${m.tat.has(t) ? "đang tắt" : m.chia ? `chỉ nối với ${{ A: "B", B: "A", C: "D", D: "C" }[t]}` : "bình thường"}</td></tr>`; }).join("");
+  $("chia2").setAttribute("aria-pressed", m.chia); $("chia2").textContent = m.chia ? "Nối lại mạng" : "Cắt mạng {A, B} và {C, D}";
+  for (const t of "CD") { $("tat" + t).setAttribute("aria-pressed", m.tat.has(t)); $("tat" + t).textContent = (m.tat.has(t) ? "Bật lại nút " : "Tắt nút ") + t; }
+  $("tiep2").disabled = $("nam2").disabled = m.slot >= 60;
+}
+const chay2 = (n, x) => lap("pos", 350, () => { tiep(); ve2(); n--; if (!n && x) x(); return n > 0 && m.slot < 60; });
+const chia = b => { m.chia = b; if (!b) m.noiLai(); sk = b ? "Mạng bị cắt đôi. Mỗi nửa chỉ có 50% cổ phần." : "Mạng đã nối lại. Các nút trao đổi khối và phiếu ở slot sau."; ve2(); }, tat = t => { const b = m.tat.has(t); b ? m.tat.delete(t) : m.tat.add(t); if (b) m.noiLai(); sk = b ? `Nút ${t} hoạt động trở lại.` : `Nút ${t} ngừng hoạt động.`; ve2(); };
+$("tiep2").onclick = () => { dung("pos"); tiep(); ve2(); }; $("nam2").onclick = () => chay2(5); $("chia2").onclick = () => { dung("pos"); chia(!m.chia); }; $("tatC").onclick = () => { dung("pos"); tat("C"); }; $("tatD").onclick = () => { dung("pos"); tat("D"); }; $("lai2").onclick = lai2;
+const truoc = (n, viec, sau, x) => { lai2(); for (let i = 0; i < n; i++) tiep(); viec(); chay2(sau, x); };
+doan("doan2", [
+  { hoi: "Nút D ngừng hoạt động. Ba nút còn lại có 75% cổ phần. Khối mới có được chốt không?", chon: ["Có, đủ hai phần ba", "Không, phải đủ cả bốn nút"], dung: 0,
+    chay(x) { truoc(3, () => tat("D"), 6, x); }, giai: () => `Khối đã chốt tới chiều cao ${m.nut.A.chuoi.cao(m.nut.A.chuoi.chot)}. Ngưỡng là hai phần ba cổ phần, nên mạng chịu được một nút vắng. Slot của D bị bỏ trống.` },
+  { hoi: "Sau slot 5, mạng bị cắt thành hai nửa bằng nhau. Trong 5 slot tiếp theo, điều gì xảy ra?", chon: ["Mỗi nửa chốt một nhánh riêng", "Cả hai nửa ngừng tạo khối", "Hai nhánh dài thêm nhưng không khối nào được chốt"], dung: 2,
+    chay(x) { truoc(5, () => chia(true), 5, x); }, giai: "Mỗi nửa chỉ có 50% cổ phần, dưới ngưỡng hai phần ba. Hai nhánh vẫn dài thêm nhưng khối đã chốt đứng yên ở chiều cao 4, nên hai nửa không chốt mâu thuẫn. Hãy nối lại mạng và chạy thêm vài slot." },
+]);
+
+// --- GHOST ---
+const VT = { G: [0, 1], K1: [1, 1], L1: [2, 0], L2: [3, 0], L3: [4, 0], M1: [2, 2], N1: [3, 1.45], N2: [3, 2.55] };
+$("ph3").innerHTML = NG.map(t => `<label>${t}, ${S.CO_PHAN[t]} phần<select id="p${t}">${Object.keys(S.CHA).map(x => `<option>${x}</option>`).join("")}</select></label>`).join("");
+const datPh = o => { for (const t in o) dat("p" + t, o[t]); }, PH = { A: "N1", B: "N2", C: "L3", D: "N1", E: "L1" };
+function ve3() {
+  const ph = Object.fromEntries(NG.map(t => [t, $("p" + t).value])), w = S.trongSo(ph), di = S.ghost(ph), dai = []; for (let x = "L3"; x; x = S.CHA[x]) dai.push(x);
+  const X = i => 10 + i * 150, Y = l => 26 + l * 82; let s = `<svg viewBox="0 0 740 290" style="min-width:600px" role="img" aria-label="Cây khối, GHOST chọn ${di[di.length - 1]}">`;
+  for (const x in S.CHA) { const [a, b] = VT[S.CHA[x]], [c, d] = VT[x]; s += `<path class="day" d="M${X(a) + 88} ${Y(b) + 21}L${X(c)} ${Y(d) + 21}"/>`; }
+  for (const x in VT) { const [c, d] = VT[x], ai = NG.filter(t => ph[t] === x); s += `<g class="kh ${di.includes(x) ? "di" : ""} ${dai.includes(x) && !di.includes(x) ? "dai" : ""}"><rect x="${X(c)}" y="${Y(d)}" width="88" height="42" rx="5"/><text x="${X(c) + 44}" y="${Y(d) + 27}" text-anchor="middle">${x}: ${w[x] || 0}</text></g>${ai.length ? `<text x="${X(c) + 44}" y="${Y(d) - 7}" text-anchor="middle">phiếu ${ai.join(", ")}</text>` : ""}`; }
+  $("cay3").innerHTML = s + `</svg><p style="margin:8px 0 0;font-size:14px;color:var(--mo)">Số trong khối: tổng cổ phần của các phiếu cho khối đó và các khối sau. Màu cam: đường GHOST chọn. Viền đứt: chuỗi dài nhất.</p>`;
+  const cuoi = di[di.length - 1]; $("kq3").textContent = `GHOST chọn ${cuoi}, quy tắc chuỗi dài nhất chọn L3`;
+  $("gt3").textContent = `Ở K1, nhánh L1 có ${w.L1 || 0} phần và nhánh M1 có ${w.M1 || 0} phần. ` + (di.includes("M1") ? `Ở M1, N1 có ${w.N1 || 0} phần và N2 có ${w.N2 || 0} phần.` : "Từ L1 trở đi chỉ có một nhánh.") + " Khi bằng nhau, khối có tên lớn hơn được chọn.";
+}
+$("ph3").onchange = ve3; datPh(PH);
+doan("doan3", [
+  { hoi: "Nhánh L dài ba khối, nhánh M dài hai khối. Phiếu: A và D cho N1, B cho N2, C cho L3, E cho L1. GHOST chọn đỉnh nào?", chon: ["L3, nhánh dài nhất", "N1", "N2"], dung: 1,
+    chay(x) { datPh(PH); ve3(); x(); }, giai: "Nhánh M1 có 70 phần, nhánh L1 có 30. Phiếu cho N2 vẫn giúp M1 thắng L1, dù sau đó N1 thắng N2 với 45 so với 25." },
+  { hoi: "A đổi phiếu từ N1 sang L3. Đỉnh thay đổi thế nào?", chon: ["Vẫn là N1", "Chuyển sang L3", "Chuyển sang N2"], dung: 1,
+    chay(x) { datPh({ ...PH, A: "L3" }); ve3(); x(); }, giai: "Nhánh L1 nay có 60 phần, nhánh M1 còn 40. Một người giữ 30% cổ phần đổi phiếu là đủ để đổi nhánh, vì vậy cần thêm lớp chốt ở thẻ trước." },
+]);
+
+// --- phạt ---
+const T4 = [["s1", "Phiếu 1, nguồn", 0], ["t1", "đích", 3], ["s2", "Phiếu 2, nguồn", 1], ["t2", "đích", 2]];
+$("chon4").innerHTML = T4.map(([i, n, v]) => `<label>${n}<select id="${i}">${[0, 1, 2, 3, 4, 5, 6].map(x => `<option ${x === v ? "selected" : ""}>${x}</option>`).join("")}</select></label>`).join("");
+function ve4() {
+  const [a, b, c, d] = T4.map(x => Number($(x[0]).value)), X = i => 30 + i * 85, cung = (s, t, l, tren) => s < t ? `<path class="${l}" d="M${X(s)} 110C${X(s)} ${tren ? 110 - 26 * (t - s) : 110 + 26 * (t - s)} ${X(t)} ${tren ? 110 - 26 * (t - s) : 110 + 26 * (t - s)} ${X(t)} 110"/>` : "";
+  let s = `<svg viewBox="0 0 570 225" role="img" aria-label="Phiếu 1 từ ${a} tới ${b}, phiếu 2 từ ${c} tới ${d}"><path class="t" d="M30 110H540"/>` + cung(a, b, "p1", 1) + cung(c, d, "p2", 0);
+  for (let i = 0; i <= 6; i++) s += `<circle cx="${X(i)}" cy="110" r="14" fill="var(--mat)" stroke="var(--ink)" stroke-width="2"/><text x="${X(i)}" y="115" text-anchor="middle">${i}</text>`;
+  $("truc").innerHTML = s + `</svg><p style="margin:8px 0 0;font-size:14px;color:var(--mo)">Cung trên: phiếu 1. Cung dưới, màu cam: phiếu 2.</p>`;
+  const sai = a >= b || c >= d, giong = a === c && b === d, l = sai ? "" : S.loiPhieu([a, b], [c, d]);
+  $("kq4").className = "kq" + (l ? " sai" : ""); $("kq4").textContent = sai ? "Phiếu không hợp lệ" : l ? `Vi phạm: ${l}` : "Không vi phạm";
+  $("gt4").textContent = sai ? "Điểm nguồn phải đứng trước điểm đích." : l === "phiếu kép" ? `Hai phiếu cùng đích ở chiều cao ${b}${giong ? ", ở đây cùng cả nguồn, và là vi phạm khi hai phiếu trỏ tới hai khối khác nhau" : ""}. Người trung thực chỉ ký một phiếu cho mỗi đích.` : l ? "Một phiếu nằm lọt trong phiếu kia. Người ký đã bỏ qua các phiếu mình từng ký ở giữa." : "Hai phiếu có thể cùng thuộc một chuỗi, nên người ký không bị phạt.";
+}
+$("chon4").onchange = ve4;
+function ve5() { const p = Number($("c4").value), f = S.phatTuongQuan(p / 100); $("nc4").textContent = `Phần cổ phần cùng vi phạm trong thời gian gần nhau: ${so2(p, 1)}%`; $("m4").innerHTML = `${so2(100 * f)}% <small>cọc bị mất, tức ${so2(32 * f)} ETH trên 32 ETH</small>`; $("gc4").textContent = "Mức phạt theo quy tắc của Ethereum ở Chương 9: 1/4096 cọc ngay khi bị phát hiện, cộng ba lần tỉ lệ cổ phần cùng vi phạm, tối đa toàn bộ cọc. Phần rò rỉ khi vắng mặt không tính ở đây."; }
+$("c4").oninput = ve5; const dat4 = (...v) => { T4.forEach((x, i) => dat(x[0], v[i])); ve4(); };
+doan("doan4", [
+  { hoi: "Một người ký phiếu 0 → 3 và phiếu 1 → 2. Hai phiếu có đích khác nhau. Người này có bị phạt không?", chon: ["Không, hai đích khác nhau", "Có, phiếu này bao phiếu kia"], dung: 1,
+    chay(x) { dat4(0, 3, 1, 2); x(); }, giai: "Đây là phiếu bao. Nếu cho phép, một người có thể giúp hai nhánh mâu thuẫn cùng được chốt mà không ký hai phiếu cùng đích." },
+  { hoi: "Hai nhánh mâu thuẫn cùng được chốt. Khi đó ít nhất một phần ba cổ phần đã vi phạm. Mỗi người vi phạm mất bao nhiêu cọc?", chon: ["1/4096", "Một phần ba", "Toàn bộ"], dung: 2,
+    chay(x) { dat("c4", 33.5); ve5(); x(); }, giai: "Ba lần một phần ba là toàn bộ cọc. Người vi phạm đơn lẻ do cấu hình nhầm chỉ mất một phần nhỏ, còn cuộc tấn công có phối hợp mất hết." },
+]);
+xoa1(); lai2(); ve3(); ve4(); ve5();
+}
+</script></body></html>

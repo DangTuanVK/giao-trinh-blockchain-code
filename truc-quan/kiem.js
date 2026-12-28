@@ -218,6 +218,73 @@ console.log("cây Merkle, đồng thuận, sàn: khớp kết quả Chương 2, 
 }
 console.log("ba ví: khớp phuluc/ba_vi.py, 8 khối ngẫu nhiên giữ đúng tổng 120");
 
+// kênh thanh toán, bỏ phiếu kín, ba pha của Fabric, bằng chứng cổ phần: Chương 14, 15, 13 và 9
+{
+  const T = require("./kenh.js"), kt = doc("ch14/ket-qua/kenh_thanh_toan.txt"), ht = doc("ch14/ket-qua/htlc.txt"), dt = doc("ch14/ket-qua/dinh_tuyen.txt");
+  const mo = () => { const k = new T.Kenh(); for (const [i, x] of [[0, 25], [1, 5], [0, 30]]) k.tra(i, x); return k; }, du = d => `{'An': ${d[0]}, 'Bình': ${d[1]}}`, co = x => x ? "True" : "False";
+  let k = mo(); can(kt.includes(`(An, Bình): [${k.tt.map(x => `(${x.join(", ")})`).join(", ")}]`), "trạng thái kênh");
+  k.dongHopTac(); can(kt.includes(`đóng hợp tác        : ${du(k.du)} | giao dịch trên chuỗi: ${k.soGd}`), "đóng hợp tác");
+  k = mo(); k.phat(0); can(kt.includes(`đóng đơn phương     : ${du(k.du)} | phạt được: ${co(k.trungPhat())}\n  An rút ngay       : ${co(k.rut())}`), "đóng đơn phương");
+  k.cao += 144; can(kt.includes(`sau 144 khối      : ${co(k.rut())} ${du(k.du)} | ${k.soGd} giao dịch`), "rút sau 144 khối");
+  k = mo(); k.phat(0, 0); can(kt.includes(`bản cũ   : ${du(k.du)}\n  Bình phạt         : ${co(k.trungPhat())} ${du(k.du)}`), "phạt bản cũ");
+  k = mo(); k.phat(0, 0); k.cao += 144; can(kt.includes(`không theo dõi : ${co(k.rut())} ${du(k.du)}`), "không theo dõi");
+  k = mo(); for (let i = 0; i < 1000; i++) k.nay[0] ? k.tra(0, 1) : k.tra(1, 80); k.dongHopTac(); can(kt.includes(`${k.tt.length - 1} lần trả        : ${k.soGd} giao dịch`), "1003 lần trả");
+  for (const [nh, han, m, t] of [["thành công               ", 140, 50, 51], ["Chi không nhận           ", 140, null, 0], ["Chi mở sát hạn, cách 40  ", 140, 99, 105], ["Chi mở sát hạn, cùng hạn ", 100, 99, 105]]) {
+    const d = T.htlc({ BC: 100, AB: han }, m, t).du; can(ht.includes(`${nh}: {'An': ${d[0]}, 'Bình': ${d[1]}, 'Chi': ${d[2]}}`), "HTLC " + nh);
+  }
+  const ba = [1e6, 1e6, 1e6]; for (const a of [10000, 100000, 300000, 500000, 800000]) can(dt.includes(`${String(a).padStart(7)}   ${T.tuyen(ba, a).toFixed(3).padStart(8)}`), "tuyến " + a);
+  for (const m of [1, 2, 3, 4, 6, 8]) { const p = T.tuyen(ba, Math.floor(6e5 / m)); can(dt.includes(`${m}   ${(p ** m).toFixed(3).padStart(15)}   ${T.itNhat(m + 2, m, p).toFixed(3).padStart(24)}`), "chia phần " + m); }
+
+  const F = require("./fabric.js"), bp = doc("ch13/ket-qua/ba_pha.txt"), cs = doc("ch13/ket-qua/chinh_sach.txt"), O = ["Org1", "Org2", "Org3"], kh = Object.fromEntries(O.map(t => [t, new Khoa(t)]));
+  const P = O.map(t => new F.Peer(t, [2, O], kh)), lay = (...i) => i.map(x => P[x]), khoi = ds => { const m = P.map(p => p.xacNhan(ds).join("', '")); can(m[0] === m[1] && m[1] === m[2] && bp.includes(`khối ${P[0].cao} ['${m[0]}']`), "khối Fabric " + P[0].cao + " " + m[0]); };
+  const inTt = () => can(bp.includes(`{${[...P[0].tt].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, [v, pb]]) => `'${k}': (${v}, (${pb.join(", ")}))`).join(", ")}}`), "trạng thái Fabric");
+  khoi([["An", 100], ["Bình", 20], ["Chi", 0]].map(x => F.lapGiaoDich(lay(0, 1), F.nap, ...x))); inTt();
+  khoi([F.lapGiaoDich(lay(0, 1), F.chuyen, "An", "Bình", 30), F.lapGiaoDich(lay(1, 2), F.chuyen, "An", "Chi", 80)]); inTt();
+  const loi = f => { try { f(); } catch (e) { return e.message; } return ""; };
+  can(bp.includes("thực thi: " + loi(() => F.lapGiaoDich(lay(1, 2), F.chuyen, "An", "Chi", 80))), "không đủ số dư");
+  khoi([F.lapGiaoDich(lay(0), F.chuyen, "An", "Chi", 10)]);
+  const g = F.lapGiaoDich(lay(0, 1), F.chuyen, "An", "Chi", 10); g.ghi.Chi = 1000; khoi([g]);
+  can(bp.includes("ứng dụng dừng: " + loi(() => F.lapGiaoDich(lay(0, 1), (mp, k) => mp.dat(k, mp.nut), "x"))), "không tất định"); inTt();
+  const [o1, o2, o3, o4, o5] = ["Org1", "Org2", "Org3", "Org4", "Org5"];
+  for (const [t, c] of [["OR(1, 2, 3)", F.hoac(o1, o2, o3)], ["AND(1, 2, 3)", F.va(o1, o2, o3)], ["OutOf(2, 1, 2, 3)", [2, [o1, o2, o3]]], ["AND(1, OR(2, 3))", F.va(o1, F.hoac(o2, o3))], ["OutOf(3, 1..5)", [3, [o1, o2, o3, o4, o5]]]]) {
+    const [a, b] = F.nguong(c); can(cs.includes(`${t.padEnd(18)}  ${F.tapToiThieu(c).map(x => x.map(y => y.slice(-1)).join("")).join(" ").padEnd(32)}  ${String(a).padStart(13)}  ${String(b).padStart(4)}`), "chính sách " + t);
+  }
+  for (const K of [1, 10, 100, 1000]) for (const B of [10, 100]) can(new RegExp(`^ +${K} +${B} .* ${(100 * F.tiLe(K, B)).toFixed(1)}%$`, "m").test(doc("ch13/ket-qua/khoa_nong.txt")), `khóa nóng ${K} ${B}`);
+  can(F.hopLe([1, 1, 2, 1, 2, 3]).map(Number).join("") === "101001", "MVCC");
+
+  const S = require("./pos.js"), bn = doc("ch09/ket-qua/bon_nut.txt"), gh = doc("ch09/ket-qua/ghost.txt"), ct = doc("ch09/ket-qua/chon_de_xuat.txt"), tp = doc("ch09/ket-qua/thuong_phat.txt");
+  const m = new S.BonNut(); for (let i = 1; i <= 15; i++) {
+    if (i === 6) m.chia = true;
+    if (i === 11) { m.chia = false; m.noiLai(); }
+    m.tiep(); const dong = `slot ${String(i).padStart(2)}, đề xuất ${m.deXuat(i)}:  ` + S.TEN.map(t => { const c = m.nut[t].chuoi; return `${t} ${c.cao()}/${c.dinh.slice(0, 3)} chốt ${c.cao(c.chot)}`; }).join("  ");
+    can(bn.includes(dong.replace(":  ", ": ")), dong);
+  }
+  const dem = {}, hat = chu("hat giong"); for (let i = 0; i < 100000; i++) { const d = S.nguoiDeXuat(hat, i, S.CO_PHAN); dem[d] = (dem[d] || 0) + 1; }
+  for (const t in S.CO_PHAN) can(ct.includes(`${t}: cổ phần ${S.CO_PHAN[t]}%, đề xuất ${dem[t]},`), "đề xuất " + t);
+  const ph = { A: "N1", B: "N2", C: "L3", D: "N1", E: "L1" }; can(gh.includes(`| GHOST: ${S.ghost(ph).join(" -> ")}\n`) && gh.includes(`trọng số: {${Object.entries(S.trongSo(ph)).sort((a, b) => a[0] < b[0] ? -1 : 1).map(x => `'${x[0]}': ${x[1]}`).join(", ")}}`), "GHOST");
+  ph.A = "L3"; can(gh.includes(`A chuyển sang L3: ${S.ghost(ph).join(" -> ")}\n`), "GHOST 2");
+  can(S.loiPhieu([0, 3], [0, 3]) === "phiếu kép" && S.loiPhieu([0, 3], [1, 2]) === "phiếu bao" && S.loiPhieu([1, 2], [0, 3]) === "phiếu bao" && !S.loiPhieu([0, 3], [3, 4]), "vi phạm phiếu");
+  for (const p of [.0001, .01, .1, .2, 1 / 3]) can(tp.includes(`${(100 * p).toFixed(2)}%: ${(100 * S.phatTuongQuan(p)).toFixed(2)}%`), "phạt tương quan " + p);
+
+  const V = require("./bo-phieu.js"), vk = doc("phuluc/ket-qua/bo_phieu_kin.txt"), ng = X => hex(V.nen(X)).slice(0, 16), khoa = [0, 1, 2].map(i => V.so("giu/" + i)), Qi = khoa.map(s => V.nhan(s)), Q = Qi.reduce((a, b) => V.E.cong(a, b), null);
+  const bo = (v, t) => V.bo(Q, v, t, x => V.so(t + "/" + x)), ten = ["An", "Bình", "Chi", "Dung", "Em"], pu = ten.map((t, i) => bo([1, 0, 1, 1, 0][i], t));
+  can(vk.includes("khóa chung Q: " + ng(Q)), "khóa chung");
+  for (const p of pu) can(V.kiemPhieu(Q, p) && vk.includes(`${p.ten.padEnd(5)} D ${ng(p.D)} C ${ng(p.C)} hợp lệ: True`), "lá phiếu " + p.ten);
+  const [D, C] = V.tong(pu), pm = khoa.map((s, i) => V.phanMo(s, D, V.so("giu" + i + "/mo")));
+  can(pm.every((x, i) => V.kiemMo(Qi[i], D, x)) && !V.kiemMo(Qi[0], D, pm[1]), "phần giải mã");
+  for (const n of [1, 2, 3]) can(vk.includes(`${n} người giữ khóa mở được: ${V.mo(C, pm.slice(0, n).map(x => x[0]), 25) ?? "None"}\n`), "mở với " + n);
+  const gian = bo(5, "Dung"), tg = V.tong([...pu.slice(0, 3), gian, pu[4]]); can(!V.kiemPhieu(Q, gian) && vk.includes(`tổng: ${V.mo(tg[1], khoa.map(s => V.nhan(s, tg[0])), 25)}\n`) && !V.kiemPhieu(Q, { ...pu[0], ten: "Bình" }), "lá phiếu gian");
+  const bm = Object.fromEntries([...ten, "Giang"].map(t => [t, sha256(chu(t))])), ds = ten.map(t => V.the(bm[t])), c1 = new V.Cuoc("Ngân sách 2027", ds), c2 = new V.Cuoc("Bầu lớp trưởng", ds);
+  for (const [c, t, i, v] of [[c1, "An", 0, 1], [c1, "Bình", 1, 0], [c1, "An", 0, 0], [c1, "Giang", 0, 1], [c2, "An", 0, 1]]) { const nf = V.nullifier(bm[t], c.ten); can(vk.includes(`${c.ten.padEnd(14)} ${t.padEnd(5)} ${v} ${hex(nf).slice(0, 16)} ${c.bo(nf, v, { a: bm[t], duong: V.duong(ds, i) })}\n`), "nullifier " + t); }
+  const pk = doc("ch15/ket-qua/phieu_kin.txt"), rho = x => sha256(chu(x)), q = new V.Quy(); [["An", 100], ["Bình", 20], ["Chi", 100], ["Dung", 5]].forEach(([t, v], i) => q.them(V.phieu(v, V.khoa(bm[t]), rho("rho" + i))));
+  const ra2 = [[30, V.khoa(bm["Bình"]), rho("r1")], [70, V.khoa(bm.An), rho("r2")]], h8 = x => hex(x).slice(0, 8), [ck, w] = q.lap(0, 100, bm.An, rho("rho0"), ra2);
+  can(pk.includes(`gốc ${h8(ck.goc)} | nullifier ${h8(ck.null)} | phiếu mới ['${ck.ra.map(h8).join("', '")}']`), "phiếu kín");
+  for (const [nh, x] of [["30 + 70 ", [ck, w]], ["chi lại cùng phiếu          ", 0], ["5 -> 50      ", [3, 5, bm.Dung, rho("rho3"), [[50, V.khoa(bm.Dung), rho("r3")]]]], ["phiếu của Chi     ", [2, 100, bm.Dung, rho("rho2"), [[100, V.khoa(bm.Dung), rho("r4")]]]]])
+    can(pk.includes(`${nh}: ${q.chi(...(x === 0 ? q.lap(0, 100, bm.An, rho("rho0"), ra2) : x.length === 2 ? x : q.lap(...x)))}\n`), "quỹ: " + nh);
+  can(q.phieu.length === 6 && q.daDung.size === 1, "cỡ quỹ");
+}
+console.log("kênh, bỏ phiếu kín, Fabric, cổ phần: khớp kết quả Chương 9, 13, 14, 15");
+
 // mọi liên kết nội bộ phải trỏ tới tệp và thẻ có thật; mã id không trùng trong một trang
 const html = Object.fromEntries(fs.readdirSync(__dirname).filter(f => f.endsWith(".html")).map(f => [f, doc("truc-quan/" + f)]));
 for (const [f, s] of Object.entries(html)) {

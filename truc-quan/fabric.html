@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Giao dịch Fabric | Thí nghiệm Blockchain</title>
+<meta name="description" content="Xin chứng thực, sắp thứ tự và kiểm tra giao dịch trong mô hình ba tổ chức của Hyperledger Fabric.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="chung.css">
+<style>
+.pha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}.pha>div{background:var(--mat);border-radius:8px;padding:16px;border-top:4px solid var(--ke)}.pha>.dang{border-color:var(--cam)}
+.gd{border:1px solid var(--ke);border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:14px}.gd b{font-size:15px}.gd dl{font-size:14px;margin:4px 0 0;gap:2px 10px}.gd button{min-height:36px;padding:2px 10px;margin-top:8px;font-size:14px}.gd .ok{font-weight:700}.gd .hong{font-weight:700;color:var(--camchu)}.sua{background:var(--cam);color:#111;padding:0 4px;border-radius:3px}
+.tich{display:flex;flex-wrap:wrap;gap:8px}.tich button[aria-pressed=true]{background:var(--ink);color:var(--mat)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--ke)}th{font-weight:400;color:var(--mo);border:0}.nay td{font-weight:700}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;font:13px var(--mono)}.luoi i{font-style:normal;text-align:center;padding:7px 0;border-radius:4px;background:var(--ke);color:var(--mo);text-decoration:line-through}.luoi .ok{background:var(--ink);color:var(--mat);text-decoration:none}
+@media(max-width:820px){.pha{grid-template-columns:minmax(0,1fr)}}
+</style></head><body data-trang="fabric">
+<script src="chung.js"></script>
+<main><h1>Giao dịch Fabric</h1>
+<p class="dan">Trong Hyperledger Fabric, giao dịch được chạy trước, sắp thứ tự sau, và kiểm tra lại lần cuối khi ghi sổ. Lý thuyết ở Chương 13, mục Thực thi, sắp thứ tự, kiểm tra.</p>
+<section id="ba-pha" data-the="Ba pha"><h2>Theo một giao dịch qua ba pha</h2>
+<div id="doan1"></div>
+<p>Kênh có ba tổ chức, chính sách yêu cầu chữ ký của ít nhất hai. Hãy gửi một vài giao dịch, thử sửa giao dịch đang chờ, sau đó cắt khối.</p>
+<div class="hang"><label>Từ<select id="tu"><option>An</option><option>Bình</option><option>Chi</option></select></label><label>Tới<select id="den"><option>Bình</option><option>Chi</option><option>An</option></select></label><label>Số tiền<input type="number" id="so" min="1" value="30"></label><div><span style="font-size:14px;color:var(--mo)">Xin chữ ký của</span><div class="tich" id="xin"></div></div></div>
+<div class="hang"><button class="chinh" id="gui">Xin chứng thực và gửi</button><button id="ngau">Gửi chaincode ngẫu nhiên</button><button id="cat">Cắt khối</button><button id="lai">Làm lại từ đầu</button></div>
+<div class="pha"><div id="p1"><h3>1. Thực thi</h3><div id="o1" role="status"></div></div><div id="p2"><h3>2. Sắp thứ tự</h3><div id="o2"></div></div><div id="p3"><h3>3. Kiểm tra và ghi</h3><div id="o3" role="status"></div></div></div>
+<div class="hai"><div><h3>Trạng thái, giống nhau ở cả ba tổ chức</h3><table><thead><tr><th>Khóa</th><th>Giá trị</th><th>Phiên bản (khối, vị trí)</th></tr></thead><tbody id="tt"></tbody></table></div>
+<div><h3>Các khối đã ghi</h3><table><thead><tr><th>Khối</th><th>Mã của từng giao dịch</th></tr></thead><tbody id="ks"></tbody></table></div></div>
+</section>
+<section id="chinh-sach" data-the="Chính sách chứng thực"><h2>Ai phải ký thì giao dịch hợp lệ</h2>
+<div id="doan2"></div>
+<div class="hang"><label class="rong">Chính sách<select id="cs"></select></label></div>
+<p style="margin-bottom:6px">Bấm để chọn tổ chức đã ký:</p><div class="tich" id="ky"></div>
+<p class="kq" id="kq2" role="status"></p><p id="gt2"></p>
+<table><thead><tr><th>Chính sách</th><th>Các tập nhỏ nhất đủ ký</th><th>Số tổ chức thông đồng để ký giả</th><th>Số tổ chức đủ để chặn</th></tr></thead><tbody id="bcs"></tbody></table>
+</section>
+<section id="khoa-nong" data-the="Khóa nóng"><h2>Nhiều giao dịch cùng sửa một khóa, chỉ giao dịch đầu hợp lệ</h2>
+<div id="doan3"></div>
+<p>Mỗi giao dịch đọc và ghi một khóa chọn ngẫu nhiên. Mọi giao dịch trong khối được chứng thực trên cùng một trạng thái. Số trong ô là khóa, ô bị gạch là giao dịch nhận mã MVCC_READ_CONFLICT.</p>
+<div class="hang"><label class="rong"><span id="nK"></span><input type="range" id="K" min="0" max="6" value="2"></label><label class="rong"><span id="nB"></span><input type="range" id="B" min="10" max="200" step="10" value="100"></label><button class="chinh" id="tron">Tạo khối khác</button></div>
+<div class="hai"><div class="luoi" id="luoi" role="img"></div><div><div class="so" id="pB"></div><p id="gt3"></p><dl id="dl3"></dl></div></div>
+</section></main>
+<script src="minichain.js"></script><script src="fabric.js"></script>
+<script>
+{
+const { $, vn, doan } = UI, F = Fabric, O = ["Org1", "Org2", "Org3"], dat = (i, v) => { $(i).value = v; };
+UI.taoThe(document.querySelector("main"));
+const nutTich = (id, ds, chon) => { $(id).innerHTML = ds.map(t => `<button data-t="${t}" aria-pressed="${chon.has(t)}">${t}</button>`).join(""); };
+const tich = (id, chon, xong) => { $(id).onclick = e => { const t = e.target.dataset.t; if (!t) return; chon.has(t) ? chon.delete(t) : chon.add(t); e.target.setAttribute("aria-pressed", chon.has(t)); xong(); }; };
+
+// --- ba pha ---
+const KH = Object.fromEntries(O.map(t => [t, new Khoa(t)]));
+let P, hang, khois, tin, kqKhoi, stt; const xin = new Set(["Org1", "Org2"]);
+const pb = x => x ? `(${x.join(", ")})` : "chưa có";
+const GT = { VALID: "Hợp lệ, tập ghi được áp dụng", MVCC_READ_CONFLICT: "Bị loại: phiên bản đã đọc không còn là phiên bản hiện tại", ENDORSEMENT_POLICY_FAILURE: "Bị loại: không đủ hai chữ ký đúng trên tập đọc và tập ghi này" };
+function dau() {
+  P = Object.fromEntries(O.map(t => [t, new F.Peer(t, [2, O], KH)])); hang = []; khois = []; stt = 0; kqKhoi = null;
+  const g = [["An", 100], ["Bình", 20], ["Chi", 0]].map(x => F.lapGiaoDich([P.Org1, P.Org2], F.nap, ...x)); let ma; for (const p of Object.values(P)) ma = p.xacNhan(g);
+  khois.push([1, ma]); tin = "<p>Khối 1 đã nạp số dư An 100, Bình 20, Chi 0. Hãy gửi một giao dịch.</p>"; ve1(0);
+}
+const theGd = (g, i, ma) => `<div class="gd"><b>${g.ten}</b><dl><dt>Đọc</dt><dd>${Object.entries(g.doc).map(([k, v]) => `${k} ở phiên bản ${pb(v)}`).join("<br>") || "không"}</dd><dt>Ghi</dt><dd>${Object.entries(g.ghi).map(([k, v]) => g.sua === k ? `<span class="sua">${k} = ${v}</span>` : `${k} = ${v}`).join(", ")}</dd><dt>Chữ ký</dt><dd>${Object.keys(g.ky).join(", ")}</dd></dl>${ma ? `<span class="${ma === "VALID" ? "ok" : "hong"}"><code>${ma}</code></span><br>${GT[ma]}` : `<button data-i="${i}" ${g.sua ? "disabled" : ""}>${g.sua ? "Đã sửa sau khi ký" : "Sửa tập ghi thành 1.000"}</button>`}</div>`;
+function ve1(pha) {
+  $("o1").innerHTML = tin; $("o2").innerHTML = hang.length ? hang.map((g, i) => theGd(g, i)).join("") : "<p>Chưa có giao dịch chờ. Bộ sắp thứ tự chỉ xếp hàng, không đọc nội dung.</p>";
+  $("o3").innerHTML = kqKhoi ? `<p>Khối ${kqKhoi.cao}</p>` + kqKhoi.gd.map((g, i) => theGd(g, i, kqKhoi.ma[i])).join("") : "<p>Mỗi tổ chức tự kiểm chữ ký và phiên bản, sau đó mới ghi trạng thái.</p>";
+  [1, 2, 3].forEach(i => { $("p" + i).className = i === pha ? "dang" : ""; }); $("cat").disabled = !hang.length;
+  $("tt").innerHTML = [...P.Org1.tt].map(([k, [v, x]]) => `<tr><td>${k}</td><td>${v}</td><td>${pb(x)}</td></tr>`).join("");
+  $("ks").innerHTML = khois.slice(-8).reverse().map(([c, m]) => `<tr><td>${c}</td><td><code>${m.join(", ")}</code></td></tr>`).join("");
+}
+function gui(tu, den, so, ds) {
+  ds = ds || O.filter(t => xin.has(t));
+  if (!ds.length) { tin = "<p>Hãy chọn ít nhất một tổ chức để xin chữ ký.</p>"; return ve1(1); }
+  if (tu === den || !(so > 0)) { tin = "<p>Người gửi và người nhận phải khác nhau, số tiền phải lớn hơn 0.</p>"; return ve1(1); }
+  try { const g = F.lapGiaoDich(ds.map(t => P[t]), F.chuyen, tu, den, so); g.ten = `${++stt}. ${tu} → ${den}: ${so}`; hang.push(g); tin = `<p>${ds.join(", ")} chạy chaincode trên trạng thái hiện tại, cho cùng tập đọc và tập ghi, và ký lên kết quả. Trạng thái chưa đổi.</p>`; }
+  catch (e) { tin = `<p class="kq sai" style="margin-top:0">Bị từ chối: ${e.message}</p><p>Chaincode chạy thử trên trạng thái hiện tại và báo lỗi. Giao dịch không tới bộ sắp thứ tự.</p>`; }
+  ve1(1);
+}
+function ngau() {
+  const ds = O.filter(t => xin.has(t));
+  if (ds.length < 2) { tin = "<p>Hãy chọn ít nhất hai tổ chức để so kết quả.</p>"; return ve1(1); }
+  try { F.lapGiaoDich(ds.map(t => P[t]), mp => mp.dat("x", Math.floor(Math.random() * 1e6))); }
+  catch (e) { tin = `<p class="kq sai" style="margin-top:0">Ứng dụng dừng: các tổ chức cho kết quả khác nhau</p><dl>${e.tl.map(([t, x]) => `<dt>${t}</dt><dd>x = ${x.ghi.x}</dd>`).join("")}</dl><p>Chaincode dùng số ngẫu nhiên, nên không thể gom đủ chữ ký trên cùng một tập ghi.</p>`; }
+  ve1(1);
+}
+const sua = i => { const g = hang[i], k = Object.keys(g.ghi).pop(); g.ghi[k] = 1000; g.sua = k; ve1(2); };
+function cat() { let ma; for (const p of Object.values(P)) ma = p.xacNhan(hang); kqKhoi = { cao: P.Org1.cao, gd: hang, ma }; khois.push([P.Org1.cao, ma]); hang = []; ve1(3); }
+tich("xin", xin, () => {}); nutTich("xin", O, xin);
+$("gui").onclick = () => gui($("tu").value, $("den").value, Math.floor(Number($("so").value))); $("ngau").onclick = ngau; $("cat").onclick = cat; $("lai").onclick = dau;
+$("o2").onclick = e => { if (e.target.dataset.i !== undefined) sua(Number(e.target.dataset.i)); };
+const cho = (f, ms = 1000) => setTimeout(f, UI.giam.matches ? 0 : ms);
+doan("doan1", [
+  { hoi: "An có 100. Hai giao dịch An trả Bình 30 và An trả Chi 80 được ký trên cùng một trạng thái và vào cùng một khối. Kết quả là gì?", chon: ["Cả hai hợp lệ, An còn −10", "Chỉ giao dịch đầu hợp lệ", "Cả hai bị loại"], dung: 1,
+    chay(x) { dau(); gui("An", "Bình", 30, ["Org1", "Org2"]); gui("An", "Chi", 80, ["Org2", "Org3"]); cho(() => { cat(); x(); }, 1600); }, giai: "Cả hai giao dịch đọc số dư của An ở phiên bản (1, 0). Giao dịch đầu ghi phiên bản mới, nên giao dịch thứ hai nhận mã MVCC_READ_CONFLICT. Giao dịch này vẫn nằm trong khối nhưng không đổi trạng thái; ứng dụng phải xin chứng thực lại." },
+  { hoi: "Org1 và Org2 đã ký. Org1 sửa tập ghi thành Chi = 1.000 trước khi gửi. Giao dịch dừng ở đâu?", chon: ["Bộ sắp thứ tự từ chối", "Pha kiểm tra loại vì thiếu chữ ký đúng", "Được ghi, vì đã có hai chữ ký"], dung: 1,
+    chay(x) { dau(); gui("An", "Chi", 10, ["Org1", "Org2"]); sua(0); cho(() => { cat(); x(); }, 1600); }, giai: "Chữ ký được tính trên tập đọc và tập ghi. Khi tập ghi đổi, cả hai chữ ký đều không còn khớp, nên giao dịch không thỏa chính sách. Bộ sắp thứ tự không kiểm việc này." },
+  { hoi: "Chaincode ghi một số ngẫu nhiên vào sổ. Giao dịch dừng ở pha nào?", chon: ["Pha thực thi", "Pha sắp thứ tự", "Pha kiểm tra"], dung: 0,
+    chay(x) { dau(); xin.clear(); xin.add("Org1").add("Org2"); nutTich("xin", O, xin); ngau(); x(); }, giai: "Mỗi tổ chức chạy chaincode một lần và cho một số khác nhau. Ứng dụng so các tập ghi và dừng ngay, vì vậy Fabric phát hiện chaincode không tất định trước khi sắp thứ tự." },
+]);
+
+// --- chính sách ---
+const [a, b, c, d, e5] = ["Org1", "Org2", "Org3", "Org4", "Org5"];
+const CS = [["Một tổ chức bất kỳ trong ba", F.hoac(a, b, c)], ["Cả ba tổ chức", F.va(a, b, c)], ["Hai trên ba", [2, [a, b, c]]], ["Org1 và một trong hai tổ chức còn lại", F.va(a, F.hoac(b, c))], ["Ba trên năm", [3, [a, b, c, d, e5]]]];
+const ky = new Set(["Org2", "Org3"]);
+$("cs").innerHTML = CS.map((x, i) => `<option value="${i}">${x[0]}</option>`).join(""); dat("cs", 3);
+function ve2() {
+  const i = Number($("cs").value), cs = CS[i][1], ds = [...F.toChuc(cs)].sort(); for (const t of [...ky]) if (!ds.includes(t)) ky.delete(t);
+  nutTich("ky", ds, ky); const ok = F.thoa(cs, ky);
+  $("kq2").textContent = ok ? "Thỏa chính sách" : "Chưa thỏa chính sách"; $("kq2").className = "kq" + (ok ? "" : " sai");
+  $("gt2").textContent = `Đã ký: ${ds.filter(t => ky.has(t)).join(", ") || "chưa có tổ chức nào"}.`;
+  $("bcs").innerHTML = CS.map(([t, x], j) => { const [g, ch] = F.nguong(x); return `<tr class="${i === j ? "nay" : ""}"><td>${t}</td><td>${F.tapToiThieu(x).map(y => y.map(z => z.slice(3)).join("+")).join(", ")}</td><td>${g}</td><td>${ch}</td></tr>`; }).join("");
+}
+tich("ky", ky, ve2); $("cs").onchange = ve2;
+doan("doan2", [
+  { hoi: "Chính sách yêu cầu Org1 và một trong hai tổ chức còn lại. Org2 và Org3 đã ký. Giao dịch có hợp lệ không?", chon: ["Có, đủ hai chữ ký", "Không, thiếu Org1"], dung: 1,
+    chay(x) { dat("cs", 3); ky.clear(); ky.add("Org2").add("Org3"); ve2(); x(); }, giai: "Chính sách là biểu thức trên tên tổ chức, nên số chữ ký chưa đủ để kết luận. Org1 có quyền phủ quyết mọi giao dịch dưới chính sách này." },
+  { hoi: "Để khó ký giả nhất, liên minh ba tổ chức chọn chính sách cả ba cùng ký. Mấy tổ chức ngừng hoạt động thì mọi giao dịch bị chặn?", chon: ["1", "2", "3"], dung: 0,
+    chay(x) { dat("cs", 1); ky.clear(); ky.add("Org1").add("Org2"); ve2(); x(); }, giai: "Một tổ chức là đủ. Chính sách càng khó ký giả, giao dịch càng dễ bị chặn. Hai trên ba cân bằng hai yêu cầu: cần hai tổ chức để ký giả và cũng cần hai để chặn." },
+]);
+
+// --- khóa nóng ---
+const KS = [1, 2, 5, 10, 50, 100, 1000]; let ks;
+function tron() { const K = KS[Number($("K").value)]; ks = Array.from({ length: Number($("B").value) }, () => 1 + Math.floor(Math.random() * K)); ve3(); }
+function ve3() {
+  const K = KS[Number($("K").value)], B = ks.length, h = F.hopLe(ks), n = h.filter(Boolean).length, p = x => vn(100 * x) + "%";
+  $("nK").textContent = K === 1 ? "Mọi giao dịch dùng chung 1 khóa" : `Khóa chọn trong ${vn(K)} khóa`; $("nB").textContent = `Khối có ${B} giao dịch`;
+  $("luoi").innerHTML = ks.map((k, i) => `<i class="${h[i] ? "ok" : ""}">${k}</i>`).join(""); $("luoi").setAttribute("aria-label", `${n} trên ${B} giao dịch hợp lệ`);
+  $("pB").innerHTML = `${n} <small>trên ${B} giao dịch hợp lệ</small>`;
+  $("gt3").textContent = `Trung bình theo công thức của sách: ${p(F.tiLe(K, B))} giao dịch trong khối hợp lệ, tức ${vn(F.tiLe(K, B) * B)} giao dịch.`;
+  $("dl3").innerHTML = `<dt>Khối này</dt><dd>${p(n / B)}</dd><dt>Ghi mỗi giao dịch một khóa riêng</dt><dd>100%, cộng dồn khi đọc</dd>`;
+}
+$("tron").onclick = tron; $("K").oninput = $("B").oninput = tron;
+doan("doan3", [
+  { hoi: "Một bộ đếm lượt truy cập nằm ở một khóa. Khối có 100 giao dịch, mỗi giao dịch cộng 1. Bộ đếm tăng bao nhiêu?", chon: ["100", "50", "1"], dung: 2,
+    chay(x) { dat("K", 0); dat("B", 100); tron(); x(); }, giai: "Chỉ giao dịch đầu hợp lệ, vì 99 giao dịch sau đã đọc phiên bản cũ của bộ đếm. Cách sửa: mỗi giao dịch ghi một khóa riêng, và cộng các khóa lại khi đọc." },
+  { hoi: "Thay một khóa bằng 100 khóa, mỗi giao dịch chọn ngẫu nhiên một khóa. Trong khối 100 giao dịch, khoảng bao nhiêu giao dịch hợp lệ?", chon: ["100", "Khoảng 63", "Khoảng 10"], dung: 1,
+    chay(x) { dat("K", 5); dat("B", 100); tron(); x(); }, giai: () => `Công thức cho trung bình ${vn(100 * F.tiLe(100, 100))}, khối vừa tạo có ${F.hopLe(ks).filter(Boolean).length}. Nhiều giao dịch vẫn chọn trùng khóa dù số khóa bằng số giao dịch.` },
+]);
+dau(); ve2(); tron();
+}
+</script></body></html>

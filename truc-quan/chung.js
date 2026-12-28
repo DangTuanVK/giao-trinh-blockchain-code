@@ -3,8 +3,9 @@
 (() => {
 const NHOM = [
   ["Nền tảng", [["bam", "Mã băm"], ["merkle", "Cây Merkle"], ["chu-ky", "Chữ ký số"], ["vi", "Địa chỉ ví"]]],
-  ["Mạng và đồng thuận", [["kien-truc", "Kiến trúc nút"], ["chuoi", "Tự dựng chuỗi"], ["mang", "Mạng ba nút"], ["dong-thuan", "Đồng thuận Byzantine"], ["tan-cong-51", "Tấn công 51%"]]],
+  ["Mạng và đồng thuận", [["kien-truc", "Kiến trúc nút"], ["chuoi", "Tự dựng chuỗi"], ["mang", "Mạng ba nút"], ["dong-thuan", "Đồng thuận Byzantine"], ["tan-cong-51", "Tấn công 51%"], ["co-phan", "Bằng chứng cổ phần"]]],
   ["Hợp đồng", [["may-ao", "Máy ảo từng lệnh"], ["tai-nhap", "Tấn công tái nhập"], ["san", "Sàn tự động"]]],
+  ["Mở rộng", [["fabric", "Giao dịch Fabric"], ["kenh", "Kênh thanh toán"], ["phieu-kin", "Bỏ phiếu kín"]]],
 ];
 const TRANG = NHOM.flatMap(x => x[1]);
 const nay = document.body.dataset.trang, vt = TRANG.findIndex(x => x[0] === nay);
